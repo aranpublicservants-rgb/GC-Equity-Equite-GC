@@ -1,0 +1,1193 @@
+{
+ "themes": [
+  {
+   "key": "who",
+   "id": "theme-who",
+   "label": [
+    "Who works where",
+    "Qui travaille où"
+   ]
+  },
+  {
+   "key": "hire",
+   "id": "theme-hire",
+   "label": [
+    "Hiring and job ads",
+    "Embauche et offres d’emploi"
+   ]
+  },
+  {
+   "key": "lead",
+   "id": "theme-lead",
+   "label": [
+    "Pay, promotion and leadership",
+    "Salaire, avancement et direction"
+   ]
+  },
+  {
+   "key": "harm",
+   "id": "theme-harm",
+   "label": [
+    "Harassment and discrimination",
+    "Harcèlement et discrimination"
+   ]
+  },
+  {
+   "key": "speak",
+   "id": "theme-speak",
+   "label": [
+    "Complaints and trust",
+    "Plaintes et confiance"
+   ]
+  },
+  {
+   "key": "acc",
+   "id": "theme-acc",
+   "label": [
+    "Disability and accommodation",
+    "Handicap et mesures d’adaptation"
+   ]
+  },
+  {
+   "key": "life",
+   "id": "theme-life",
+   "label": [
+    "Daily work and well-being",
+    "Travail quotidien et bien-être"
+   ]
+  },
+  {
+   "key": "prom",
+   "id": "theme-prom",
+   "label": [
+    "Promises and results",
+    "Promesses et résultats"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "key": "all",
+   "label": [
+    "Everyone",
+    "Ensemble du personnel"
+   ],
+   "heading": [
+    "Hidden facts about everyone",
+    "Faits cachés sur l’ensemble du personnel"
+   ],
+   "first": "gce-trend-90"
+  },
+  {
+   "key": "black",
+   "label": [
+    "Black employees",
+    "Employés noirs"
+   ],
+   "heading": [
+    "Hidden facts about Black employees",
+    "Faits cachés sur les employés noirs"
+   ],
+   "first": "gce-trend-89"
+  },
+  {
+   "key": "racialized",
+   "label": [
+    "Racialized employees",
+    "Employés racisés"
+   ],
+   "heading": [
+    "Hidden facts about racialized employees",
+    "Faits cachés sur les employés racisés"
+   ],
+   "first": "gce-trend-88"
+  },
+  {
+   "key": "indigenous",
+   "label": [
+    "Indigenous employees",
+    "Employés autochtones"
+   ],
+   "heading": [
+    "Hidden facts about Indigenous employees",
+    "Faits cachés sur les employés autochtones"
+   ],
+   "first": "gce-trend-82"
+  },
+  {
+   "key": "women",
+   "label": [
+    "Women",
+    "Femmes"
+   ],
+   "heading": [
+    "Hidden facts about women",
+    "Faits cachés sur les femmes"
+   ],
+   "first": "gce-trend-66"
+  },
+  {
+   "key": "disability",
+   "label": [
+    "Employees with disabilities",
+    "Employés en situation de handicap"
+   ],
+   "heading": [
+    "Hidden facts about employees with disabilities",
+    "Faits cachés sur les employés en situation de handicap"
+   ],
+   "first": "gce-trend-79"
+  },
+  {
+   "key": "2slgbtqia",
+   "label": [
+    "2SLGBTQIA+ employees",
+    "Employés 2ELGBTQIA+"
+   ],
+   "heading": [
+    "Hidden facts about 2SLGBTQIA+ employees",
+    "Faits cachés sur les employés 2ELGBTQIA+"
+   ],
+   "first": "gce-trend-87"
+  }
+ ],
+ "facts": [
+  {
+   "id": "gce-trend-90",
+   "theme": "speak",
+   "groups": [
+    "all"
+   ],
+   "set": 4,
+   "key": "repr",
+   "title": [
+    "143 reprisal complaints were filed last year. Not one went to the tribunal created to hear them",
+    "143 plaintes de représailles ont été déposées l’an dernier. Aucune n’est allée au tribunal créé pour les entendre"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-90.csv"
+  },
+  {
+   "id": "gce-trend-89",
+   "theme": "lead",
+   "groups": [
+    "black",
+    "racialized",
+    "indigenous",
+    "disability",
+    "women"
+   ],
+   "set": 4,
+   "key": "star",
+   "title": [
+    "How many Black people hold the two highest executive levels? The government publishes an asterisk",
+    "Combien de personnes noires occupent les deux plus hauts niveaux de direction? Le gouvernement publie un astérisque"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-89.csv"
+  },
+  {
+   "id": "gce-trend-88",
+   "theme": "prom",
+   "groups": [
+    "racialized"
+   ],
+   "set": 4,
+   "key": "zero",
+   "title": [
+    "Six organizations had inclusion plans for racialized staff. None studied its own complaint data on racism",
+    "Six organisations avaient des plans d’inclusion pour le personnel racisé. Aucune n’a étudié ses propres données de plaintes sur le racisme"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-88.csv"
+  },
+  {
+   "id": "gce-trend-87",
+   "theme": "harm",
+   "groups": [
+    "2slgbtqia",
+    "indigenous"
+   ],
+   "set": 4,
+   "key": "spirit",
+   "title": [
+    "Harassed Two-Spirit employees are about four times as likely to face physical violence",
+    "Les employés bispirituels harcelés sont environ quatre fois plus susceptibles de subir de la violence physique"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-87.csv"
+  },
+  {
+   "id": "gce-trend-86",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 4,
+   "key": "guard",
+   "title": [
+    "Harassed correctional officers name their bosses and coworkers more often than inmates",
+    "Les agents correctionnels harcelés nomment leurs patrons et leurs collègues plus souvent que les détenus"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-86.csv"
+  },
+  {
+   "id": "gce-trend-85",
+   "theme": "harm",
+   "groups": [
+    "disability"
+   ],
+   "set": 4,
+   "key": "mem",
+   "title": [
+    "One in three employees with a memory or speech disability faced discrimination in one year. Without a disability, it is 7%",
+    "Un employé sur trois ayant un trouble de la mémoire ou de la parole a subi de la discrimination en un an. Sans handicap, c’est 7 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-85.csv"
+  },
+  {
+   "id": "gce-trend-84",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 4,
+   "key": "age",
+   "title": [
+    "One in four harassed employees under 25 faced sexual comments or gestures. At 60 and over it is one in fifty",
+    "Un employé harcelé sur quatre de moins de 25 ans a subi des commentaires ou des gestes sexuels. À 60 ans et plus, c’est un sur cinquante"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-84.csv"
+  },
+  {
+   "id": "gce-trend-83",
+   "theme": "speak",
+   "groups": [
+    "racialized",
+    "black",
+    "indigenous",
+    "2slgbtqia"
+   ],
+   "set": 4,
+   "key": "sat",
+   "title": [
+    "52% are satisfied with how discrimination is handled. Ask people who faced racial discrimination, and it is 11%",
+    "52 % sont satisfaits du traitement de la discrimination. Chez les personnes ayant subi de la discrimination raciale, c’est 11 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-83.csv"
+  },
+  {
+   "id": "gce-trend-82",
+   "theme": "harm",
+   "groups": [
+    "indigenous"
+   ],
+   "set": 4,
+   "key": "faith",
+   "title": [
+    "Employees who follow Indigenous spiritual traditions report more discrimination than any other faith group",
+    "Les employés qui suivent une tradition spirituelle autochtone signalent plus de discrimination que tout autre groupe de croyance"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-82.csv"
+  },
+  {
+   "id": "gce-trend-81",
+   "theme": "speak",
+   "groups": [
+    "racialized",
+    "indigenous",
+    "disability",
+    "2slgbtqia"
+   ],
+   "set": 4,
+   "key": "hush",
+   "title": [
+    "About one in twelve people who faced discrimination and did not complain were advised not to",
+    "Environ une personne sur douze qui a subi de la discrimination sans porter plainte s’est fait conseiller de ne pas le faire"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-81.csv"
+  },
+  {
+   "id": "gce-trend-80",
+   "theme": "speak",
+   "groups": [
+    "all"
+   ],
+   "set": 4,
+   "key": "loop",
+   "title": [
+    "Three in four people who faced discrimination say it came from someone with authority over them. Half took no action",
+    "Trois personnes sur quatre ayant subi de la discrimination disent qu’elle venait d’un supérieur. La moitié n’a pris aucune mesure"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-80.csv"
+  },
+  {
+   "id": "gce-trend-79",
+   "theme": "acc",
+   "groups": [
+    "disability"
+   ],
+   "set": 4,
+   "key": "stairs",
+   "title": [
+    "Three in four employees with a sensory or environmental disability say accommodation problems held back their career",
+    "Trois employés sur quatre ayant un handicap sensoriel ou environnemental disent que des problèmes d’adaptation ont freiné leur carrière"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-79.csv"
+  },
+  {
+   "id": "gce-trend-78",
+   "theme": "life",
+   "groups": [
+    "2slgbtqia",
+    "women",
+    "disability",
+    "black",
+    "indigenous",
+    "racialized"
+   ],
+   "set": 4,
+   "key": "dim",
+   "title": [
+    "One in ten gender-diverse employees say their mental health is very good or excellent. For men it is four in ten",
+    "Un employé de diverses identités de genre sur dix dit avoir une très bonne ou une excellente santé mentale. Chez les hommes, c’est quatre sur dix"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-78.csv"
+  },
+  {
+   "id": "gce-trend-77",
+   "theme": "harm",
+   "groups": [
+    "2slgbtqia"
+   ],
+   "set": 4,
+   "key": "rise",
+   "title": [
+    "Reported discrimination against lesbian employees went from 9% to 15% in one survey cycle",
+    "La discrimination signalée par les employées lesbiennes est passée de 9 % à 15 % d’un sondage à l’autre"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-77.csv"
+  },
+  {
+   "id": "gce-trend-76",
+   "theme": "harm",
+   "groups": [
+    "women",
+    "disability",
+    "indigenous"
+   ],
+   "set": 4,
+   "key": "named",
+   "title": [
+    "Among women who faced discrimination, those who named disability as a reason went from 19% to 29% in two years",
+    "Parmi les femmes ayant subi de la discrimination, celles qui nomment le handicap comme motif sont passées de 19 % à 29 % en deux ans"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-76.csv"
+  },
+  {
+   "id": "gce-trend-75",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 4,
+   "key": "place",
+   "title": [
+    "People on site full time report harassment twice as often as people who telework full time",
+    "Les personnes sur place à temps plein signalent deux fois plus de harcèlement que celles en télétravail à temps plein"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-75.csv"
+  },
+  {
+   "id": "gce-trend-74",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 4,
+   "key": "map",
+   "title": [
+    "Harassment is reported more than twice as often in Alberta as in Newfoundland and Labrador",
+    "Le harcèlement est signalé plus de deux fois plus souvent en Alberta qu’à Terre-Neuve-et-Labrador"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-74.csv"
+  },
+  {
+   "id": "gce-trend-73",
+   "theme": "speak",
+   "groups": [
+    "racialized",
+    "black"
+   ],
+   "set": 4,
+   "key": "shrug",
+   "title": [
+    "East Asian employees are almost three times as likely as Black employees to say the discrimination was “not serious enough” to report",
+    "Les employés est-asiatiques disent presque trois fois plus souvent que les employés noirs que la discrimination n’était « pas assez grave » pour la signaler"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-73.csv"
+  },
+  {
+   "id": "gce-trend-72",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 4,
+   "key": "below",
+   "title": [
+    "Three in ten harassed executives say it came from the people who work for them",
+    "Trois cadres harcelés sur dix disent que le harcèlement venait de leurs propres employés"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-72.csv"
+  },
+  {
+   "id": "gce-trend-71",
+   "theme": "speak",
+   "groups": [
+    "all"
+   ],
+   "set": 4,
+   "key": "desk",
+   "title": [
+    "The people who work on policy trust the harassment process far less than call centre staff do",
+    "Le personnel des politiques fait beaucoup moins confiance au traitement du harcèlement que celui des centres de service à la clientèle"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-71.csv"
+  },
+  {
+   "id": "gce-trend-70",
+   "theme": "life",
+   "groups": [
+    "all"
+   ],
+   "set": 4,
+   "key": "lift",
+   "title": [
+    "Trust in senior management falls to 53% by level AS-06, then climbs to 93% near the top",
+    "La confiance envers la haute direction tombe à 53 % au niveau AS-06, puis grimpe à 93 % près du sommet"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-70.csv"
+  },
+  {
+   "id": "gce-trend-69",
+   "theme": "life",
+   "groups": [
+    "racialized"
+   ],
+   "set": 4,
+   "key": "smile",
+   "title": [
+    "Employees with Central African origins like their jobs more than most. They feel less safe than most talking about racism",
+    "Les employés originaires d’Afrique centrale aiment leur emploi plus que la plupart. Ils se sentent moins à l’aise que la plupart de parler de racisme"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-69.csv"
+  },
+  {
+   "id": "gce-trend-68",
+   "theme": "speak",
+   "groups": [
+    "all"
+   ],
+   "set": 4,
+   "key": "drain",
+   "title": [
+    "Students trust the complaint system. After 11 years on the job, fewer than half do",
+    "Les étudiants font confiance au système de plaintes. Après 11 ans de service, moins de la moitié y croient"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-68.csv"
+  },
+  {
+   "id": "gce-trend-67",
+   "theme": "hire",
+   "groups": [
+    "racialized"
+   ],
+   "set": 4,
+   "key": "names",
+   "title": [
+    "When names were hidden, racialized applicants gained nothing. Everyone else lost almost 7 points",
+    "Quand les noms étaient cachés, les candidats racisés n’ont rien gagné. Les autres ont perdu presque 7 points"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-67.csv"
+  },
+  {
+   "id": "gce-trend-66",
+   "theme": "life",
+   "groups": [
+    "women",
+    "disability"
+   ],
+   "set": 4,
+   "key": "late",
+   "title": [
+    "Only 28% of women executives can finish their work in regular hours. For students it is 94%",
+    "Seulement 28 % des femmes cadres arrivent à finir leur travail pendant les heures normales. Chez les étudiants, c’est 94 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-66.csv"
+  },
+  {
+   "id": "gce-trend-65",
+   "theme": "who",
+   "groups": [
+    "women",
+    "racialized",
+    "disability",
+    "indigenous"
+   ],
+   "set": 3,
+   "key": "most",
+   "title": [
+    "Eight in ten public servants belong to an equity group. So do more than half of the men",
+    "Huit fonctionnaires sur dix font partie d’un groupe d’équité. C’est aussi le cas de plus de la moitié des hommes"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-65.csv"
+  },
+  {
+   "id": "gce-trend-64",
+   "theme": "lead",
+   "groups": [
+    "racialized",
+    "black"
+   ],
+   "set": 3,
+   "key": "curtain",
+   "title": [
+    "The average hides it: into executive jobs, one racialized group is ahead by 37% and another is behind by 47%",
+    "La moyenne le cache : vers les postes de cadre, un groupe racisé est en avance de 37 % et un autre accuse un retard de 47 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-64.csv"
+  },
+  {
+   "id": "gce-trend-63",
+   "theme": "who",
+   "groups": [
+    "indigenous"
+   ],
+   "set": 3,
+   "key": "inuit",
+   "title": [
+    "An agency of 113 people has more Inuit employees than National Defence, with 28,241",
+    "Une agence de 113 personnes compte plus d’employés inuits que la Défense nationale, qui en a 28 241"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-63.csv"
+  },
+  {
+   "id": "gce-trend-62",
+   "theme": "hire",
+   "groups": [
+    "racialized"
+   ],
+   "set": 3,
+   "key": "passport",
+   "title": [
+    "Look only at citizens, and the racialized hiring gap almost disappears",
+    "En ne regardant que les citoyens, l’écart d’embauche des personnes racisées disparaît presque"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-62.csv"
+  },
+  {
+   "id": "gce-trend-61",
+   "theme": "acc",
+   "groups": [
+    "disability"
+   ],
+   "set": 3,
+   "key": "silent",
+   "title": [
+    "For every candidate with a disability who asked for help in a hiring test, another needed it and stayed silent",
+    "Pour chaque candidat en situation de handicap qui a demandé de l’aide à une évaluation, un autre en avait besoin et n’a rien dit"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-61.csv"
+  },
+  {
+   "id": "gce-trend-60",
+   "theme": "hire",
+   "groups": [
+    "disability"
+   ],
+   "set": 3,
+   "key": "clock",
+   "title": [
+    "Employees who become disabled now lose their hiring priority to the clock more often than they use it to get a job",
+    "Les employés devenus handicapés perdent maintenant leur priorité avec le temps plus souvent qu’ils ne s’en servent pour obtenir un poste"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-60.csv"
+  },
+  {
+   "id": "gce-trend-59",
+   "theme": "who",
+   "groups": [
+    "disability"
+   ],
+   "set": 3,
+   "key": "bar",
+   "title": [
+    "In one year the disability benchmark doubled, and a pass became a fail",
+    "En un an, le seuil pour le handicap a doublé, et une réussite est devenue un échec"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-59.csv"
+  },
+  {
+   "id": "gce-trend-58",
+   "theme": "speak",
+   "groups": [
+    "all"
+   ],
+   "set": 3,
+   "key": "belief",
+   "title": [
+    "Seven in ten who would stay silent say a complaint changes nothing. Last year, 45% of completed investigations found a problem",
+    "Sept personnes silencieuses sur dix croient qu’une plainte ne change rien. L’an dernier, 45 % des enquêtes terminées ont révélé un problème"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-58.csv"
+  },
+  {
+   "id": "gce-trend-57",
+   "theme": "lead",
+   "groups": [
+    "disability"
+   ],
+   "set": 3,
+   "key": "phoenix",
+   "title": [
+    "Nine years after Phoenix, fear of pay errors still keeps people from seeking promotions",
+    "Neuf ans après Phénix, la peur des erreurs de paye freine encore les demandes de promotion"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-57.csv"
+  },
+  {
+   "id": "gce-trend-56",
+   "theme": "hire",
+   "groups": [
+    "all"
+   ],
+   "set": 3,
+   "key": "robots",
+   "title": [
+    "Half the managers who hire with AI build the test with it. Half the candidates who use AI answer with it",
+    "La moitié des gestionnaires qui embauchent avec l’IA s’en servent pour créer l’évaluation. La moitié des candidats qui utilisent l’IA s’en servent pour répondre"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-56.csv"
+  },
+  {
+   "id": "gce-trend-55",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 3,
+   "key": "young",
+   "title": [
+    "Age bias in hiring is lowest at 35 to 39, the same age when discrimination at work is highest",
+    "Les préjugés liés à l’âge à l’embauche sont au plus bas de 35 à 39 ans, l’âge où la discrimination au travail est au plus haut"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-55.csv"
+  },
+  {
+   "id": "gce-trend-54",
+   "theme": "who",
+   "groups": [
+    "disability",
+    "racialized",
+    "indigenous",
+    "women"
+   ],
+   "set": 3,
+   "key": "jobs",
+   "title": [
+    "Only three job groups reach the disability benchmark: two are for lawyers and one is human resources",
+    "Seuls trois groupes d’emploi atteignent le seuil pour le handicap : deux sont des groupes d’avocats et l’autre, les ressources humaines"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-54.csv"
+  },
+  {
+   "id": "gce-trend-53",
+   "theme": "hire",
+   "groups": [
+    "women",
+    "disability",
+    "racialized",
+    "indigenous",
+    "black"
+   ],
+   "set": 3,
+   "key": "ad",
+   "title": [
+    "Tap a line in this job ad and see who stops applying",
+    "Touchez une phrase de cette annonce et voyez qui cesse de postuler"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-53.csv"
+  },
+  {
+   "id": "gce-trend-52",
+   "theme": "hire",
+   "groups": [
+    "disability",
+    "women",
+    "racialized",
+    "indigenous",
+    "black"
+   ],
+   "set": 3,
+   "key": "perjob",
+   "title": [
+    "People with disabilities sent 62 applications for every job they got. Women sent 28",
+    "Les personnes en situation de handicap ont envoyé 62 candidatures pour chaque emploi obtenu. Les femmes en ont envoyé 28"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-52.csv"
+  },
+  {
+   "id": "gce-trend-51",
+   "theme": "hire",
+   "groups": [
+    "racialized",
+    "black"
+   ],
+   "set": 3,
+   "key": "swap",
+   "title": [
+    "South Asian people are one in three racialized applicants and one in five racialized hires",
+    "Les personnes sud-asiatiques forment le tiers des candidatures racisées et le cinquième des embauches racisées"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-51.csv"
+  },
+  {
+   "id": "gce-trend-50",
+   "theme": "lead",
+   "groups": [
+    "black",
+    "racialized",
+    "indigenous",
+    "women",
+    "disability"
+   ],
+   "set": 3,
+   "key": "bilingual",
+   "title": [
+    "Black employees meet the language rules of their bilingual jobs most often. They hold 3 of every 100 executive jobs",
+    "Les employés noirs satisfont le plus souvent aux exigences de leur poste bilingue. Ils occupent 3 postes de cadre sur 100"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-50.csv"
+  },
+  {
+   "id": "gce-trend-49",
+   "theme": "lead",
+   "groups": [
+    "black",
+    "racialized",
+    "indigenous",
+    "disability"
+   ],
+   "set": 3,
+   "key": "hungry",
+   "title": [
+    "Black employees are half as likely to say they are content at their level",
+    "Les employés noirs sont deux fois moins nombreux à se dire satisfaits de leur niveau"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-49.csv"
+  },
+  {
+   "id": "gce-trend-48",
+   "theme": "hire",
+   "groups": [
+    "racialized",
+    "black"
+   ],
+   "set": 3,
+   "key": "door",
+   "title": [
+    "Two of every three appointments now happen without a job ad",
+    "Deux nominations sur trois se font maintenant sans annonce"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-48.csv"
+  },
+  {
+   "id": "gce-trend-47",
+   "theme": "hire",
+   "groups": [
+    "women",
+    "racialized",
+    "disability",
+    "indigenous"
+   ],
+   "set": 3,
+   "key": "border",
+   "title": [
+    "One border job ad drew 52,691 applications. The applicants look different from the officers",
+    "Une annonce d’emploi à la frontière a attiré 52 691 candidatures. Les candidats ne ressemblent pas aux agents"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-47.csv"
+  },
+  {
+   "id": "gce-trend-46",
+   "theme": "harm",
+   "groups": [
+    "all"
+   ],
+   "set": 3,
+   "key": "uniform",
+   "title": [
+    "36% of correctional officers who answered reported discrimination in one year. The average is 9%",
+    "36 % des agents correctionnels ayant répondu ont signalé de la discrimination en un an. La moyenne est de 9 %"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-46.csv"
+  },
+  {
+   "id": "gce-trend-44",
+   "theme": "harm",
+   "groups": [
+    "disability",
+    "women",
+    "racialized"
+   ],
+   "set": 3,
+   "key": "podium",
+   "title": [
+    "Disability is now the ground recorded most often in federal harassment and violence reports",
+    "Le handicap est maintenant le motif le plus souvent consigné dans les signalements de harcèlement et de violence au fédéral"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-44.csv"
+  },
+  {
+   "id": "gce-trend-43",
+   "theme": "hire",
+   "groups": [
+    "women",
+    "racialized",
+    "disability",
+    "indigenous"
+   ],
+   "set": 3,
+   "key": "scissors",
+   "title": [
+    "In four years, women went from 57 to 45 of every 100 applicants",
+    "En quatre ans, les femmes sont passées de 57 à 45 candidatures sur 100"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-43.csv"
+  },
+  {
+   "id": "gce-trend-42",
+   "theme": "acc",
+   "groups": [
+    "disability"
+   ],
+   "set": 3,
+   "key": "wait",
+   "title": [
+    "One employer closes an accommodation request in 24 days. Another takes 310",
+    "Un employeur règle une demande d’adaptation en 24 jours. Un autre en met 310"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-42.csv"
+  },
+  {
+   "id": "gce-trend-41",
+   "theme": "hire",
+   "groups": [
+    "indigenous",
+    "racialized",
+    "disability",
+    "women"
+   ],
+   "set": 3,
+   "key": "board",
+   "title": [
+    "Job ads limited to equity groups fell from 136 to 17 in four years",
+    "Les annonces réservées aux groupes d’équité sont passées de 136 à 17 en quatre ans"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-41.csv"
+  },
+  {
+   "id": "gce-trend-38",
+   "theme": "who",
+   "groups": [
+    "racialized"
+   ],
+   "set": 2,
+   "key": "league",
+   "title": [
+    "Natural Resources jumped eight places. Statistics Canada slid four",
+    "Ressources naturelles a gagné huit places. Statistique Canada en a perdu quatre"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-38.csv"
+  },
+  {
+   "id": "gce-trend-35",
+   "theme": "lead",
+   "groups": [
+    "racialized",
+    "indigenous",
+    "disability"
+   ],
+   "set": 2,
+   "key": "ltest",
+   "title": [
+    "On the French writing test there is no racialized gap. On English reading it is ten points",
+    "Au test d’écriture en français, aucun écart pour les candidats racisés. En lecture de l’anglais, il est de dix points"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-35.csv"
+  },
+  {
+   "id": "gce-trend-32",
+   "theme": "lead",
+   "groups": [
+    "all"
+   ],
+   "set": 2,
+   "key": "geo",
+   "title": [
+    "An employee in the capital is five times as likely to be an executive as one in Alberta",
+    "Un employé de la capitale a cinq fois plus de chances d’être cadre supérieur qu’un employé de l’Alberta"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-32.csv"
+  },
+  {
+   "id": "gce-trend-31",
+   "theme": "hire",
+   "groups": [
+    "racialized",
+    "women"
+   ],
+   "set": 2,
+   "key": "gates",
+   "title": [
+    "Ten years in a row, racialized applicants got fewer regular jobs than their share of applications",
+    "Dix ans de suite, les candidats racisés ont obtenu moins d’emplois ordinaires que leur part des candidatures"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-31.csv"
+  },
+  {
+   "id": "gce-trend-30",
+   "theme": "lead",
+   "groups": [
+    "black",
+    "disability",
+    "racialized",
+    "women",
+    "indigenous"
+   ],
+   "set": 2,
+   "key": "see",
+   "title": [
+    "The seesaw tipped for Black employees. For employees with disabilities it stayed down",
+    "La bascule a changé de côté pour les employés noirs. Pour les employés en situation de handicap, elle est restée en bas"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-30.csv"
+  },
+  {
+   "id": "gce-trend-28",
+   "theme": "prom",
+   "groups": [
+    "black",
+    "racialized",
+    "indigenous"
+   ],
+   "set": 2,
+   "key": "words",
+   "title": [
+    "45 organizations wrote about bias training in 2021. In 2024, 4 did",
+    "45 organisations ont parlé de formation sur les préjugés en 2021. En 2024, 4 l’ont fait"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-28.csv"
+  },
+  {
+   "id": "gce-trend-27",
+   "theme": "hire",
+   "groups": [
+    "racialized",
+    "indigenous",
+    "women",
+    "disability"
+   ],
+   "set": 2,
+   "key": "box",
+   "title": [
+    "Departments are ticking the equity box about half as often as in 2022",
+    "Les ministères cochent la case de l’équité environ deux fois moins souvent qu’en 2022"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-27.csv"
+  },
+  {
+   "id": "gce-trend-25",
+   "theme": "lead",
+   "groups": [
+    "women",
+    "racialized",
+    "indigenous",
+    "disability"
+   ],
+   "set": 2,
+   "key": "cliff",
+   "title": [
+    "At $80,000 a year, the share of women drops 14 points",
+    "À 80 000 $ par année, la part des femmes chute de 14 points"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-25.csv"
+  },
+  {
+   "id": "gce-trend-24",
+   "theme": "who",
+   "groups": [
+    "racialized",
+    "women",
+    "indigenous",
+    "disability"
+   ],
+   "set": 2,
+   "key": "chairs",
+   "title": [
+    "When the music stops, the chairs that disappear are the temporary ones",
+    "Quand la musique s’arrête, ce sont les chaises temporaires qui disparaissent"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-24.csv"
+  },
+  {
+   "id": "gce-trend-23",
+   "theme": "who",
+   "groups": [
+    "disability",
+    "racialized"
+   ],
+   "set": 2,
+   "key": "line",
+   "title": [
+    "Employees with disabilities and racialized employees swapped places in 15 years",
+    "Les employés en situation de handicap et les employés racisés ont échangé leur place en 15 ans"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-23.csv"
+  },
+  {
+   "id": "gce-trend-22",
+   "theme": "who",
+   "groups": [
+    "racialized",
+    "women",
+    "indigenous",
+    "disability"
+   ],
+   "set": 2,
+   "key": "sound",
+   "title": [
+    "Press play: the racialized note climbs two octaves. The women’s note barely moves",
+    "Appuyez sur lecture : la note des employés racisés monte de deux octaves. Celle des femmes bouge à peine"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-22.csv"
+  },
+  {
+   "id": "gce-trend-21",
+   "theme": "prom",
+   "groups": [
+    "black",
+    "racialized",
+    "indigenous"
+   ],
+   "set": 2,
+   "key": "dunno",
+   "title": [
+    "Did the Call to Action work? The most common answer is “I don’t know”",
+    "L’appel à l’action a-t-il fonctionné? La réponse la plus fréquente est « je ne sais pas »"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-21.csv"
+  },
+  {
+   "id": "gce-trend-20",
+   "theme": "who",
+   "groups": [
+    "women"
+   ],
+   "set": 1,
+   "key": "swap",
+   "title": [
+    "One in three women would have to change jobs to even things out",
+    "Une femme sur trois devrait changer d’emploi pour que tout soit réparti également"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-20.csv"
+  },
+  {
+   "id": "gce-trend-18",
+   "theme": "who",
+   "groups": [
+    "disability"
+   ],
+   "set": 1,
+   "key": "oth",
+   "title": [
+    "The government’s largest disability category is “Other”",
+    "La plus grande catégorie de handicap du gouvernement est « Autre »"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-18.csv"
+  },
+  {
+   "id": "gce-trend-15",
+   "theme": "lead",
+   "groups": [
+    "racialized",
+    "black",
+    "indigenous"
+   ],
+   "set": 1,
+   "key": "crowd",
+   "title": [
+    "One executive for every 24 people in one group, one for every 121 in another",
+    "Un cadre supérieur pour 24 personnes dans un groupe, un pour 121 dans un autre"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-15.csv"
+  },
+  {
+   "id": "gce-trend-13",
+   "theme": "lead",
+   "groups": [
+    "black",
+    "racialized",
+    "indigenous",
+    "women",
+    "disability"
+   ],
+   "set": 1,
+   "key": "door2",
+   "title": [
+    "77 executives were hired from outside. None of them was Black",
+    "77 cadres supérieurs sont venus de l’extérieur. Aucun n’était noir"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-13.csv"
+  },
+  {
+   "id": "gce-trend-11",
+   "theme": "speak",
+   "groups": [
+    "all"
+   ],
+   "set": 1,
+   "key": "ice",
+   "title": [
+    "Of every 100 people who faced discrimination, 93 did not file a complaint",
+    "Sur 100 personnes ayant vécu de la discrimination, 93 n’ont pas porté plainte"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-11.csv"
+  },
+  {
+   "id": "gce-trend-09",
+   "theme": "who",
+   "groups": [
+    "indigenous"
+   ],
+   "set": 1,
+   "key": "door",
+   "title": [
+    "For the first time in nine years of figures, more Indigenous employees left than joined",
+    "Pour la première fois en neuf ans de données, plus d’employés autochtones sont partis qu’arrivés"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-09.csv"
+  },
+  {
+   "id": "gce-trend-08",
+   "theme": "who",
+   "groups": [
+    "all"
+   ],
+   "set": 1,
+   "key": "young",
+   "title": [
+    "The number of employees under 30 fell by three in ten in two years",
+    "Le nombre d’employés de moins de 30 ans a chuté de trois sur dix en deux ans"
+   ],
+   "csv": "data/hidden-facts/csv/GCE-TREND-08.csv"
+  }
+ ]
+}

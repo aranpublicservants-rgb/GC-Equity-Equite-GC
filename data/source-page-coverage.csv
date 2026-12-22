@@ -547,6 +547,7 @@ GC-0061,PSES,global-affairs-canada/index.html,Integrated,pses2022ee:pses2022_ee_
 GC-0061,PSES,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,health-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
+GC-0061,PSES,hidden-facts.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
 GC-0061,PSES,housing-infrastructure-and-communities-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0061,PSES,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv; data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-fps.csv
@@ -813,6 +814,7 @@ GC-0062,PSES,global-affairs-canada/index.html,Integrated,pses2022ee:pses2022_ee_
 GC-0062,PSES,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,health-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
+GC-0062,PSES,hidden-facts.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
 GC-0062,PSES,housing-infrastructure-and-communities-canada/index.html,Integrated,pses2022ee:pses2022_ee_orgs (department profile)
 GC-0062,PSES,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/pses-2022-23-equity-2026-12/pses-2022-23-ee-subgroups-by-department.csv
@@ -1160,6 +1162,7 @@ GC-0066,PSES,global-affairs-canada/index.html,Integrated (dedicated),assets/depa
 GC-0066,PSES,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,health-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
+GC-0066,PSES,hidden-facts.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
 GC-0066,PSES,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),assets/department-key-findings.json; assets/department-profile-index.json
@@ -1795,6 +1798,7 @@ GC-0080,PSES,global-affairs-canada/index.html,Integrated,wave2:pses2024_hrinfo_o
 GC-0080,PSES,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,health-canada/index.html,Integrated,wave2:pses2024_hrinfo_orgs (department profile)
+GC-0080,PSES,hidden-facts.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
 GC-0080,PSES,housing-infrastructure-and-communities-canada/index.html,Integrated,wave2:pses2024_hrinfo_orgs (department profile)
 GC-0080,PSES,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave2-pses-2026-12/pses-2024-hrinfo-org-size-mandate-exec.csv
@@ -2888,6 +2892,7 @@ GC-0121,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0121,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0121,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0121,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3184,6 +3189,7 @@ GC-0124,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0124,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0124,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0124,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -3449,6 +3455,7 @@ GC-0125,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0125,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0125,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0125,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4240,6 +4247,7 @@ GC-0141,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0141,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0141,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0141,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -4519,6 +4527,7 @@ GC-0143,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0143,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0143,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0143,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5209,6 +5218,7 @@ GC-0146,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0146,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0146,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0146,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -5473,6 +5483,7 @@ GC-0147,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0147,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0147,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0147,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -8336,6 +8347,7 @@ GC-0161,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0161,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0161,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0161,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -8600,6 +8612,7 @@ GC-0162,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0162,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0162,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0162,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9301,6 +9314,7 @@ GC-0165,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0165,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0165,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0165,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9565,6 +9579,7 @@ GC-0166,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0166,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0166,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0166,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -9830,6 +9845,7 @@ GC-0167,PSC-surveys,global-affairs-canada/index.html,Integrated (dedicated),data
 GC-0167,PSC-surveys,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,health-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
+GC-0167,PSC-surveys,hidden-facts.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
 GC-0167,PSC-surveys,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/snps-wave1-2026-12/snps-wave1-summary.json
@@ -10764,6 +10780,7 @@ GC-0228,PSC-staffing,global-affairs-canada/index.html,Integrated,wave3:psc_dashb
 GC-0228,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,health-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
+GC-0228,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0228,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0228,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -11028,6 +11045,7 @@ GC-0229,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0229,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0229,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0229,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -11292,6 +11310,7 @@ GC-0230,PSC-staffing,global-affairs-canada/index.html,Integrated,wave11dash:psc_
 GC-0230,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,health-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
+GC-0230,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0230,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave11dash:psc_dash_hiring_age_org (department profile)
 GC-0230,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -11556,6 +11575,7 @@ GC-0231,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0231,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
+GC-0231,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
 GC-0231,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/psc/demo_ee.csv
@@ -11823,6 +11843,7 @@ GC-0233,PSC-staffing,global-affairs-canada/index.html,Integrated,wave11dash:psc_
 GC-0233,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,health-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
+GC-0233,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0233,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave11dash:psc_dash_hiring_group_org (department profile)
 GC-0233,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12087,6 +12108,7 @@ GC-0234,PSC-staffing,global-affairs-canada/index.html,Integrated,wave11dash:psc_
 GC-0234,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,health-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
+GC-0234,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0234,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave11dash:psc_dash_hiring_region_org (department profile)
 GC-0234,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12351,6 +12373,7 @@ GC-0235,PSC-staffing,global-affairs-canada/index.html,Integrated,wave3:psc_dashb
 GC-0235,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,health-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
+GC-0235,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0235,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0235,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12615,6 +12638,7 @@ GC-0236,PSC-staffing,global-affairs-canada/index.html,Integrated,wave3:psc_dashb
 GC-0236,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,health-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
+GC-0236,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0236,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0236,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -12881,6 +12905,7 @@ GC-0238,PSC-staffing,global-affairs-canada/index.html,Integrated,wave3:psc_dashb
 GC-0238,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,health-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
+GC-0238,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0238,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave3:psc_dashboard_org_flows (department profile)
 GC-0238,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13157,6 +13182,7 @@ GC-0243,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0243,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0243,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0243,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13421,6 +13447,7 @@ GC-0244,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0244,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0244,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0244,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13685,6 +13712,7 @@ GC-0245,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0245,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0245,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0245,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -13949,6 +13977,7 @@ GC-0246,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0246,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0246,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0246,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14213,6 +14242,7 @@ GC-0247,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0247,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0247,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0247,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14477,6 +14507,7 @@ GC-0248,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0248,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0248,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0248,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -14741,6 +14772,7 @@ GC-0249,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0249,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0249,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0249,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15005,6 +15037,7 @@ GC-0250,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0250,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0250,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0250,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15269,6 +15302,7 @@ GC-0251,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0251,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0251,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0251,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15533,6 +15567,7 @@ GC-0252,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0252,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0252,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0252,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -15797,6 +15832,7 @@ GC-0253,PSC-staffing,global-affairs-canada/index.html,Integrated (dedicated),dat
 GC-0253,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,health-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
+GC-0253,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
 GC-0253,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave3-psc-staffing-2026-12/psc-dashboard-inflow-outflow-reappointments-ads.csv
@@ -17304,6 +17340,7 @@ GC-0295,PSC-staffing,global-affairs-canada/index.html,Integrated,wave4:tbs_ex_by
 GC-0295,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,health-canada/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
+GC-0295,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0295,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
 GC-0295,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -17568,6 +17605,7 @@ GC-0296,PSC-staffing,global-affairs-canada/index.html,Integrated,wave4:tbs_ex_by
 GC-0296,PSC-staffing,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,health-canada/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
+GC-0296,PSC-staffing,hidden-facts.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0296,PSC-staffing,housing-infrastructure-and-communities-canada/index.html,Integrated,wave4:tbs_ex_by_department (department profile)
 GC-0296,PSC-staffing,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -18208,6 +18246,7 @@ GC-0342,TBS-EE-reports,global-affairs-canada/index.html,Integrated,wave4:tbs_dep
 GC-0342,TBS-EE-reports,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,health-canada/index.html,Integrated,wave4:tbs_dept_ee_2017_2025 (department profile)
+GC-0342,TBS-EE-reports,hidden-facts.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
 GC-0342,TBS-EE-reports,housing-infrastructure-and-communities-canada/index.html,Integrated,wave4:tbs_dept_ee_2017_2025 (department profile)
 GC-0342,TBS-EE-reports,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/october-2026/TBS_EE_executives_by_EX_level_with_WFA_2017-2025.csv; data/october-2026/TBS_EE_representation_with_WFA_2017-2025.csv; data/tbs-departmental-representation-2017-2025.json
@@ -18473,6 +18512,7 @@ GC-0343,TBS-EE-reports,global-affairs-canada/index.html,Integrated (dedicated),d
 GC-0343,TBS-EE-reports,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,health-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
+GC-0343,TBS-EE-reports,hidden-facts.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
 GC-0343,TBS-EE-reports,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/october-2026/TBS_Indigenous_subgroups_by_department_2025.csv; data/october-2026/TBS_disability_subgroups_by_department_2024.csv
@@ -18738,6 +18778,7 @@ GC-0344,TBS-EE-reports,global-affairs-canada/index.html,Integrated (dedicated),d
 GC-0344,TBS-EE-reports,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,health-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
+GC-0344,TBS-EE-reports,hidden-facts.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0344,TBS-EE-reports,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19011,6 +19052,7 @@ GC-0347,TBS-EE-reports,global-affairs-canada/index.html,Integrated (dedicated),d
 GC-0347,TBS-EE-reports,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,health-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
+GC-0347,TBS-EE-reports,hidden-facts.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0347,TBS-EE-reports,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19276,6 +19318,7 @@ GC-0348,TBS-EE-reports,global-affairs-canada/index.html,Integrated (dedicated),d
 GC-0348,TBS-EE-reports,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,health-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
+GC-0348,TBS-EE-reports,hidden-facts.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0348,TBS-EE-reports,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
@@ -19548,6 +19591,7 @@ GC-0351,TBS-EE-reports,global-affairs-canada/index.html,Integrated (dedicated),d
 GC-0351,TBS-EE-reports,great-lakes-pilotage-authority-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,hazardous-materials-information-review-commission/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,health-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
+GC-0351,TBS-EE-reports,hidden-facts.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,historic-sites-and-monuments-board-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,housing-infrastructure-and-communities-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv
 GC-0351,TBS-EE-reports,human-rights-tribunal-of-canada/index.html,Integrated (dedicated),data/wave4-tbs-employers-2026-12/tbs-executives-levels-region-fol-wfa.csv

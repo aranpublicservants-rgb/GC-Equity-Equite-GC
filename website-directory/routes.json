@@ -1446,6 +1446,12 @@
     "group": "departments"
   },
   {
+    "path": "hidden-facts.html",
+    "en": "Hidden facts by theme",
+    "fr": "Faits cachés par thème",
+    "group": "comparisons"
+  },
+  {
     "path": "where-data-agree.html",
     "en": "Where the data agree",
     "fr": "Là où les données concordent",

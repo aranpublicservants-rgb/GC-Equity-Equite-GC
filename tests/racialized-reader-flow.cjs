@@ -31,9 +31,9 @@ const route='racialized-racises/';
   const expectedOutline=['#gce-group-overview','#findings','#representation','#experience','#groups',
    '#intersections','#what','#trend','#wave2-pses','#pses-2022-23-equity','#explorer','#staffing',
    '#wave3-psc','#wave6-hist','#wave8-pses-data','#careers','#wave5-silos','#pay','#departments',
-   '#wave4-tbs','#branches','#audit','#gaps','#law','#ask','#sources'];
+   '#wave4-tbs','#branches','#audit','#gaps','#law','#ask','#sources','#hidden-facts'];
   A.deepEqual(await menu.locator('a[href^="#"]').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),
-   expectedOutline,'one overview, 18 original page sections and 7 original data panels');
+   expectedOutline,'one overview, 18 original page sections, 7 original data panels and the hidden facts block');
   const overview=menu.locator('a[data-gce-group-overview]');
   await p.waitForFunction(()=>document.querySelector('a[data-gce-group-overview]')?.getAttribute('aria-current')==='location');
   A.equal(await overview.innerText(),lang==='fr'?'Aperçu':'Overview');

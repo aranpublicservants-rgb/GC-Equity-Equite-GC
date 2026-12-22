@@ -1,0 +1,13 @@
+﻿graph_id,Group (EN),Groupe (FR),Compared rate (EN),Taux comparé (FR),Statistically significant (EN),Statistiquement significatif (FR)
+GCE-TREND-64,All racialized employees,Tous les employés racisés,-3.4%,"-3,4 %",No,Non
+GCE-TREND-64,Black,Noirs,+36.9%,"+36,9 %",Yes,Oui
+GCE-TREND-64,Chinese,Chinois,-47.2%,"-47,2 %",Yes,Oui
+GCE-TREND-64,Filipino,Philippins,-41.8%,"-41,8 %",No,Non
+GCE-TREND-64,Japanese,Japonais,-37.9%,"-37,9 %",No,Non
+GCE-TREND-64,Korean,Coréens,+57.6%,"+57,6 %",No,Non
+GCE-TREND-64,Latin American,Latino-Américains,+16.7%,"+16,7 %",No,Non
+GCE-TREND-64,Mixed origin,Origine mixte,+16.8%,"+16,8 %",No,Non
+GCE-TREND-64,South Asian,Sud-Asiatiques,-12.1%,"-12,1 %",No,Non
+GCE-TREND-64,Southeast Asian,Asie du Sud-Est,-22.3%,"-22,3 %",No,Non
+GCE-TREND-64,"W. Asian, N. African, Arab","Asie O., Afr. N., Arabes",+2.9%,"+2,9 %",No,Non
+GCE-TREND-64,Other groups,Autres groupes,+10.1%,"+10,1 %",No,Non

@@ -38,6 +38,8 @@ const server=http.createServer((req,res)=>{let pathname;try{pathname=decodeURICo
   await findings.locator('select').selectOption({index:Math.min(1,choices-1)});
   await findings.getByRole('button',{name:lang==='fr'?'Créer une invite de note':'Create briefing prompt',exact:true}).click();
   const prompt=await findings.locator('textarea').inputValue();assert.match(prompt,/2024/);assert.match(prompt,/canada\.ca/);
+  // The ISC profile keeps its detailed sections behind one button. A link to the section opens it, as it does for a visitor.
+  await p.evaluate(()=>{location.hash='branch-results';});
   const branch=p.locator('#branch-results');await branch.scrollIntoViewIfNeeded();await branch.locator('#gce-branch-view').waitFor({timeout:60000});
   /* ISC opens on its own branch chart (#165); the compact comparison is the next choice. */
   assert.equal(await branch.locator('#gce-branch-view').inputValue(),'table');await branch.locator('figure.isc-branch-compare').waitFor({state:'visible',timeout:60000});

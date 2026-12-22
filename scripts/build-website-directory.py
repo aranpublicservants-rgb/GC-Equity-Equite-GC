@@ -11,6 +11,7 @@ OUT=ROOT/'website-directory/routes.json'
 old=json.loads(OUT.read_text())
 previous={r['path']:r for r in old}
 CURATED_LABELS={
+  'hidden-facts.html': ('Hidden facts by theme', 'Faits cachés par thème', 'comparisons'),
   'barrier-finder.html': ('Find where barriers may be', 'Repérer où se situent les obstacles possibles', 'comparisons'),
   'systemic-change/decision-tools/': ('Tools to review decisions and processes', 'Outils pour examiner les décisions et les processus', 'systemic'),
   'communities/filipino/': ('Filipino public servants in the federal public service', 'Fonctionnaires philippins dans la fonction publique fédérale', 'groups'),

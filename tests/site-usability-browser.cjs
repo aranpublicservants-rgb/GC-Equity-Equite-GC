@@ -36,6 +36,8 @@ const out=process.argv[2]||'site-usability-report.json',report={pages:files.leng
    assert.equal(await page.locator('#dept-table ~ p a[download][href="data/csv/women-by-organization-2025.csv"]:visible').first().getAttribute('href'),
     'data/csv/women-by-organization-2025.csv');
   }
+  // The ISC profile keeps its detailed sections behind one button. Open them the way a visitor does.
+  if(route==='isc/')await page.locator('.isc-master-reveal:visible').first().click();
   const panel=page.locator('details[data-gce-original-source]:visible').first();await panel.waitFor({timeout:15000});if(!await panel.evaluate(e=>e.open))await panel.locator('summary').first().click();await panel.locator('.gce-context-files-body > a').first().waitFor({timeout:30000});
   if(groups.includes(route)){const select=panel.locator('select').first();await select.waitFor();assert.ok(await select.locator('option').count()>1);const org=await select.locator('option').nth(1).getAttribute('value');await select.selectOption(org);}
   if(route!=='bank-of-canada/'){const read=panel.getByRole('button',{name:lang==='fr'?'Lire les lignes originales':'Read original rows'});await read.click();try{await panel.locator('.gce-context-preview > .table-scroll > table > tbody > tr').first().waitFor({timeout:30000})}catch(error){throw Error('Source preview: '+(await panel.locator('.gce-context-preview').innerText()).slice(0,300)+'; '+error.message)}assert.ok(await panel.locator('.gce-context-preview > .table-scroll > table > tbody > tr').count()>0);}
