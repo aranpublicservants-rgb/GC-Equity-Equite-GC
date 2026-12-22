@@ -40,3 +40,5 @@ Limits that apply to all: a link between departments does not describe one perso
 Not used: lateral moves and discrimination, work outside the capital and harassment, hires under 35, and province of hiring and disability. They did not hold up in a second test.
 
 Checks: every published strength recomputed from its CSV; branch counts and the 2024 to 2026 staff change recounted from the source files with separate code; every view, choice and slider in English and French at 390 and 1280 pixels.
+
+Correction, December 22, 2026, about an hour after the second release: GCE-TREND-119 compared harassment in 2018 to 2022 with harassment in 2024 and said the question had not changed. The survey changed its definition of harassment in 2024 (tracking sheet, QA AND HOLDS, V17-PSES-HARASSMENT-DEFINITION). The chart now stops at 2022, where the link still holds (0.47, 0.64 and 0.68). GCE-TREND-120 now compares discrimination only, from 2011 to 2019, 2020, 2022 and 2024. GCE-TREND-115, 116, 117 and 124 look at each year separately and now carry a note about the definition.

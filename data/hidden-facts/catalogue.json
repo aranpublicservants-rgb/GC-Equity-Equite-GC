@@ -512,8 +512,8 @@
    "set": 5,
    "key": "old11",
    "title": [
-    "Thirteen years later, the departments with the most harassment are often the same ones",
-    "Treize ans plus tard, les ministères où le harcèlement est le plus courant sont souvent les mêmes"
+    "Departments with more discrimination in 2011 still tend to report more of it 13 years later",
+    "Les ministères où la discrimination était plus élevée en 2011 tendent encore à en déclarer plus 13 ans plus tard"
    ],
    "csv": "data/hidden-facts/csv/GCE-TREND-120.csv"
   },
@@ -526,8 +526,8 @@
    "set": 5,
    "key": "harst",
    "title": [
-    "Six years later, the same departments still report the most harassment",
-    "Six ans plus tard, les mêmes ministères déclarent encore le plus de harcèlement"
+    "Four years later, the same departments still reported the most harassment",
+    "Quatre ans plus tard, les mêmes ministères déclaraient encore le plus de harcèlement"
    ],
    "csv": "data/hidden-facts/csv/GCE-TREND-119.csv"
   },
