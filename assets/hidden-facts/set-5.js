@@ -4,7 +4,7 @@
  * Strength is Spearman's rank correlation. Groups of three use the middle (median) value. */
 GCEHiddenFacts.define(5, H => {
 'use strict';
-const {T,nf,pc,el,mk,line,txt,path,RED,BL,MU,INK,drawing,upd,D}=H;let L=0;
+const {T,pc,el,mk,line,txt,path,RED,BL,MU,INK,drawing,upd,D}=H,nf=(v,d)=>H.nf(v,d).replace(/^-(0[.,]?0*)$/,'$1');let L=0;
 const N=D.names,SPEC=D.C,st={},last={};
 // Text is measured off the page, so a long page is not laid out again for every label.
 let pen=null;const tw=(t,b)=>{if(!pen){pen=document.createElement('canvas').getContext('2d');pen.f=getComputedStyle(document.body).fontFamily;}pen.font=(b?'700 ':'')+'13px '+pen.f;return pen.measureText(t).width;};
@@ -122,7 +122,7 @@ function chance(g,W,k){
   const {out,real}=s.sh,x0=14,x1=W-14,x=v=>x0+(v+1)/2*(x1-x0),B=60,bin=Array(B).fill(0);out.forEach(v=>bin[Math.max(0,Math.min(B-1,Math.floor((v+1)/2*B)))]++);const h=230,mx=Math.max(20,...bin),bw=(x1-x0)/B;
   bin.forEach((v,i)=>{if(!v)return;const c=(i+.5)/B*2-1,far=Math.abs(c)>=Math.abs(real);mk(g,'rect',{x:x0+i*bw+.5,y:h-v/mx*170,width:bw-1,height:v/mx*170,fill:far?RED:BL,opacity:.7});});
   line(g,x(real),40,x(real),h,RED,3);const e=txt(g,x(real),30,T('Real link: ','Lien réel : ')+nf(real,2),'b',real>.45?'end':real<-.45?'start':'middle',{style:'font-size:15px'});strip(g,W,h+6,[real,0,0],1);
-  txt(g,14,h+48,T('Blue: links that chance alone produced','Bleu : liens produits par le seul hasard'),'','start',{style:'font-size:13px'});
+  txt(g,14,h+48,T('Bars: links from chance. Red: as strong or stronger','Barres : hasard. Rouge : aussi fort ou plus'),'','start',{style:'font-size:13px'});
   const b=mk(g,'g',{tabindex:0,role:'button','aria-label':T('Shuffle again','Mélanger de nouveau'),style:'cursor:pointer'});mk(b,'rect',{x:14,y:h+62,width:150,height:36,rx:5,fill:'var(--bg)',stroke:BL});txt(b,89,h+85,T('Shuffle again','Mélanger encore'),'','middle');b.onclick=()=>shuffle(k);b.onkeydown=q=>{if(q.key==='Enter'||q.key===' '){q.preventDefault();shuffle(k);}};
   return h+108;
 }
