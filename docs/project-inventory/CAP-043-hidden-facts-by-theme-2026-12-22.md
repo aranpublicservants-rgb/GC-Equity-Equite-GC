@@ -18,3 +18,5 @@ Tests changed in the same pull request, with no assertion removed:
 
 - `tests/racialized-reader-flow.cjs` and `tests/site-outline-all-routes.cjs` expect the new menu entry on the Racialized page (26 entries, was 25).
 - `tests/organization-alphabet-navigation.cjs`, `tests/local-equity-ai-browser.cjs` and `tests/site-usability-browser.cjs` press the ISC profile's own button before they look at its detailed sections. The ISC page began keeping those sections behind one button on December 19 and 20, and these three tests had not followed. The built-in tools test was already failing on `main` (December 20) and the directory test on another open pull request (December 21).
+
+Follow-up, December 22, 2026: the live check found that the first homepage link sat in a panel that readers do not see on the main page. The link is now in the visible "Explore and compare" list and in "All links by topic", and the page shows its own name in the breadcrumb. The homepage link counts in `tests/home-entry-navigation.cjs`, `tests/home-specialized-links.json` and `tests/site-outline-all-routes.cjs` went up by one.

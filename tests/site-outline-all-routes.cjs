@@ -269,11 +269,11 @@ async function auditAranAccessibility(page){
         return p;
        });
        const essential=['barrier-comparisons/','duty-to-accommodate/',t.lang==='fr'?'recourse/fr/':'recourse/','equity-history/','systemic-change/'];
-       if(pages.length!==47||new Set(pages).size!==47||pages.some(path=>path.includes('/isc/')||path.endsWith('/isc'))||essential.some(path=>!routes.includes(new URL(path,location.href).pathname)))findings.push('home-public-start');
+       if(pages.length!==48||new Set(pages).size!==48||pages.some(path=>path.includes('/isc/')||path.endsWith('/isc'))||essential.some(path=>!routes.includes(new URL(path,location.href).pathname)))findings.push('home-public-start');
        const data=[...hub.querySelectorAll('.gce-home-data-cluster')];
        if(data.length!==3||data.some((section,i)=>{
         const title=section.querySelector('h4');
-        return !title||!inOpenTheme(title,()=>visible(title))||section.querySelectorAll('ul>li>a').length!==[6,2,5][i];
+        return !title||!inOpenTheme(title,()=>visible(title))||section.querySelectorAll('ul>li>a').length!==[6,2,6][i];
        }))findings.push('home-public-categories');
 
       }
