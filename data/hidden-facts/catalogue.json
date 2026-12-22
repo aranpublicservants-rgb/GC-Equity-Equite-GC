@@ -1188,34 +1188,6 @@
     "Le nombre d’employés de moins de 30 ans a chuté de trois sur dix en deux ans"
    ],
    "csv": "data/hidden-facts/csv/GCE-TREND-08.csv"
-  },
-  {
-   "id": "gce-trend-07",
-   "theme": "prom",
-   "groups": [
-    "racialized"
-   ],
-   "set": 1,
-   "key": "late",
-   "title": [
-    "Promises due in 2003 and 2005 arrived 16 and 18 years late",
-    "Des promesses prévues pour 2003 et 2005 sont arrivées avec 16 et 18 ans de retard"
-   ],
-   "csv": "data/hidden-facts/csv/GCE-TREND-07.csv"
-  },
-  {
-   "id": "gce-trend-04",
-   "theme": "who",
-   "groups": [
-    "disability"
-   ],
-   "set": 1,
-   "key": "flow",
-   "title": [
-    "10,800 more employees with disabilities, and hiring does not explain them",
-    "10 800 employés en situation de handicap de plus, que l’embauche n’explique pas"
-   ],
-   "csv": "data/hidden-facts/csv/GCE-TREND-04.csv"
   }
  ]
 }

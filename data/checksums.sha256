@@ -274,7 +274,7 @@ c599858349862a5deb37536f5cb50d465dc8c718b0c0494006a43067b33ca9e1  assets/gce-tab
 aafe718acbe93009e900ebaf8c10498281dd7b8cf15ab857fad6cbf1314b5b39  assets/hidden-facts/core.css
 55649963deedfdf7e20e47d3ded40481183e6dfe5f1a96fc755138a90426d30e  assets/hidden-facts/core.js
 0814a02b8cbabb9ffd0de76e82d47d270f70e40793dad78cc7538356b64aac92  assets/hidden-facts/page.js
-8d8c571daa413cfe3f1d71031eeca39d0954d97005f3a56d09d73aa1d1065d99  assets/hidden-facts/set-1.js
+22a5383d9e1f6906643302ed487c7ee96eb420493f98eadec6dd86b4e6d1b2fb  assets/hidden-facts/set-1.js
 22435ebe78247755f3b19bfefe2b0aa6b322fadcbab20887bd9dd94a0c32ea54  assets/hidden-facts/set-2.js
 bd0b3576608a80a43a558dfa250febadc4891aac69000fef2a608cf22e17ca56  assets/hidden-facts/set-3.js
 109f2a603e91af1d3ef43ee2c9d2238d9e0d1b102d7e169d6ecb4b197b72f17c  assets/hidden-facts/set-4.js
@@ -864,9 +864,7 @@ ce686acad84d5adb7959a5d30fa0f464afe830baa9b44b4a796fa8d9531d6e05  data/gc-0252-p
 227e6b91d85e67fbee5068eb1a2bd32e67c4eae611d7125375d5161846a6c73b  data/gc-0252-profile-snapshots/stc.csv
 5f92d03ff9096f0ad2384a42d3c12bcb0828e2132b17049588c146d3b9e638ab  data/gc-0252-profile-snapshots/svc.csv
 2482eb0504d1c36a91a6070d9236c872fa81b5543f26de9dbb36d8fe5091ea5d  data/gc-0252-profile-snapshots/tbd.csv
-0b6824187865ecd51890503d69bd3a072cbaee6e3068ef0cd1d1937a6090599d  data/hidden-facts/catalogue.json
-8346f00466c2287bea79d88e05c0a40b19d75c6f6a61e7d9e17f30db2c1ad247  data/hidden-facts/csv/GCE-TREND-04.csv
-c1576351aff3a2916f77982f9d28e504d9ef169f1ab2c0eac86055de59ae79c0  data/hidden-facts/csv/GCE-TREND-07.csv
+ae2998a0497a698df8c3492391a4b409b7600a5995f5d257d191374d3b6dca03  data/hidden-facts/catalogue.json
 fa4a69c45d0c16d5007d3ae2106cb1e0eb340fc1a791c0d73fb9cfe718afee7a  data/hidden-facts/csv/GCE-TREND-08.csv
 eef2cae0a4ca519eb7c9d236e458d52cf18c6afff7900a64523671c02d587550  data/hidden-facts/csv/GCE-TREND-09.csv
 0e2ca8026f5c19d85023451e225d71eb05479dc85c3aebd87f3e1529ed136fa1  data/hidden-facts/csv/GCE-TREND-11.csv
@@ -935,7 +933,7 @@ e62c6bfd625531244c3dc9d5ee1dc98c09be5bd1b4712acda42252cd52d47bc4  data/hidden-fa
 d6ab7c25783d0d70c82fd7844d006c5c4699567ea834ae5509179ad3f1a57fed  data/hidden-facts/csv/GCE-TREND-88.csv
 72cfdf74f4e71e337a95bdfd8d7a636411823a62c201be906e2651650d68a45b  data/hidden-facts/csv/GCE-TREND-89.csv
 6c13dcc3169096cdf5803450c17de431375b3d2d2ff64d3cca3045f6cf2f62f7  data/hidden-facts/csv/GCE-TREND-90.csv
-921c7046796a28134a977a3bb76be188c91332e52932f1c9a72cc37b0e4e389c  data/hidden-facts/set-1.json
+c8e2441ab05dedf89758753a1de845ef6402ce5fb79df17286d0ed849a22000f  data/hidden-facts/set-1.json
 aa900f2bfc5ff6ef27829cdc8d021e2694089109e9382b571ccf1cd1c9350a8d  data/hidden-facts/set-2.json
 ad02133493059e41bf1768a213ffb3f5a78c59e9fa722024484d1c226333c75c  data/hidden-facts/set-3.json
 16ed6a192aa6e4c2911346e065a07bf663e5790dc00ecc65df9ba80388d8f577  data/hidden-facts/set-4.json
