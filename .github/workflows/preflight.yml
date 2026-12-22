@@ -18,11 +18,11 @@ jobs:
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Test syntax preflight guards
@@ -82,7 +82,7 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
           python3 scripts/compare-department-builder-drift.py --base "$BASE_SHA" --output-dir "${RUNNER_TEMP}/department-builder-review"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && steps.syntax.outputs.deep_department_audit == 'true'
         with:
           name: department-builder-review
