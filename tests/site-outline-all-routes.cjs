@@ -374,7 +374,7 @@ async function auditAranAccessibility(page){
        const titleStyle=h1.length===1&&getComputedStyle(h1[0]);
        const expectedTitle=t.width===1280?'57.6px':t.width===320?'65.6px':'32.8px';
        if(!titleStyle||titleStyle.fontSize!==expectedTitle)findings.push('racialized-aran-title-size');
-       if(!outline||!visible(outline)||outline.querySelectorAll('nav a[href^="#"]').length!==25||!menu||menu.open!==(t.width>720)||!summary||
+       if(!outline||!visible(outline)||outline.querySelectorAll('nav a[href^="#"]').length!==26||!menu||menu.open!==(t.width>720)||!summary||
           (t.width<=720&&(!visible(summary)||summary.getBoundingClientRect().height<44)))findings.push('racialized-aran-outline');
        if(!cta||cta.getAttribute('href')!=='#findings'||!target||target.getAttribute('tabindex')!=='-1'||target.getAttribute('aria-labelledby')!=='findings-h')findings.push('racialized-aran-findings-jump');
        const local=new Set([...content?.querySelectorAll('.hero .related-community a[href]')||[]].filter(visible).map(a=>new URL(a.href).pathname+new URL(a.href).search));

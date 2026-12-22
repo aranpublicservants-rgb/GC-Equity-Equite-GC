@@ -16,5 +16,5 @@ Checks: `python3 scripts/check-site.py`; every chart, choice and slider in Engli
 
 Tests changed in the same pull request, with no assertion removed:
 
-- `tests/racialized-reader-flow.cjs` expects the new menu entry on the Racialized page.
+- `tests/racialized-reader-flow.cjs` and `tests/site-outline-all-routes.cjs` expect the new menu entry on the Racialized page (26 entries, was 25).
 - `tests/organization-alphabet-navigation.cjs`, `tests/local-equity-ai-browser.cjs` and `tests/site-usability-browser.cjs` press the ISC profile's own button before they look at its detailed sections. The ISC page began keeping those sections behind one button on December 19 and 20, and these three tests had not followed. The built-in tools test was already failing on `main` (December 20) and the directory test on another open pull request (December 21).
