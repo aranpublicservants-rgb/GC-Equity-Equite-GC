@@ -81,7 +81,7 @@
         tb.textContent = ''; const r = C.tab(); el(tb, 'caption', pick(text.h)); const hr = el(el(tb, 'thead'), 'tr'); r[0].forEach(x => { el(hr, 'th', x || T('Result', 'Résultat')).scope = 'col'; }); const bd = el(tb, 'tbody'); r.slice(1).forEach(q => { const w = el(bd, 'tr'); q.forEach((x, i) => { const c = el(w, i ? 'td' : 'th', x); if (!i) c.scope = 'row'; }); });
       },
       words() {
-        kick.textContent = pick(text.g); h.textContent = pick(text.h); a1.textContent = T('What the picture shows', 'Ce que montre l’image'); b1.textContent = pick(text.w); a2.textContent = T('What to keep in mind', 'Ce qu’il faut garder en tête'); b2.textContent = pick(text.n);
+        kick.textContent = pick(text.g); h.textContent = pick(text.h); if (!o.shown) svg.setAttribute('aria-label', pick(text.h)); a1.textContent = T('What the picture shows', 'Ce que montre l’image'); b1.textContent = pick(text.w); a2.textContent = T('What to keep in mind', 'Ce qu’il faut garder en tête'); b2.textContent = pick(text.n);
         s1.textContent = T('Sources', 'Sources'); ul.textContent = ''; text.s.forEach(x => el(ul, 'li', pick(x))); s2.textContent = T('See the numbers', 'Voir les chiffres'); sc.setAttribute('aria-label', T('Table of figures', 'Tableau des chiffres'));
         down.textContent = T('Download the numbers (CSV)', 'Télécharger les chiffres (CSV)'); down.setAttribute('aria-label', down.textContent + ' : ' + pick(text.h));
       },
