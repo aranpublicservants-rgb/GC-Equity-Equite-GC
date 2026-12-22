@@ -84,7 +84,7 @@ async function verify(browser,lang,width){
       const [left,tools]=await Promise.all([rail.boundingBox(),entry.locator('.gce-launch-tools').boundingBox()]);
       assert.ok(left.x<tools.x&&Math.abs(left.y+left.height-tools.y-tools.height)<=1,'rail is left of and stops at Tools and resources');
     }
-    assert.deepEqual(await entry.locator('.gce-launch-tools .gce-launch-grid>section').evaluateAll(nodes=>nodes.map(x=>x.querySelectorAll('li>a').length)),[5,5,5]);
+    assert.deepEqual(await entry.locator('.gce-launch-tools .gce-launch-grid>section').evaluateAll(nodes=>nodes.map(x=>x.querySelectorAll('li>a').length)),[5,6,5]);
     assert.equal(await page.locator('#gce-home-hub .gce-hub-card:visible').count(),0);
     await openLegacy(page);
     const cards=page.locator('#gce-home-hub .gce-hub-card');
@@ -118,7 +118,7 @@ async function verify(browser,lang,width){
     });
     const pages=destinations.filter(p=>p!==home.replace(/\/$/,''));
     assert.equal(new Set(pages).size,pages.length,'each specialized visitor destination appears only once');
-    assert.equal(pages.length,48,'all distinct specialized destinations are still visible');
+    assert.equal(pages.length,49,'all distinct specialized destinations are still visible');
     assert.ok(!pages.some(path=>path.includes('/isc/')||path.endsWith('/isc')),'ISC-specific pages are reached from the department profile');
     const matrix=page.locator('#gce-home-matrix');
     assert.equal(await matrix.count(),1,'one companion link, no duplicate card or link');
@@ -164,7 +164,7 @@ async function verify(browser,lang,width){
     const homeHub=page.locator('#gce-home-hub');
     const descriptionLinks=homeHub.locator('.gce-public-lane a');
     // The branch survey link replaces two visible branch entries with one.
-    assert.equal(await descriptionLinks.count(),60);
+    assert.equal(await descriptionLinks.count(),61);
     const departments=homeHub.locator('.gce-hub-departments');
     assert.equal(await departments.locator('a[href*="branch-equity.html"]').count(),1);
     assert.equal(await departments.locator('a[href*="orgTopic=branches"]').count(),0);
@@ -197,13 +197,13 @@ async function verify(browser,lang,width){
       assert.equal(shown,await notes.count(),'all descriptions in the open theme');
       visibleNotes+=shown;
     }
-    assert.equal(visibleNotes,60);
+    assert.equal(visibleNotes,61);
     await descriptions.click();
     assert.equal(await descriptions.getAttribute('aria-expanded'),'false');
     const dataLane=page.locator('#gce-public-lane-data').locator('..');
     const dataGroups=[["Workforce, pay and staffing","Effectif, rémunération et dotation"],["Employee surveys and workplace barriers","Sondages auprès du personnel et obstacles en milieu de travail"],["Compare findings and check evidence","Comparer les résultats et évaluer les données probantes"]];
     assert.deepEqual(await dataLane.locator('.gce-home-data-cluster h4').allTextContents(),dataGroups.map(g=>g[lang==='fr'?1:0]));
-    assert.deepEqual(await dataLane.locator('.gce-home-data-cluster').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('li>a').length)),[6,2,5]);
+    assert.deepEqual(await dataLane.locator('.gce-home-data-cluster').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('li>a').length)),[6,2,6]);
     assert.equal(await page.locator('#gce-home-hub .gce-public-lane li a').filter({hasText:lang==='fr'?/appel à l’action/i:/call to action/i}).count(),1);
     await openTheme(page,'resources');
     const publicCard=page.locator('.gce-hub-resources');
@@ -305,7 +305,7 @@ async function verifyResourcesBookmarks(browser,lang,width){
       assert.equal(await page.locator('body .gce-global-note:visible').count(),0);
       const panel=page.locator('#resources-and-tools.gce-launch-tools');
       assert.equal(await panel.locator('h2').innerText(),lang==='fr'?'Outils et ressources':'Tools and resources');
-      assert.deepEqual(await panel.locator('.gce-launch-grid > section').evaluateAll(groups=>groups.map(section=>section.querySelectorAll('li > a').length)),[5,5,5]);
+      assert.deepEqual(await panel.locator('.gce-launch-grid > section').evaluateAll(groups=>groups.map(section=>section.querySelectorAll('li > a').length)),[5,6,5]);
       assert.equal(await panel.locator('a[href*="duty-to-accommodate/"]').count(),1);
       assert.equal(await panel.locator('a[href*="recourse/"]').count(),1);
     }
