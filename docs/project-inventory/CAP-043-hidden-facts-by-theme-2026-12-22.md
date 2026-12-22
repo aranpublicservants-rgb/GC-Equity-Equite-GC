@@ -1,0 +1,15 @@
+# CAP-043: hidden facts by theme and employee group
+
+Owner request, December 22, 2026: add the reviewed example graphs from the master list to the website, by group or theme.
+
+Nearest existing capability: Where the data agree (organization by organization, two surveys). The gap was a place for national facts that need two or more tables or sources read together. No existing chart, table, route or download was changed.
+
+- Page: `hidden-facts.html`. Eight themes, 70 facts, a filter by employee group and a direct address for each fact (`#gce-trend-90`).
+- Group pages: one block with a selector on the Racialized, Women, 2SLGBTQIA+, disability, Black and Indigenous pages. Each block opens on a fact about that group.
+- Component: `assets/hidden-facts/core.js` and `core.css`, with drawings in `set-1.js` to `set-4.js`. Charts are drawn only when opened or near the screen.
+- Data: `data/hidden-facts/`. `catalogue.json` holds theme and group placement. Each fact has one bilingual CSV in `csv/`. IDs match the master list (GCE-TREND-04 to GCE-TREND-90).
+- Sources, limits and response counts are beside each chart. Hidden values stay hidden.
+
+Left out on purpose: estimates, projections, simulations and games (GCE-TREND-01, 02, 05, 06, 10, 14, 16, 17, 19, 26, 29, 33, 34, 36, 37, 39, 40), a private-sector comparison (45), a rule that also covered the military and the RCMP (12), and the calculated correlations (GCE-LINK series), which need a separate review. Two charts lost a projected part before release (07 and 08). GCE-TREND-44 now uses the source row for federal public service departments and Crown corporations instead of the wider public sector file.
+
+Checks: `python3 scripts/check-site.py`; every chart, choice and slider in English and French at 390 and 1280 pixels for clipped or overlapping labels; axe scan of the page in light, dark and high contrast; keyboard use, language switch, group filter, direct addresses and downloads. Base commit `15d9004`. Hosted checks and the live page remain release gates.

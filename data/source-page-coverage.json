@@ -26,7 +26,7 @@
   "Not integrated": 0,
   "Held or excluded": 172
  },
- "pagesWithIntegratedEvidence": 266,
+ "pagesWithIntegratedEvidence": 267,
  "sourceCatalogsNotCounted": [
   "assets/added-sources.json",
   "assets/assistant-catalogue.json",
@@ -996,7 +996,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 267,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1110,6 +1110,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -1215,7 +1216,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 267,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1329,6 +1330,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -1492,7 +1494,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -1624,6 +1626,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -2207,7 +2210,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 266,
    "departmentProfiles": 66,
    "pages": {
     "Integrated": [
@@ -2311,6 +2314,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -3635,7 +3639,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -3766,6 +3770,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -3980,7 +3985,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4111,6 +4116,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -4260,7 +4266,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4391,6 +4397,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -4980,7 +4987,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5111,6 +5118,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -5290,7 +5298,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5421,6 +5429,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -6027,7 +6036,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6158,6 +6167,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -6304,7 +6314,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6435,6 +6445,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -9262,7 +9273,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9393,6 +9404,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -9539,7 +9551,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9670,6 +9682,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -10290,7 +10303,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10428,6 +10441,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -10570,7 +10584,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -10701,6 +10715,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -10847,7 +10862,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10985,6 +11000,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -12297,7 +12313,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -12401,6 +12417,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -12502,7 +12519,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -12633,6 +12650,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -12779,7 +12797,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -12882,6 +12900,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -12985,7 +13004,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -13116,6 +13135,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -13280,7 +13300,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13383,6 +13403,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -13486,7 +13507,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13589,6 +13610,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -13692,7 +13714,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -13796,6 +13818,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -13897,7 +13920,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14001,6 +14024,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -14119,7 +14143,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14223,6 +14247,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -14396,7 +14421,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -14531,6 +14556,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -14675,7 +14701,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -14806,6 +14832,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -14956,7 +14983,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15087,6 +15114,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -15237,7 +15265,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15368,6 +15396,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -15518,7 +15547,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15649,6 +15678,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -15799,7 +15829,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15930,6 +15960,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -16080,7 +16111,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16211,6 +16242,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -16361,7 +16393,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16492,6 +16524,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -16642,7 +16675,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16773,6 +16806,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -16923,7 +16957,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -17058,6 +17092,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -17202,7 +17237,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -17333,6 +17368,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -18245,7 +18281,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18341,6 +18377,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -18438,7 +18475,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 264,
+   "integratedPages": 265,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18534,6 +18571,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -19579,7 +19617,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 266,
    "departmentProfiles": 68,
    "pages": {
     "Integrated": [
@@ -19685,6 +19723,7 @@
      "freshwater-fish-marketing-corporation/index.html",
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
      "impact-canada/index.html",
@@ -19791,7 +19830,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -19923,6 +19962,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -20069,7 +20109,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20206,6 +20246,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -20391,7 +20432,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20525,6 +20566,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -20671,7 +20713,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20805,6 +20847,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",
@@ -20992,7 +21035,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 266,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -21126,6 +21169,7 @@
      "great-lakes-pilotage-authority-canada/index.html",
      "hazardous-materials-information-review-commission/index.html",
      "health-canada/index.html",
+     "hidden-facts.html",
      "historic-sites-and-monuments-board-of-canada/index.html",
      "housing-infrastructure-and-communities-canada/index.html",
      "human-rights-tribunal-of-canada/index.html",

@@ -129,7 +129,8 @@
 <link rel="stylesheet" href="../../assets/aran-design.css?v=20261211-1">
 <link rel="stylesheet" href="aran-reader.css?v=20261211-black-open">
 <script defer src="aran-reader.js?v=20261211-black-aran"></script>
-<style id="gce-lang-pairs">html:not([lang^="fr"]) .gce-fr,html[lang^="fr"] .gce-en{display:none!important}</style></head>
+<style id="gce-lang-pairs">html:not([lang^="fr"]) .gce-fr,html[lang^="fr"] .gce-en{display:none!important}</style><link rel="stylesheet" href="../../assets/hidden-facts/core.css?v=20261222-1"><script src="../../assets/hidden-facts/core.js?v=20261222-1" defer></script>
+</head>
 <body class="black-aran-pilot gce-aran">
 <a href="#content" class="skip" id="skip">Skip to content</a>
 <header class="site gce-legacy-merged" aria-hidden="true">
@@ -181,6 +182,7 @@
 </div>
 <!-- gce-placements:end -->
 
+<section class="gce-hf-mount" id="hidden-facts" data-gce-hf="group" data-gce-hf-group="black"></section>
 <section class="gce-ce-mount" data-gce-ce-group="black" data-gce-ce-heading="h2"></section>
 <script src="../../assets/gc-converging-evidence.js?v=20261217-aran-controls" defer></script>
 </main>
@@ -1344,7 +1346,7 @@ function render(){
 
   var content = document.getElementById("content");
   // Keep the original evidence nodes attached when replacing this page's local content.
-  var evidence = new Set(content.querySelectorAll(":scope > section[data-gce-wave][data-gce-views], :scope > section.gce-ce-mount, :scope > #pses-2022-23-organization-link"));
+  var evidence = new Set(content.querySelectorAll(":scope > section[data-gce-wave][data-gce-views], :scope > section.gce-ce-mount, :scope > section.gce-hf-mount, :scope > #pses-2022-23-organization-link"));
   var surveyLink = content.querySelector("#pses-2022-23-organization-link");
   if(surveyLink)surveyLink.querySelectorAll("[data-survey-link-lang]").forEach(function(label){ label.hidden=label.dataset.surveyLinkLang!==lang; });
   evidence.forEach(function(mount){ mount.setAttribute("data-gce-lang", lang); });
