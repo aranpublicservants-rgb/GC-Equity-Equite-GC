@@ -153,5 +153,17 @@
       "data/department-ee-2024-25/parks-canada/original/parks-canada-ee-report-2024-2025-fr.html.gz"
     ],
     "note": "Wave 12: 2024-2025 English and French reports from the Wave 12 source package, stored unchanged (HTML gzip-compressed). Size and SHA-256 of each original are in data/department-ee-2024-25/manifest.json; not a claim of independent publisher-byte verification."
+  },
+  "GC-0466": {
+    "name": "Direction on Enabling Access to Web Services - Survey Results (FR)",
+    "expectedName": "Direction on Enabling Access to Web Services - Survey Results (EN)",
+    "expectedSource": "https://open.canada.ca/data/dataset/d7aae979-e1e3-4017-a77b-b83bf9ae5f34/resource/4a496dbb-d881-48a1-af19-2aca36ae36c3/download/cusersmlittledocumentsles-resultats-du-sondage-de-lamop-de-la-puadr.csv",
+    "note": "ACQ-008: French publisher resource; correct language metadata only. Preserve original archive, institutional scope and blocked status."
+  },
+  "GC-0467": {
+    "name": "Direction on Enabling Access to Web Services - Survey Results (EN)",
+    "expectedName": "Direction on Enabling Access to Web Services - Survey Results (FR)",
+    "expectedSource": "https://open.canada.ca/data/dataset/d7aae979-e1e3-4017-a77b-b83bf9ae5f34/resource/de9b01c1-0d69-482b-980c-e1764d574080/download/pandu-status-for-open-portal.csv",
+    "note": "ACQ-008: English publisher resource; correct language metadata only. Preserve original archive, institutional scope and blocked status."
   }
 }
