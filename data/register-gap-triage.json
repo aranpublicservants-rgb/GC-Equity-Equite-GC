@@ -472,43 +472,7 @@
    "departmental": 0
   },
   {
-   "id": "GC-0054",
-   "family": "PSES",
-   "name": "PSES 2022-23",
-   "period": "2022-23",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
    "id": "GC-0056",
-   "family": "PSES",
-   "name": "PSES 2022-23",
-   "period": "2022-23",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0057",
-   "family": "PSES",
-   "name": "PSES 2022-23",
-   "period": "2022-23",
-   "class": "substantive",
-   "missing": [
-    "searchable",
-    "analysis"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0058",
    "family": "PSES",
    "name": "PSES 2022-23",
    "period": "2022-23",
@@ -1030,6 +994,17 @@
    "departmental": 7
   },
   {
+   "id": "GC-0461",
+   "family": "accessibility",
+   "name": "OAG Accessibility in the Public Service (2026 report)",
+   "period": "2026",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 7
+  },
+  {
    "id": "GC-0096",
    "family": "PSC-surveys",
    "name": "SNPS 2018 - Organization-level report Dataset",
@@ -1338,6 +1313,17 @@
    "departmental": 1
   },
   {
+   "id": "GC-0462",
+   "family": "accessibility",
+   "name": "TBS Accessibility Plan 2022-25 (Our Future Is Accessible)",
+   "period": "2022-2025",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 1
+  },
+  {
    "id": "GC-0023",
    "family": "PSES",
    "name": "PSES 2017",
@@ -1393,7 +1379,40 @@
    "departmental": 0
   },
   {
+   "id": "GC-0054",
+   "family": "PSES",
+   "name": "PSES 2022-23",
+   "period": "2022-23",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 0
+  },
+  {
    "id": "GC-0055",
+   "family": "PSES",
+   "name": "PSES 2022-23",
+   "period": "2022-23",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0057",
+   "family": "PSES",
+   "name": "PSES 2022-23",
+   "period": "2022-23",
+   "class": "substantive",
+   "missing": [
+    "searchable"
+   ],
+   "departmental": 0
+  },
+  {
+   "id": "GC-0058",
    "family": "PSES",
    "name": "PSES 2022-23",
    "period": "2022-23",
@@ -1925,28 +1944,6 @@
    "family": "harassment-violence",
    "name": "OAG Respect in the Workplace (2019 Fall Report, Report 1)",
    "period": "2019",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0461",
-   "family": "accessibility",
-   "name": "OAG Accessibility in the Public Service (2026 report)",
-   "period": "2026",
-   "class": "substantive",
-   "missing": [
-    "searchable"
-   ],
-   "departmental": 0
-  },
-  {
-   "id": "GC-0462",
-   "family": "accessibility",
-   "name": "TBS Accessibility Plan 2022-25 (Our Future Is Accessible)",
-   "period": "2022-2025",
    "class": "substantive",
    "missing": [
     "searchable"
