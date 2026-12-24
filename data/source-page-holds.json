@@ -26,6 +26,7 @@
   "GC-0251": {"status": "held", "reason": "The 2025-2026 advertisements file lists individual job advertisements, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download. The published hiring and staffing totals are shown on the staffing page."},
   "GC-0253": {"status": "held", "reason": "The FSWEP referrals file lists individual student job requests and referrals, one row each. Showing it as a table would mean counting records into totals that the Public Service Commission does not publish, so it stays a hosted download, searchable in the FSWEP browser."},
   "GC-0180": {"status": "unnecessary", "reason": "The 2021 client satisfaction survey of staffing support services is a slide deck whose results are drawn as charts; the values cannot be read reliably from the hosted file, and it holds no employment equity data. It stays a hosted download."},
+  "GC-0419": {"status": "held", "reason": "The owner hold on the Parks Canada employment equity report extract remains active. Existing 2024-2025 tables and the stored index are preserved as historical source material but not displayed or offered as a profile download pending specific review and approval. No new results are authorized."},
   "GC-0463": {"status": "held", "reason": "The hosted copy is only the Government of Canada web archive notice page, not the report itself, and has no tables to show. It stays listed until a copy of the report is hosted."}
  }
 }
