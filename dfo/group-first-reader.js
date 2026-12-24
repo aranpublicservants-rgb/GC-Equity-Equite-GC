@@ -133,3 +133,6 @@ if(typeof document!=='undefined')(()=>{
   refresh();setupDetails();
  }).catch(()=>roots.forEach(r=>r.querySelector('[role=status]').textContent=r.dataset.dfoReader==='fr'?'L’explorateur n’a pas pu se charger. Les tableaux d’origine demeurent accessibles ci-dessous.':'The reader could not load. The original tables remain available below.'));
 })();
+
+/* Load the local group-state bridge on this page only; no source records are duplicated. */
+(()=>{const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-department-group-sync]'))return;const s=document.createElement('script');s.src=new URL('../assets/department-group-sync.js?v=20261224-dfo-nrcan',current.src).href;s.dataset.gceDepartmentGroupSync='true';document.head.append(s);})();

@@ -57,6 +57,7 @@ Promise.all([json('assets/department-page-model.json'),json('assets/department-s
   block.append(h,make('p',L('Choose one or two groups. See their most recent published workforce and staffing results, then select a year and question for the employee survey. The sources count different populations.','Choisissez un ou deux groupes. Consultez les résultats publiés les plus récents sur l’effectif et la dotation, puis choisissez une année et une question du sondage auprès du personnel. Chaque source couvre une population différente.')));
   function control(key,label){const wrap=make('label',label+' '), s=make('select');wrap.append(s);block.append(wrap);s.addEventListener('change',()=>{state[key]=s.value;refresh.forEach(fn=>fn());});return s;}
   const a=control('a',L('First group','Premier groupe')), b=control('b',L('Compare with','Comparer avec'));
+  a.setAttribute('data-gce-group-primary',''); a.setAttribute('data-gce-source-groups',JSON.stringify([all,...Object.keys(p.groups)])); // exact page group only; the comparison group remains independent
   const topic=control('topic',L('Employee survey topic','Thème du sondage auprès du personnel'));
   const year=control('year',L('Employee survey year','Année du sondage auprès du personnel')), question=control('q',L('Employee survey question','Question du sondage auprès du personnel'));
   const definition=make('p');definition.hidden=true;block.append(definition);
@@ -137,3 +138,6 @@ Promise.all([json('assets/department-page-model.json'),json('assets/department-s
  }
 }).catch(()=>{ /* The page retains its original survey tables when data are unavailable. */ });
 })();
+
+/* Load the local group-state bridge on this page only; no source records are duplicated. */
+(()=>{if(!document.querySelector('[data-nrcan-survey-reader]'))return;const current=document.currentScript;if(!current?.src||document.querySelector('script[data-gce-department-group-sync]'))return;const s=document.createElement('script');s.src=new URL('./department-group-sync.js?v=20261224-dfo-nrcan',current.src).href;s.dataset.gceDepartmentGroupSync='true';document.head.append(s);})();
