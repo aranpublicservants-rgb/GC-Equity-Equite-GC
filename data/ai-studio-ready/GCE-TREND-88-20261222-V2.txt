@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0",
+  "canonical_id": "GCE-TREND-88-20261222",
+  "version": "2.0.0",
+  "last_updated_utc": "2026-12-24T03:28:26.120236+00:00",
+  "approval_status": "approved_corrected_form_only",
+  "ai_studio_ready": "yes",
+  "owner_approval_utc": "2026-12-24T03:27:01Z",
+  "supersedes": "GCE-TREND-88-20261222 original uncorrected form only; do not publish or retain original values or labels in public payloads",
+  "release_status": "Staged implementation approved; not ingested, implemented, tested, deployed or live verified",
+  "release_status_fr": "Mise en œuvre préparatoire approuvée; ingestion, mise en œuvre, tests, déploiement et mise en ligne non vérifiés",
+  "no_hold_release": true,
+  "title_en": "A 2023 audit found that six organizations had not analyzed complaint data to guide their response to racist behaviour",
+  "title_fr": "Un audit de 2023 a constaté que six organisations n’avaient pas analysé les données de plaintes pour orienter leur traitement des comportements racistes",
+  "source": {
+    "publisher_en": "https://www.canada.ca/en/auditor-general/our-work/audit-reports/parl-oag-202310-05-e.html",
+    "publisher_fr": "https://www.canada.ca/fr/verificateur-general/notre-travail/rapports-daudit/parl-oag-202310-05-f.html",
+    "pdf_en": "https://www.canada.ca/content/dam/oag-bvg/2021-2024-reports/documents/parl_oag_202310_05_e.pdf",
+    "pdf_en_bytes": 1090763,
+    "pdf_en_sha256": "9806b12fdf5b070b8c9ddf4c448977d0df42ba2c4bf845087b878e2b7ff92b34",
+    "pdf_fr": "https://www.canada.ca/content/dam/oag-bvg/2021-2024-reports/documents/parl_oag_202310_05_f.pdf",
+    "pdf_fr_bytes": 1218898,
+    "pdf_fr_sha256": "37de9a73372660e5b576708b25a641d6b154626633ebc7b31dc27024ccdf9b25",
+    "exhibits": "5.1 and 5.6; paragraphs 5.35, 5.36, 5.72–5.74, 5.80–5.81; tabling 19 October 2023"
+  },
+  "verification": "Five-organization numeric panel: 10 exact published percentages verified in official bilingual 2023 OAG report Exhibit 5.6. All six institutional audit findings separately recorded as qualitative context. No RCMP numerical record included.",
+  "observation_count": 10,
+  "qualitative_finding_count": 3,
+  "panels": [
+    {
+      "panel_id": "five_organization_agreement_sample",
+      "title_en": "Measurable equity, diversity and inclusion results in sampled management performance agreements, five audited organizations",
+      "title_fr": "Résultats mesurables en matière d’équité, de diversité et d’inclusion dans les ententes de rendement échantillonnées des gestionnaires, cinq organisations auditées",
+      "population_en": "OAG representative sample of executive and non-executive manager performance agreements for fiscal 2021–2022. Only five organizations are in the numerical panel. No RCMP sample inference or extrapolation to current or workforce-level rates.",
+      "population_fr": "Échantillon représentatif du BVG des ententes de rendement de cadres supérieurs et autres gestionnaires pour l’exercice 2021–2022. Le panneau numérique se limite à cinq organisations. Aucune inférence sur l’échantillon de la GRC ni extrapolation à des taux actuels ou de l’effectif.",
+      "observations": [
+        {
+          "organization_id": "cbsa",
+          "organization_en": "Canada Border Services Agency",
+          "organization_fr": "Agence des services frontaliers du Canada",
+          "management_level": "executive",
+          "management_level_en": "Executive managers",
+          "management_level_fr": "Cadres supérieurs",
+          "period": "2021-2022",
+          "measure_id": "sampled_performance_agreements_with_measurable_edi_results",
+          "value_pct": 39,
+          "sample_n": null,
+          "value_status": "published_percentage_sample_n_not_in_derivative",
+          "source_exhibit": "5.6"
+        },
+        {
+          "organization_id": "cbsa",
+          "organization_en": "Canada Border Services Agency",
+          "organization_fr": "Agence des services frontaliers du Canada",
+          "management_level": "nonexecutive",
+          "management_level_en": "Non-executive managers",
+          "management_level_fr": "Gestionnaires autres que les cadres supérieurs",
+          "period": "2021-2022",
+          "measure_id": "sampled_performance_agreements_with_measurable_edi_results",
+          "value_pct": 3,
+          "sample_n": null,
+          "value_status": "published_percentage_sample_n_not_in_derivative",
+          "source_exhibit": "5.6"
+        },
+        {
+          "organization_id": "csc",
+          "organization_en": "Correctional Service Canada",
+          "organization_fr": "Service correctionnel Canada",
+          "management_level": "executive",
+          "management_level_en": "Executive managers",
+          "management_level_fr": "Cadres supérieurs",
+          "period": "2021-2022",
+          "measure_id": "sampled_performance_agreements_with_measurable_edi_results",
+          "value_pct": 80,
+          "sample_n": null,
+          "value_status": "published_percentage_sample_n_not_in_derivative",
+          "source_exhibit": "5.6"
+        },
+        {
+          "organization_id": "csc",
+          "organization_en": "Correctional Service Canada",
+          "organization_fr": "Service correctionnel Canada",
+          "management_level": "nonexecutive",
+          "management_level_en": "Non-executive managers",
+          "management_level_fr": "Gestionnaires autres que les cadres supérieurs",
+          "period": "2021-2022",
+          "measure_id": "sampled_performance_agreements_with_measurable_edi_results",
+          "value_pct": 10,
+          "sample_n": null,
+          "value_status": "published_percentage_sample_n_not_in_derivative",
+          "source_exhibit": "5.6"
+        },
+        {
+          "organization_id": "justice",
+          "organization_en": "Department of Justice Canada",
+          "organization_fr": "Ministère de la Justice Canada",
+          "management_level": "executive",
+          "management_level_en": "Executive managers",
+          "management_level_fr": "Cadres supérieurs",
+          "period": "2021-2022",
+          "measure_id": "sampled_performance_agreements_with_measurable_edi_results",
+          "value_pct": 52,
+          "sample_n": null,
+          "value_status": "published_percentage_sample_n_not_in_derivative",
+          "source_exhibit": "5.6"
+        },
+        {
+          "organization_id": "justice",
+          "organization_en": "Department of Justice Canada",
+          "organization_fr": "Ministère de la Justice Canada",
+          "management_level": "nonexecutive",
+          "management_level_en": "Non-executive managers",
+          "management_level_fr": "Gestionnaires autres que les cadres supérieurs",
+          "period": "2021-2022",
+          "measure_id": "sampled_performance_agreements_with_measurable_edi_results",
+          "value_pct": 9,
+          "sample_n": null,
+          "value_status": "published_percentage_sample_n_not_in_derivative",
+          "source_exhibit": "5.6"
+        },
+        {
+          "organization_id": "ppsc",
+          "organization_en": "Public Prosecution Service of Canada",
+          "organization_fr": "Service des poursuites pénales du Canada",
+          "management_level": "executive",
+          "management_level_en": "Executive managers",
+          "management_level_fr": "Cadres supérieurs",
+          "period": "2021-2022",
+          "measure_id": "sampled_performance_agreements_with_measurable_edi_results",
+          "value_pct": 73,
+          "sample_n": null,
+          "value_status": "published_percentage_sample_n_not_in_derivative",
+          "source_exhibit": "5.6"
+        },
+        {
+          "organization_id": "ppsc",
+          "organization_en": "Public Prosecution Service of Canada",
+          "organization_fr": "Service des poursuites pénales du Canada",
+          "management_level": "nonexecutive",
+          "management_level_en": "Non-executive managers",
+          "management_level_fr": "Gestionnaires autres que les cadres supérieurs",
+          "period": "2021-2022",
+          "measure_id": "sampled_performance_agreements_with_measurable_edi_results",
+          "value_pct": 7,
+          "sample_n": null,
+          "value_status": "published_percentage_sample_n_not_in_derivative",
+          "source_exhibit": "5.6"
+        },
+        {
+          "organization_id": "ps",
+          "organization_en": "Public Safety Canada",
+          "organization_fr": "Sécurité publique Canada",
+          "management_level": "executive",
+          "management_level_en": "Executive managers",
+          "management_level_fr": "Cadres supérieurs",
+          "period": "2021-2022",
+          "measure_id": "sampled_performance_agreements_with_measurable_edi_results",
+          "value_pct": 66,
+          "sample_n": null,
+          "value_status": "published_percentage_sample_n_not_in_derivative",
+          "source_exhibit": "5.6"
+        },
+        {
+          "organization_id": "ps",
+          "organization_en": "Public Safety Canada",
+          "organization_fr": "Sécurité publique Canada",
+          "management_level": "nonexecutive",
+          "management_level_en": "Non-executive managers",
+          "management_level_fr": "Gestionnaires autres que les cadres supérieurs",
+          "period": "2021-2022",
+          "measure_id": "sampled_performance_agreements_with_measurable_edi_results",
+          "value_pct": 30,
+          "sample_n": null,
+          "value_status": "published_percentage_sample_n_not_in_derivative",
+          "source_exhibit": "5.6"
+        }
+      ],
+      "chart": {
+        "type": "grouped_horizontal_bar",
+        "category": "organization_id",
+        "series": "management_level",
+        "measure": "value_pct",
+        "axis_min": 0,
+        "axis_max": 100,
+        "axis_unit": "percent",
+        "show_sample_n": "not supplied: never impute"
+      },
+      "table": {
+        "exact_fields": [
+          "organization_en",
+          "organization_fr",
+          "management_level_en",
+          "management_level_fr",
+          "period",
+          "value_pct",
+          "sample_n",
+          "value_status",
+          "source_exhibit"
+        ]
+      }
+    }
+  ],
+  "institutional_context": {
+    "scope_en": "Six audited organizations, 2023 report. Institutional systems and practices only; not employee outcomes or a combined workforce. RCMP is named only as an audited institution in this qualitative context.",
+    "scope_fr": "Six organisations auditées, rapport de 2023. Systèmes et pratiques institutionnels seulement; ni résultats des employés ni effectif combiné. La GRC n’est mentionnée que comme institution auditée dans ce contexte qualitatif.",
+    "organizations": [
+      {
+        "en": "Canada Border Services Agency",
+        "fr": "Agence des services frontaliers du Canada"
+      },
+      {
+        "en": "Correctional Service Canada",
+        "fr": "Service correctionnel Canada"
+      },
+      {
+        "en": "Department of Justice Canada",
+        "fr": "Ministère de la Justice Canada"
+      },
+      {
+        "en": "Public Prosecution Service of Canada",
+        "fr": "Service des poursuites pénales du Canada"
+      },
+      {
+        "en": "Public Safety Canada",
+        "fr": "Sécurité publique Canada"
+      },
+      {
+        "en": "Royal Canadian Mounted Police",
+        "fr": "Gendarmerie royale du Canada"
+      }
+    ],
+    "findings": [
+      {
+        "finding_id": "plans",
+        "finding_en": "All six audited organizations had established equity, diversity and inclusion action plans, but lacked comprehensive progress measurement for racialized employees.",
+        "finding_fr": "Les six organisations auditées avaient établi des plans d’action en matière d’équité, de diversité et d’inclusion, mais n’avaient pas mesuré de manière exhaustive les progrès pour le personnel racisé.",
+        "source_ref": "Report 5 summary; findings 5.80–5.81"
+      },
+      {
+        "finding_id": "complaints",
+        "finding_en": "The audit found that the six organizations did not analyze complaint data to guide how they handled racist behaviour and related power imbalances.",
+        "finding_fr": "L’audit a constaté que les six organisations n’avaient pas analysé les données de plaintes pour orienter le traitement des comportements racistes et des déséquilibres de pouvoir associés.",
+        "source_ref": "Report 5 summary; 5.36 and complaint-process findings"
+      },
+      {
+        "finding_id": "ratings_tenure",
+        "finding_en": "None of the six audited organizations examined the distribution of performance ratings or tenure rates for the relevant employment equity groups.",
+        "finding_fr": "Aucune des six organisations auditées n’avait examiné la répartition des cotes de rendement ni les taux liés à la durée d’emploi des groupes visés par l’équité en matière d’emploi.",
+        "source_ref": "Report 5 paragraph 5.35 and Exhibit 5.1"
+      }
+    ],
+    "presentation": "separate accessible narrative/table, no numeric chart or inference"
+  },
+  "disclosure_en": "No RCMP numerical agreement series may be displayed pending exact eligible population scope. Source did not establish a separate federal-public-service-only agreement sample denominator for RCMP. The six institutions’ qualitative audit findings are historical, not present-day conclusions. Preserve the distinction between sampled agreements and individuals.",
+  "disclosure_fr": "Aucune série numérique des ententes de la GRC ne doit être affichée avant la vérification de la population admissible exacte. La source n’établit pas de dénominateur d’échantillon d’ententes propre à la fonction publique fédérale à la GRC. Les constats institutionnels qualitatifs des six organismes sont historiques, non des conclusions actuelles. Distinguer les ententes échantillonnées des personnes.",
+  "placements_en": [
+    "Systemic change",
+    "Leadership accountability",
+    "Audit evidence (conditional)"
+  ],
+  "placements_fr": [
+    "Changement systémique",
+    "Responsabilité de la direction",
+    "Données d’audit (conditionnel)"
+  ],
+  "verification_fr": "Les dix pourcentages publiés de la pièce 5.6 du rapport du BVG sont concordants en anglais et en français. Les constats institutionnels des six organisations sont séparés; aucune ligne numérique de la GRC n’est incluse.",
+  "numeric_observation_count": 10,
+  "source_scope_en": "Historical OAG Report 5 institutional audit only; five-organization numerical panel and separately narrated six-organization institutional context.",
+  "source_scope_fr": "Audit institutionnel historique du BVG, rapport 5 seulement; panneau numérique pour cinq organisations et contexte institutionnel distinct de six organisations.",
+  "source_ids": [
+    "OAG-REPORT-5-2023-10-19"
+  ],
+  "visualizations": {
+    "primary_en": "Grouped horizontal bars of the two manager agreement categories for each of the five organizations only; shared 0–100% scale. Exact table; do not estimate sample counts. Separate qualitative institutional narrative.",
+    "primary_fr": "Barres horizontales groupées des deux catégories d’ententes des gestionnaires, pour les cinq organisations seulement; échelle commune de 0 à 100 %. Tableau exact; ne pas estimer les effectifs de l’échantillon. Contexte institutionnel qualitatif distinct.",
+    "table_en": "All exact observation rows, source question or exhibit, originally published metric and status; display null as unavailable, never zero.",
+    "table_fr": "Toutes les observations exactes, question ou pièce source, mesure publiée d’origine et statut; afficher les valeurs nulles comme non disponibles, jamais zéro."
+  },
+  "implementation_instructions_en": "Replace only this canonical corrected record; do not import old derivative or release other conditional records. Provide accessible exact table beside each chart and selected CSV. Use English/French source labels and disclosures. No causal claim or individual linkage. Preserve source population and period.",
+  "implementation_instructions_fr": "Remplacer uniquement cette version canonique corrigée; ne pas importer l’ancienne version ni publier les autres résultats conditionnels. Fournir un tableau exact accessible à côté de chaque graphique et un CSV de la sélection. Utiliser les libellés et les mises en garde de la source en anglais et en français. Aucune causalité ni appariement individuel. Conserver la population et la période de la source.",
+  "dimensions": [
+    "panel_id",
+    "organization_id",
+    "management_level",
+    "period",
+    "measure_id"
+  ]
+}
