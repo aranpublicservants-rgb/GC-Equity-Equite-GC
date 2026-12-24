@@ -1331,22 +1331,40 @@
    )) + '</p>' + out
  }
 
+// GC0231: exact source labels only, not general zero suppression.
+function pooledEEAgencyStatus(en,fr,year){
+ const scope=['Unavailable: separate-agency scope','Non disponible : organisme distinct'];
+ if(en==='Financial Consumer Agency of Canada'&&fr==='Agence de la consommation en matière financière du Canada')return scope;
+ if(en==='Office of the Superintendent of Financial Institutions Canada'&&fr==='Bureau du surintendant des institutions financières Canada')return scope;
+ if(en==='Canada Energy Regulator'&&fr==="Régie de l'énergie du Canada")return year<='2019-2020'?['Under source review: historical organization scope','Source en cours de vérification : périmètre historique de l’organisme']:scope;
+ return null;
+}
  function hiring(d, o, p) {
   if (!d) return missing();
   let out = "";
   for (const x of [o, p].filter(Boolean)) {
    const a = match(d.hiring, x);
    if (!a?.years) continue;
+   const sourceLabel=Object.entries(d.hiring||{}).find(([,row])=>row===a)?.[0]||"";
    const rows = Object.entries(a.years).sort((a, b) => b[0].localeCompare(a[0])).map(([y, v]) => {
+    if (y > "2022-2023") {
+     addEvidence("PSC appointments" + SEP + name(x), y, L("Appointments by equity self-identification", "Nominations selon l’auto-identification"), "", "", "", "", "", url(SRC.hiring), {sourceReview:true});
+     return [y, "", "", L("Under source review", "Source en cours de vérification")];
+    }
+    const scopeStatus=pooledEEAgencyStatus(sourceLabel,a.fr,y);
+    if(scopeStatus){
+     const label=L(...scopeStatus);addEvidence("PSC appointments" + SEP + name(x), y, L("Appointments by equity self-identification", "Nominations selon l’auto-identification"), "", "", "", "", "", url(SRC.hiring), {sourceReview:true,sourceReviewLabel:label});
+     return [y,"","",label];
+    }
     addEvidence("PSC appointments" + SEP + name(x), y, L("Appointments by equity self-identification", "Nominations selon l’auto-identification"), "", num(v[
      0]), num(v[1]), "", "", url(SRC.hiring));
-    return [y, num(v[0]), num(v[1])]
+    return [y, num(v[0]), num(v[1]), ""]
    });
    out += '<h4>' + e(name(x)) + '</h4>' + table([L("Fiscal year", "Exercice"), L("Self-identified in at least one employment equity group",
-    "Auto-identifiés à au moins un groupe d’équité en emploi"), L("Did not self-identify", "Sans auto-identification")], rows, L("Appointments by fiscal year", "Nominations par exercice"))
+    "Auto-identifiés à au moins un groupe d’équité en emploi"), L("Did not self-identify", "Sans auto-identification"), L("Status","Statut")], rows, L("Appointments by fiscal year", "Nominations par exercice"))
   }
-  return out ? '<p>' + e(L("Appointment counts, not unique employees or group-specific promotion rates. No individual equity-group breakdown in this table.",
-    "Nombres de nominations, non personnes uniques ni taux de promotion par groupe. Aucune ventilation par groupe d’équité dans ce tableau.")) + '</p>' + out +
+  return out ? '<p>' + e(L("Appointment counts, not unique employees or group-specific promotion rates. No individual equity-group breakdown in this table. The source excludes separate agencies; the verified source-label zeros are unavailable and the historical energy-regulator label is not a predecessor population. PSC supporting documentation states that employment equity data are unavailable after 2022-2023. Later file values conflict with that guidance and are not displayed or used in calculations.",
+    "Nombres de nominations, non personnes uniques ni taux de promotion par groupe. Aucune ventilation par groupe d’équité dans ce tableau. La source exclut les organismes distincts; les zéros des libellés sources vérifiés sont non disponibles et le libellé historique de la régie de l’énergie ne constitue pas une population antérieure. La documentation de la CFP indique que les données d’équité en emploi ne sont pas disponibles après 2022-2023. Les valeurs ultérieures du fichier contredisent cette indication et ne sont ni affichées ni utilisées dans les calculs.")) + '</p>' + out +
    sourceNote(SRC.hiring, L("Public Service Commission staffing data", "Données de dotation de la Commission de la fonction publique")) : missing()
  }
 
@@ -2038,7 +2056,7 @@
     COL() + t(a.measure), L("Evidence to request", "Données à demander") + COL() + t(a.request), "")
   }
   if (extraNote.trim()) lines.push("", L("Local context and decision", "Contexte local et décision") + COL() + extraNote.trim());
-  lines.push("", L("Evidence shown on the page", "Données affichées"), ...evidence.map(r => r.filter(x => x !== "").join(" | ")), "", L("Sources", "Sources"),
+  lines.push("", L("Evidence shown on the page", "Données affichées"), ...evidence.map((r,i) => [...r,...(rowInfo[i]?.sourceReview?[rowInfo[i].sourceReviewLabel||L("Under source review", "Source en cours de vérification")]:[])].filter(x => x !== "").join(" | ")), "", L("Sources", "Sources"),
    ...[...new Set(citations.filter(Boolean))], "", L(
     "Missing or suppressed values are not zero. These results describe differences; they do not establish causes or legal compliance.",
     "Les valeurs manquantes ou supprimées ne valent pas zéro. Ces résultats décrivent des écarts; ils n’établissent ni les causes ni la conformité."));
@@ -2071,7 +2089,7 @@
   $("csv").onclick = () => download("departmental-evidence-" + org + ".csv", [
    [L("Dataset", "Jeu"), L("Period", "Période"), L("Measure", "Indicateur"), L("Group", "Groupe"), L("Value (source or hypothetical)", "Valeur (source ou hypothétique)"), L(
     "Reference value", "Valeur de référence"), L("Difference", "Écart"), L("Count / responses", "Nombre / réponses"), L("Source", "Source"), L("Data status", "Statut des données")],
-   ...evidence.map((r, i) => [...r, rowInfo[i]?.kind === "scenario" || rowInfo[i]?.hypothetical
+   ...evidence.map((r, i) => [...r, rowInfo[i]?.sourceReview ? (rowInfo[i].sourceReviewLabel||L("Under source review", "Source en cours de vérification")) : rowInfo[i]?.kind === "scenario" || rowInfo[i]?.hypothetical
     ? L("Hypothetical calculation; not published or predicted", "Calcul hypothétique; ni publié ni prévu")
     : L("Source-based figure or summary; inspect method", "Chiffre ou résumé fondé sur une source; vérifier la méthode")])
   ], true)

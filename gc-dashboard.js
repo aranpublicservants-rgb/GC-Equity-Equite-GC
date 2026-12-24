@@ -157,7 +157,7 @@ function statusTable(name){
  [L('2025 staffing experiences by group','Expérience de la dotation de 2025 selon le groupe'),!!findEntry(D.snps.orgs,name),L('Staffing survey respondents','Répondants au sondage sur la dotation')],
  [L('PSEA workforce by organization','Effectif selon la LEFP par organisme'),D.pscPopulation.some(x=>norm(x.organization_e)===norm(name)),L('PSEA workforce','Effectif assujetti à la LEFP')],
  [L('Appointments by first official language','Nominations selon la première langue officielle'),D.pscOfficialLanguage.some(x=>norm(x.department_e)===norm(name)),L('Appointees in staffing data','Personnes nommées dans les données de dotation')],
- [L('Appointments by equity self-identification','Nominations selon l’auto-identification aux fins de l’équité'),!!findEntry(D.psc.hiring,name),L('Public Service Commission appointments','Nominations selon la Commission de la fonction publique')],
+ [L('Appointments by equity self-identification','Nominations selon l’auto-identification aux fins de l’équité'),pooledEEHasHistoricalScope(name),L('Public Service Commission appointments, historical through 2022-2023','Nominations selon la Commission de la fonction publique, historique jusqu’en 2022-2023')],
  [L('Clerk’s Call to Action documents','Documents de l’Appel à l’action du greffier'),!!recordFor(name),L('Published organizational responses','Réponses publiées des organismes')],
  [L('2026–27 departmental plan','Plan ministériel de 2026-2027'),!!planFor(name),L('Organizations with published plans','Organismes ayant publié un plan')]
  ];
@@ -267,15 +267,27 @@ function staffingTables(name){
   L('Public Service Commission, 2025 staffing survey','Commission de la fonction publique, sondage de 2025'),D.snps.dataset);
 }
 
+// GC0231: exact source labels only, not general zero suppression.
+function pooledEEAgencyStatus(en,fr,year){
+ const scope=['Unavailable: separate-agency scope','Non disponible : organisme distinct'];
+ if(en==='Financial Consumer Agency of Canada'&&fr==='Agence de la consommation en matière financière du Canada')return scope;
+ if(en==='Office of the Superintendent of Financial Institutions Canada'&&fr==='Bureau du surintendant des institutions financières Canada')return scope;
+ if(en==='Canada Energy Regulator'&&fr==="Régie de l'énergie du Canada")return year<='2019-2020'?['Under source review: historical organization scope','Source en cours de vérification : périmètre historique de l’organisme']:scope;
+ return null;
+}
+function pooledEEExactSourceLabel(obj){return Object.entries(D.psc.hiring||{}).find(([,row])=>row===obj)?.[0]||''}
+function pooledEEHasHistoricalScope(name){const obj=findEntry(D.psc.hiring,name);return !!obj&&Object.keys(obj.years||{}).some(y=>y<='2022-2023'&&!pooledEEAgencyStatus(pooledEEExactSourceLabel(obj),obj.fr,y))}
 function hiringTable(name){
  const obj=findEntry(D.psc.hiring,name);if(!obj)return '';
  const rows=Object.keys(obj.years).sort().map(year=>{
-  const v=obj.years[year];return [year,...v.map(x=>x==='x'?L('Suppressed','Supprimé'):N(x))];
+  if(year>'2022-2023')return [year,'','',L('Under source review','Source en cours de vérification')];
+  const scopeStatus=pooledEEAgencyStatus(pooledEEExactSourceLabel(obj),obj.fr,year);if(scopeStatus)return [year,'','',L(...scopeStatus)];
+  const v=obj.years[year];return [year,...v.map(x=>x==='x'?L('Suppressed','Supprimé'):N(x)),''];
  });
  return sCard('org-appointments',L('Appointments by equity self-identification','Nominations selon l’auto-identification aux fins de l’équité'),
- L('The Commission publishes appointment counts for people who self-identified as belonging to at least one employment equity group and those who did not. It does not identify the specific groups in this table. Suppressed counts are not zero.','La Commission publie le nombre de nominations de personnes s’étant auto-identifiées comme membres d’au moins un groupe visé par l’équité et de celles ne l’ayant pas fait. Ce tableau ne précise pas les groupes. Les nombres supprimés ne sont pas des zéros.'),
+ L('The Commission publishes appointment counts for people who self-identified as belonging to at least one employment equity group and those who did not. It does not identify the specific groups in this table. Suppressed counts are not zero. The source excludes separate agencies; the verified source-label zeros are unavailable and the historical energy-regulator label is not a predecessor population. PSC supporting documentation states that employment equity data are unavailable after 2022-2023. Later file values conflict with that guidance and are not displayed or used in calculations.','La Commission publie le nombre de nominations de personnes s’étant auto-identifiées comme membres d’au moins un groupe visé par l’équité et de celles ne l’ayant pas fait. Ce tableau ne précise pas les groupes. Les nombres supprimés ne sont pas des zéros. La source exclut les organismes distincts; les zéros des libellés sources vérifiés sont non disponibles et le libellé historique de la régie de l’énergie ne constitue pas une population antérieure. La documentation de la CFP indique que les données d’équité en emploi ne sont pas disponibles après 2022-2023. Les valeurs ultérieures du fichier contredisent cette indication et ne sont ni affichées ni utilisées dans les calculs.'),
  table(L('Appointments by fiscal year: ','Nominations selon l’exercice : ')+deptName(name),
- [L('Fiscal year','Exercice'),L('Self-identified as a member of an equity group','Auto-identification à un groupe visé'),L('Did not self-identify','Sans auto-identification')],rows,'org-psc-appointments'),
+ [L('Fiscal year','Exercice'),L('Self-identified as a member of an equity group','Auto-identification à un groupe visé'),L('Did not self-identify','Sans auto-identification'),L('Status','Statut')],rows,'org-psc-appointments'),
  L('Public Service Commission staffing dashboard','Tableau de bord de la dotation de la Commission de la fonction publique'),source.psc);
 }
 const goalNames={
