@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {loadVerifiedCta,CTA_SCOPE_SHA256,CTA_SCOPE_URL,CTA_SCOPE_VERSION} from '../assets/cta-source-projection.mjs';
+const root=new URL('../',import.meta.url);
+const read=p=>fs.readFileSync(new URL(p,root));
+const data=read('data/call-to-action-letters.json');
+assert.equal(createHash('sha256').update(data).digest('hex'),CTA_SCOPE_SHA256);
+const calls=[];
+const projected=await loadVerifiedCta(async(url,options)=>{calls.push([url,options]);return new Response(data)});
+assert.equal(calls.length,1);assert.equal(calls[0][1].cache,'no-store');assert.equal(calls[0][1].redirect,'error');assert.equal(new URL(calls[0][0]).searchParams.get('v'),CTA_SCOPE_VERSION);
+assert.ok(projected.organizations.every(o=>!o.letter?.author&&!o.letter?.author_note));
+const stale=structuredClone(projected);stale.organizations.find(o=>o.letter).letter.author='synthetic stale signatory';
+await assert.rejects(()=>loadVerifiedCta(async()=>new Response(JSON.stringify(stale))),/scope not verified/);
+const staleMoney=structuredClone(projected);staleMoney.organizations.find(o=>o.self_assessment).self_assessment.progress.push('synthetic stale $1 disclosure');
+await assert.rejects(()=>loadVerifiedCta(async()=>new Response(JSON.stringify(staleMoney))),/scope not verified/);
+const redirected=Object.defineProperty(new Response(data),'redirected',{value:true});
+await assert.rejects(()=>loadVerifiedCta(async()=>redirected),/redirect refused/);
+await assert.rejects(()=>loadVerifiedCta(async()=>new Response('',{status:404})),/source unavailable/);
+const scripts=["call-to-action.js", "gc-dashboard.js", "gc-tools.js", "gc-workspace.js", "systemic-change/department-evidence.js", "systemic-change/tools.js"];
+for(const p of scripts){const s=read(p).toString();assert.ok(s.includes('cta-source-projection.mjs?v='+CTA_SCOPE_VERSION));assert.ok(s.includes('loadVerifiedCta()'));}
+assert.ok(!/le\.author(?:_note)?/.test(read('call-to-action.js').toString()));
+assert.ok(!/L\.author/.test(read('gc-tools.js').toString()));
+console.log('PASS CTA exact projected SHA, versioned no-store fetch, rejected stale money/signatory bytes, all six consumers pinned');

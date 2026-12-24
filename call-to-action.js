@@ -28,8 +28,8 @@ const TEXT={
   'Choisissez un groupe d’employés. Pour chaque organisation, le tableau présente les objectifs de 2024 déclarés pour ce groupe, sa représentation en 2021 et en 2025, et deux résultats de sondage comparés à un groupe de comparaison de la même organisation.'],
  groupLabel:['Employee group','Groupe d’employés'], filterLabel:['Show','Afficher'], searchLabel:['Find an organization','Trouver une organisation'],
  download:['Download this table (CSV)','Télécharger ce tableau (CSV)'],
- networkTrackerContext:['For employee-network support, use the separate accountability tracker. It distinguishes reported commitments from evidence of delivery.','Pour le soutien aux réseaux d’employés, consultez le suivi distinct de la reddition de comptes. Il distingue les engagements déclarés des preuves de leur réalisation.'],
- networkTrackerLink:['Open the employee-network support tracker','Ouvrir le suivi du soutien aux réseaux d’employés'],
+ networkTrackerContext:['The separate employee-network support source is under scope review. No departmental spending figures are shown.','La portée de la source distincte sur le soutien aux réseaux d’employés est en cours de révision. Aucun chiffre de dépenses ministérielles n’est présenté.'],
+ networkTrackerLink:['Read the source scope notice','Consulter l’avis sur la portée de la source'],
  recordTitle:['Organization record','Dossier de l’organisation'],
  recordIntro:['Read what an organization committed to, the goals it reported, and the published results for the same organization.','Consultez les engagements d’une organisation, les objectifs qu’elle a déclarés et les résultats publiés pour cette même organisation.'],
  orgLabel:['Organization','Organisation'], rgroupLabel:['Survey results for','Résultats de sondage pour'],
@@ -288,8 +288,7 @@ function frNote(){return fr()?'<p class="cta-langnote">'+esc('Les résumés en f
 function letterCard(o){
  const le=o.letter;
  if(!le)return '<div class="cta-card"><h3>'+esc(tr('2021 letter','Lettre de 2021'))+'</h3><p>'+esc(tr('No 2021 letter for this organization appears in the Privy Council Office collection.','Aucune lettre de 2021 de cette organisation ne figure dans la collection du Bureau du Conseil privé.'))+'</p></div>';
- return '<div class="cta-card"><h3>'+esc(tr('2021 letter','Lettre de 2021'))+'</h3>'+(le.author?'<p>'+esc(tr('Signed by: ','Signée par'+NB+': '))+'<span lang="en">'+esc(le.author)+'</span></p>':'')+
-  (le.author_note?'<p class="cta-small">'+esc(tr(le.author_note[0],le.author_note[1]))+'</p>':'')+
+ return '<div class="cta-card"><h3>'+esc(tr('2021 letter','Lettre de 2021'))+'</h3>'+
   '<h4>'+esc(tr('Commitments described in the letter','Engagements décrits dans la lettre'))+'</h4>'+(le.commitments.length?list(le.commitments,le.commitments_fr):'<p>'+esc(le.source_note?tr(le.source_note[0],le.source_note[1]):tr('The letter lists no commitments.','La lettre n’énumère aucun engagement.'))+'</p>')+
   (le.targets.length?'<h4>'+esc(tr('Numbers and targets stated in the letter','Chiffres et cibles indiqués dans la lettre'))+'</h4>'+list(le.targets,le.targets_fr):'<p class="cta-small">'+esc(tr('The letter states no numeric representation target.','La lettre n’indique aucune cible chiffrée de représentation.'))+'</p>')+
   '<p><a href="'+esc(le.url)+'" target="_blank" rel="noopener noreferrer">'+esc(tr('Read the full letter on Canada.ca','Lire la lettre complète sur Canada.ca'))+'</a></p></div>';
@@ -425,7 +424,7 @@ function sourcesHTML(){
   L(fr()?SN.dataset_fr:SN.dataset,'Public Service Commission: 2025 Staffing and Non-Partisanship Survey open data','Commission de la fonction publique'+NB+': données ouvertes du Sondage sur la dotation et l’impartialité politique de 2025')+
   '<li><a href="'+esc(local('staffing.html'))+'">'+esc(tr('Hiring and staffing data from the Public Service Commission, on this site','Données sur l’embauche et la dotation de la Commission de la fonction publique, sur ce site'))+'</a></li>'+
   '</ul><h3>'+esc(tr('Data files used on this page','Fichiers de données utilisés sur cette page'))+'</h3><ul class="cta-sources">'+
-  '<li><a href="data/call-to-action-letters.json">call-to-action-letters.json</a>'+esc(tr(': summaries of the 2021 letters and 2024 self-assessments, with links to each original.',NB+': résumés des lettres de 2021 et des autoévaluations de 2024, avec un lien vers chaque original.'))+'</li>'+
+  '<li><a href="data/call-to-action-letters.json?v=20261224-cta-scope-bfd962b43adf">call-to-action-letters.json</a>'+esc(tr(': summaries of the 2021 letters and 2024 self-assessments, with links to each original.',NB+': résumés des lettres de 2021 et des autoévaluations de 2024, avec un lien vers chaque original.'))+'</li>'+
   '<li><a href="data/tbs-departmental-representation-2017-2025.json">tbs-departmental-representation-2017-2025.json</a>'+esc(tr(': Treasury Board departmental representation and availability, March 31, 2017 to 2025, read from the four pages above.',NB+': représentation ministérielle et disponibilité du Conseil du Trésor, du 31 mars 2017 au 31 mars 2025, tirées des quatre pages ci-dessus.'))+'</li>'+
   '<li><a href="data/call-to-action-comparisons.json">call-to-action-comparisons.json</a>'+esc(tr(': the findings under What the data point to, with the keywords, size groups, every comparison and the values for each organization.',NB+': les constats de la section Ce que les données indiquent, avec les mots-clés, les groupes de taille, chaque comparaison et les valeurs de chaque organisation.'))+'</li>'+
   '<li><a href="data/snps-2025-by-organization.json">snps-2025-by-organization.json</a>'+esc(tr(': seven staffing questions from the 2025 survey by organization and group, calculated from the Public Service Commission files.',NB+': sept questions sur la dotation tirées du sondage de 2025, par organisation et par groupe, calculées à partir des fichiers de la Commission de la fonction publique.'))+'</li></ul>'+
@@ -476,7 +475,7 @@ function bind(){
 async function load(){
  const get=p=>fetch(new URL(p,location.href)).then(r=>{if(!r.ok)throw Error(p+' '+r.status);return r.json();});
  try{
-  [CTA,SER,SN,WS]=await Promise.all([get('data/call-to-action-letters.json'),get('data/tbs-departmental-representation-2017-2025.json'),get('data/snps-2025-by-organization.json'),get('assets/workspace-data.json')]);
+  [CTA,SER,SN,WS]=await Promise.all([import('./assets/cta-source-projection.mjs?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta()),get('data/tbs-departmental-representation-2017-2025.json'),get('data/snps-2025-by-organization.json'),get('assets/workspace-data.json')]);
  }catch(err){
   // The conclusions do not depend on the data files, so they stay readable if a file cannot be loaded.
   const fail=()=>{document.querySelectorAll('[data-i18n]').forEach(el=>{const t=TEXT[el.dataset.i18n];if(t)el.textContent=tr(t[0],t[1]);});renderFindings();$('cta-loading').textContent=tr('The data could not be loaded. Reload the page to try again.','Les données n’ont pas pu être chargées. Rechargez la page pour réessayer.');};

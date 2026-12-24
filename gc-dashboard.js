@@ -134,6 +134,7 @@ async function load(){
   ['di','data/october-2026/DI_di_disproportionality_index_2017-2025.csv','csv']
   ];
  const results=await Promise.allSettled(files.map(async ([k,path,type])=>{
+  if(k==='cta')return [k,await import('./assets/cta-source-projection.mjs?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta())];
   const res=await fetch(path);if(!res.ok)throw Error(path+': HTTP '+res.status);
   return [k,type==='json'?await res.json():csvParse(await res.text())];
  }));

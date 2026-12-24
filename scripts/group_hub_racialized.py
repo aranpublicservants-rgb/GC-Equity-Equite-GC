@@ -746,7 +746,7 @@ def build_racialized():
     ghp.copy_assets(HUB, 'rac-')
     page = page_shell(cfg, body).replace('<main id="main" tabindex="-1">', '<main id="main" tabindex="-1" data-gce-reader-hub="racialized">', 1)
     page = page.replace('<link rel="stylesheet" href="assets/hub.css">', '<link rel="stylesheet" href="assets/hub.css">\n<link rel="stylesheet" href="reader.css">', 1)
-    page = page.replace('<script src="../gc-workspace.js?v=20261130-2"></script>', '<script src="../gc-workspace.js?v=20261130-2"></script>\n<script src="reader.js"></script>', 1)
+    page = page.replace('<script src="../gc-workspace.js?v=20261224-cta-scope-bfd962b43adf"></script>', '<script src="../gc-workspace.js?v=20261224-cta-scope-bfd962b43adf"></script>\n<script src="reader.js"></script>', 1)
     page = page.replace('gc-shared-shell.js?v=20261127-2', 'gc-shared-shell.js?v=20261205-racialized-reader', 1)
     page = page.replace('data-gce-shared-shell="js"></script>', 'data-gce-shared-shell="js"></script>\n<script src="../assets/data-visuals.js?v=20261205-racialized-reader" defer data-gce-visuals="1"></script>', 1)
     (HD / 'index.html').write_text(page, encoding='utf-8')

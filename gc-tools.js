@@ -785,7 +785,7 @@ function buildDeck(s){
 const JFILES={cta:'data/call-to-action-letters.json',rep:'data/tbs-departmental-representation-2017-2025.json',snps:'data/snps-2025-by-organization.json'};
 const jcache={};
 function getJSON(k){
- if(!jcache[k])jcache[k]=fetch(JFILES[k]).then(r=>{if(!r.ok)throw new Error(r.status+' '+JFILES[k]);return r.json();}).catch(e=>{delete jcache[k];throw e;});
+ if(!jcache[k])jcache[k]=(k==='cta'?import('./assets/cta-source-projection.mjs?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta()):fetch(JFILES[k]).then(r=>{if(!r.ok)throw new Error(r.status+' '+JFILES[k]);return r.json();})).catch(e=>{delete jcache[k];throw e;});
  return jcache[k];
 }
 const nkey=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -868,7 +868,7 @@ function renderCtaOrg(el,cta,R,sn){
  const o=m[0],L=o.letter,S=o.self_assessment,colon=tr(': ',NB+': ');
  const none=tr('none in the Privy Council Office collection','aucune dans la collection du Bureau du Conseil privé');
  const docs='<ul class="gt-cta-docs">'+
-  '<li>'+tr('2021 letter','Lettre de 2021')+colon+(L?'<a href="'+esc(L.url)+'" target="_blank" rel="noopener noreferrer">'+tr('read the letter on Canada.ca','lire la lettre sur Canada.ca')+'</a>'+(L.author?' ('+tr('signed by ','signée par ')+'<span lang="en">'+esc(L.author)+'</span>)':''):none)+'</li>'+
+  '<li>'+tr('2021 letter','Lettre de 2021')+colon+(L?'<a href="'+esc(L.url)+'" target="_blank" rel="noopener noreferrer">'+tr('read the letter on Canada.ca','lire la lettre sur Canada.ca')+'</a>':none)+'</li>'+
   '<li>'+tr('2024 self-assessment','Autoévaluation de 2024')+colon+(S?'<a href="'+esc(S.url)+'" target="_blank" rel="noopener noreferrer">'+tr('read the self-assessment on Canada.ca','lire l’autoévaluation sur Canada.ca')+'</a>':none)+'</li></ul>';
  let goals='';
  if(S){

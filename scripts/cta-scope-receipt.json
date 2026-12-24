@@ -1,0 +1,189 @@
+{
+  "reviewVersion": "2026-12-24",
+  "expectedFinancialClauseProjections": [
+    {
+      "path": [
+        "accessibility-standards-canada",
+        "letter",
+        "commitments",
+        3
+      ],
+      "sha256": "41c592cae9e000a22d9515279ac67a60ad3058bfdf88b682ba9b74be1e7554ef"
+    },
+    {
+      "path": [
+        "accessibility-standards-canada",
+        "letter",
+        "commitments_fr",
+        3
+      ],
+      "sha256": "d3a381c57039cb1ab0c83cc9de16c78cf74cef821519b2248220afe434378076"
+    },
+    {
+      "path": [
+        "canadian-heritage",
+        "self_assessment",
+        "progress",
+        4
+      ],
+      "sha256": "635a0104f2f18c375687e4496cc5890d52d183c6d960ac8b42214deedf8831aa"
+    },
+    {
+      "path": [
+        "canadian-heritage",
+        "self_assessment",
+        "progress_fr",
+        4
+      ],
+      "sha256": "6ee1e2e0d23ae04d17d019befd69166c20eb2f8e90ff4a7d594c51a1787b534c"
+    },
+    {
+      "path": [
+        "immigration-refugees-citizenship-canada",
+        "letter",
+        "commitments",
+        0
+      ],
+      "sha256": "143d434f46dd92328ebee806193521a9394f3793b7ad0cfcb5123ccb04d1cd1f"
+    },
+    {
+      "path": [
+        "immigration-refugees-citizenship-canada",
+        "letter",
+        "commitments_fr",
+        0
+      ],
+      "sha256": "789c66de9df84c3d5848eb6df0bc94c52dad4910fde0f5ad281ba0bb23eccf37"
+    },
+    {
+      "path": [
+        "innovation-science-economic-development-canada",
+        "self_assessment",
+        "progress",
+        3
+      ],
+      "sha256": "b5f5a50a1b0c92433527bc674e16184f9e816e9a56616180f5fe21658b1dd862"
+    },
+    {
+      "path": [
+        "innovation-science-economic-development-canada",
+        "self_assessment",
+        "progress_fr",
+        3
+      ],
+      "sha256": "979386b3ede2b0c0ae7e4d36105ecc94da655f0ea3858d11fc3ffb12b40038ae"
+    },
+    {
+      "path": [
+        "parks-canada",
+        "self_assessment",
+        "progress",
+        3
+      ],
+      "sha256": "e842bf52780faf3b3c8e99d3557e7c9cbebe0bfff86a79bec7a4616d34d1e25e"
+    },
+    {
+      "path": [
+        "parks-canada",
+        "self_assessment",
+        "progress_fr",
+        3
+      ],
+      "sha256": "681470b3b11f74da814e14b0ab863829cf9d0e5937ae91f7a8c988fba470dccf"
+    },
+    {
+      "path": [
+        "public-health-agency-canada",
+        "self_assessment",
+        "progress",
+        3
+      ],
+      "sha256": "5f9b68bcf0dea77ce5ee38908e59bb269de5e559296fd1bbdda81c4eadcd2a30"
+    },
+    {
+      "path": [
+        "public-health-agency-canada",
+        "self_assessment",
+        "progress_fr",
+        3
+      ],
+      "sha256": "02bf9466672965f8c05bd0959ae64b40f1e6298577e9e9da6eb678701e173db4"
+    },
+    {
+      "path": [
+        "shared-services-canada",
+        "self_assessment",
+        "progress",
+        2
+      ],
+      "sha256": "ad1a47032fcd9f3d2838ea34e350c3f83057f07e1acf2fbb2d9880d6eca2268b"
+    },
+    {
+      "path": [
+        "shared-services-canada",
+        "self_assessment",
+        "progress_fr",
+        2
+      ],
+      "sha256": "9e7549ad98714b85c497fe3aa5cc0bf6ad6281d1de799c6545eddcf352701d7a"
+    },
+    {
+      "path": [
+        "social-sciences-humanities-research-council",
+        "letter",
+        "commitments",
+        3
+      ],
+      "sha256": "91ba73dca688232256291e62fdd4fb0bee8014f64e5757f2a749f842aa2421bb"
+    },
+    {
+      "path": [
+        "social-sciences-humanities-research-council",
+        "letter",
+        "commitments_fr",
+        3
+      ],
+      "sha256": "0bfdbd8044c431051075b1a9e033ca9c1b71747f7b1faa4e0269bcde99244960"
+    },
+    {
+      "path": [
+        "treasury-board-canada-secretariat",
+        "self_assessment",
+        "progress",
+        2
+      ],
+      "sha256": "b8a567d28b286e664b42d6bb2d48ec2a3a4b4379a627e73b6c0f510d35fb94fa"
+    },
+    {
+      "path": [
+        "treasury-board-canada-secretariat",
+        "self_assessment",
+        "progress_fr",
+        2
+      ],
+      "sha256": "bc74dd22a1b64075772be0ca884f01df1abbeca5d9386b2535c1f028f5a90f2e"
+    },
+    {
+      "path": [
+        "office-procurement-ombudsman",
+        "self_assessment",
+        "goals",
+        "inclusion",
+        "text"
+      ],
+      "sha256": "6680c6ece3197b4ef69fc2ee4188e4b46e3d676c9ce6c90ddd071aea48464b8b"
+    },
+    {
+      "path": [
+        "office-procurement-ombudsman",
+        "self_assessment",
+        "goals",
+        "inclusion",
+        "text_fr"
+      ],
+      "sha256": "c764a931b668382c9485d31785302df3436cdbd40abbb880b00ba090b90ec20a"
+    }
+  ],
+  "originalSourceLinks": 181,
+  "sourceLinkSetSha256": "1f1c56448de9d91b9f265a0a49566fcb660e1d6888ceb6029ffb69adb010427a"
+}
