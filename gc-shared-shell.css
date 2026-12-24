@@ -585,3 +585,30 @@ figure:has(>svg.yap-chart[role="img"]),
 
 /* Phones: table cells wrap between whole words only, so a heading such as "representation" is never split letter by letter. Tables size to their content, and the box that holds a table scrolls sideways when the table is wider than the screen. Long links still wrap if they would overflow. */
 @media (max-width: 760px){html body :is(th,td){overflow-wrap:break-word!important;word-break:normal!important;hyphens:manual}html body :is(th,td) a{overflow-wrap:break-word!important;word-break:normal!important}html body table{table-layout:auto!important}html body :is(main,#main) :is(section,div,figure,details):has(> table){overflow-x:auto}}
+
+/* Department evidence paths. ARAN join-paths and join-card, ff32cecf, scoped to the reader. */
+@media screen {
+ main.dept-path-reader[data-dept-view] > :is(#gce-depth-root,#gce-dept-waves-root,#gce-ce-profile,#gce-local-tools),
+ main.dept-path-reader [data-path-excluded],main.dept-path-reader .dept-paths[hidden]{display:none!important}
+ main.dept-path-reader .page-heading h1.gce-page-title{padding:0!important;margin:.35rem 0 .85rem!important}
+ main.dept-path-reader .dept-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:22px;margin:.75rem 0}
+ main.dept-path-reader .dept-paths a{display:flex;flex-direction:column;gap:.45rem;align-items:flex-start;border:1px solid currentColor;border-radius:.75rem;padding:27px;line-height:1.45;text-decoration:none;min-width:0;overflow-wrap:anywhere}
+ main.dept-path-reader .dept-paths strong{font-size:1.25rem;line-height:1.23;font-weight:650;text-decoration:underline;text-underline-offset:.16em}
+ main.dept-path-reader .dept-paths span{font-size:.96rem}
+ main.dept-path-reader .dept-paths a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+ main.dept-path-reader .dept-paths a:hover strong{text-decoration-thickness:3px}
+ main.dept-path-reader .dept-path-context{margin-inline-start:1rem}
+ main.dept-path-reader .dept-path-tools{padding:0;border:none;box-shadow:none;background:none;margin:.3rem 0}
+ main.dept-path-reader .dept-path-tools summary,main.dept-path-reader .dept-path-back{cursor:pointer;min-height:44px;line-height:1.5;padding:.55rem 0}
+ main.dept-path-reader .dept-path-back{display:inline-block}
+ main.dept-path-reader .dept-path-tools .gce-profile-actions{margin:0;justify-content:flex-start;flex-wrap:wrap}
+ main.dept-path-reader [data-path-selected] h3{scroll-margin-top:calc(var(--gce-shell-height, 175px) + 1rem)}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast]) main.dept-path-reader .dept-paths a{background:#fff;border-color:#c4c6bf;color:#0a5795}
+ html:not([data-theme=dark],[data-theme=contrast],[data-gce-display-theme=dark],[data-gce-display-theme=contrast]) main.dept-path-reader .dept-paths span{color:#4c544e}
+}
+@media screen and (max-width:1000px){
+ main.dept-path-reader .dept-paths{grid-template-columns:1fr;gap:.55rem}
+ main.dept-path-reader .dept-paths a{padding:.75rem 1rem;gap:.2rem}
+ main.dept-path-reader .dept-paths strong{font-size:1.06rem}
+ main.dept-path-reader .dept-paths span{font-size:.88rem}
+}
