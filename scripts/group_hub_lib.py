@@ -324,7 +324,7 @@ def page_shell(cfg, main_html):
 {totop()}
 </div></footer>
 <script src="assets/hub.js"></script>
-<script src="../gc-workspace.js?v=20261130-2"></script>
+<script src="../gc-workspace.js?v=20261224-cta-scope-bfd962b43adf"></script>
 </body>
 </html>
 '''

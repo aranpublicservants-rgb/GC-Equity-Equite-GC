@@ -135,6 +135,8 @@ for org,rec in psc['hiring'].items():
 # The findings on the Call to Action page quote figures from data/call-to-action-comparisons.json. Recalculate that file,
 # then check each finding against it; a change in the data fails here until the wording is updated.
 subprocess.run(['python3','scripts/build-cta-comparisons.py','--check'],cwd=ROOT,check=True)
+subprocess.run(['python3','scripts/check-cta-public-scope.py'],cwd=ROOT,check=True)
+subprocess.run(['node','scripts/check-cta-runtime-projection.mjs'],cwd=ROOT,check=True)
 from decimal import Decimal,ROUND_HALF_UP
 ctajs=(ROOT/'call-to-action.js').read_text()
 comp=json.loads((ROOT/'data/call-to-action-comparisons.json').read_text())
