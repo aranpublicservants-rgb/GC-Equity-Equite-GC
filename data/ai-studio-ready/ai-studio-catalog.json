@@ -486,15 +486,105 @@
           "Conserver séparément les libellés bilingues publiés pour les organisations et les régions. Ne pas apparier les organisations entre sources ni prolonger cette série avec le fichier récent AR1GG. Seule la colonne interne de routage a été retirée. Les années utilisent des traits d’union à la place des traits de soulignement de la source; les valeurs publiées restent inchangées."
         ]
       }
+    },
+    {
+      "canonical_id": "GCE-TREND-11-20261222",
+      "title_en": "93% of survey respondents who experienced discrimination did not select filing a grievance or formal complaint",
+      "title_fr": "93 % des personnes sondées ayant subi de la discrimination n’ont pas sélectionné le dépôt d’un grief ou d’une plainte officielle",
+      "asset_class": "structured_data",
+      "format": "txt",
+      "public_path": "GCE-TREND-11-20261222-V2.txt",
+      "sha256": "b5ed247b2d628267eea15cb3ea7e3d696117854aad2851efc21a7e6ef3feb9dc",
+      "byte_count": 28493,
+      "ai_studio_ready": "yes",
+      "observation_count": 19,
+      "numeric_observation_count": 19,
+      "qualitative_finding_count": 0,
+      "version": "2.0.0",
+      "approval_status": "approved_corrected_form_only",
+      "sources": {
+        "publisher_dataset_en": "https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f",
+        "questionnaire_en": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/public-service-employee-survey/2024-25/2024-25-public-service-employee-survey.html",
+        "questionnaire_fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/sondage-fonctionnaires-federaux/2024-25/sondage-aupres-fonctionnaires-federaux-2024-25.html"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "Use separate actions and non-filers’ reasons panels and place item n alongside each chart. The reasons questions exclude those who selected filing; multiple responses are possible. Do not treat 93% as no action, complaint outcomes, or all employees. No chart combines the four different bases."
+        ],
+        "fr": [
+          "Présenter séparément les mesures prises et les motifs des personnes n’ayant pas déposé de grief ou plainte, avec la base de réponse à côté de chaque graphique. Les questions sur les motifs excluent les personnes ayant déclaré un dépôt; les réponses multiples sont possibles. Les 93 % ne signifient ni absence de mesure, ni résultat de plainte, ni ensemble de l’effectif. Ne pas réunir les quatre bases dans un graphique."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GCE-TREND-80-20261222",
+      "title_en": "75% of discrimination-reporting survey respondents identified someone with authority over them; 53% took no action",
+      "title_fr": "75 % des personnes sondées ayant déclaré de la discrimination ont indiqué une personne ayant autorité sur elles; 53 % n’ont pris aucune mesure",
+      "asset_class": "structured_data",
+      "format": "txt",
+      "public_path": "GCE-TREND-80-20261222-V2.txt",
+      "sha256": "d10286e27241c96374113ed6d90a2766ba54a1493c6eb38c01f8958e8e78cdb0",
+      "byte_count": 39564,
+      "ai_studio_ready": "yes",
+      "observation_count": 32,
+      "numeric_observation_count": 32,
+      "qualitative_finding_count": 0,
+      "version": "2.0.0",
+      "approval_status": "approved_corrected_form_only",
+      "sources": {
+        "publisher_dataset_en": "https://open.canada.ca/data/en/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/7f625e97-9d02-4c12-a756-1ddebb50e69f",
+        "questionnaire_en": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/public-service-employee-survey/2024-25/2024-25-public-service-employee-survey.html",
+        "questionnaire_fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/services/innovation/sondage-fonctionnaires-federaux/2024-25/sondage-aupres-fonctionnaires-federaux-2024-25.html"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "Q66/Q59 person attributed (n=16,460/21,235) and Q68/Q61 actions (n=16,470/21,255) have different bases. Present in two charts, exact item n, no count on percent axis. People could select multiple answers; no action is exclusive. No causal or same-person explanation."
+        ],
+        "fr": [
+          "Les questions Q66/Q59 sur les personnes à l’origine des actes (n=16 460/21 235) et Q68/Q61 sur les mesures (n=16 470/21 255) ont des bases différentes. Présenter deux graphiques et les bases exactes, sans placer des effectifs sur un axe de pourcentage. Plusieurs réponses étaient possibles; aucune mesure est une réponse exclusive. Aucune explication causale ni appariement des personnes."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GCE-TREND-88-20261222",
+      "title_en": "A 2023 audit found that six organizations had not analyzed complaint data to guide their response to racist behaviour",
+      "title_fr": "Un audit de 2023 a constaté que six organisations n’avaient pas analysé les données de plaintes pour orienter leur traitement des comportements racistes",
+      "asset_class": "structured_data",
+      "format": "txt",
+      "public_path": "GCE-TREND-88-20261222-V2.txt",
+      "sha256": "6234a032c050c8179c1bf56ee0b9c07b211ab5a66cf0d3d86299b5d6a2fdbf68",
+      "byte_count": 16749,
+      "ai_studio_ready": "yes",
+      "observation_count": 10,
+      "numeric_observation_count": 10,
+      "qualitative_finding_count": 3,
+      "version": "2.0.0",
+      "approval_status": "approved_corrected_form_only",
+      "sources": {
+        "publisher_en": "https://www.canada.ca/en/auditor-general/our-work/audit-reports/parl-oag-202310-05-e.html",
+        "publisher_fr": "https://www.canada.ca/fr/verificateur-general/notre-travail/rapports-daudit/parl-oag-202310-05-f.html",
+        "pdf_en": "https://www.canada.ca/content/dam/oag-bvg/2021-2024-reports/documents/parl_oag_202310_05_e.pdf",
+        "pdf_fr": "https://www.canada.ca/content/dam/oag-bvg/2021-2024-reports/documents/parl_oag_202310_05_f.pdf"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "No RCMP numerical agreement series may be displayed pending exact eligible population scope. Source did not establish a separate federal-public-service-only agreement sample denominator for RCMP. The six institutions’ qualitative audit findings are historical, not present-day conclusions. Preserve the distinction between sampled agreements and individuals."
+        ],
+        "fr": [
+          "Aucune série numérique des ententes de la GRC ne doit être affichée avant la vérification de la population admissible exacte. La source n’établit pas de dénominateur d’échantillon d’ententes propre à la fonction publique fédérale à la GRC. Les constats institutionnels qualitatifs des six organismes sont historiques, non des conclusions actuelles. Distinguer les ententes échantillonnées des personnes."
+        ]
+      }
     }
   ],
   "summary": {
-    "total_items": 15,
+    "total_items": 18,
     "by_asset_class": {
-      "structured_data": 15
+      "structured_data": 18
     },
     "by_ai_studio_ready": {
-      "yes": 15
+      "yes": 18
     }
   }
 }
