@@ -75,3 +75,13 @@ test('Frozen exact named destinations: canonical paths, both languages, ambiguit
  for(const {q} of fixture.ambiguous)assert.equal(exact.get(a.norm(q)),undefined,q+' ambiguous');
  for(const q of fixture.negative)assert.equal(exact.get(a.norm(q)),undefined,q+' negative control');
 });
+
+test('Held network tracker exact old and neutral names retain the route without presenting held evidence',()=>{
+ const a=api(),directory=json('website-directory/routes.json'),route='equity-history/employee-networks/support-tracker/';
+ const en='Employee network support tracker: evidence under review',fr='Suivi du soutien aux réseaux d’employés : données en cours d’examen';
+ const former=['Employee Network Support and Accountability Tracker, 2024 to 2026','Suivi du soutien aux réseaux d’employés et de la reddition de comptes, 2024 à 2026'];
+ const exact=a.exactNavigationMap(registry,directory);
+ for(const q of [...former,en,fr]){const d=exact.get(a.norm(q));assert.ok(d,q);assert.equal(d.url,route);assert.equal(d.en,en);assert.equal(d.fr,fr);assert.ok(a.allowed(d));}
+ const withoutNeutral=a.exactNavigationMap(registry,directory.filter(r=>r.path!==route));
+ for(const q of former)assert.equal(withoutNeutral.get(a.norm(q)),undefined,q+' only aliases the retained neutral page');
+});
