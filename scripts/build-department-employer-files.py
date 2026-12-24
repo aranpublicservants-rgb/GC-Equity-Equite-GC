@@ -84,6 +84,9 @@ def collect():
                               note=note, sources=[(d['source'], 'record')], files=files))
         covered[pid] |= {f['path'] for f in files}
     for row in rows:
+        # Active owner hold: GC-0419 source archive remains preserved, not a public listing.
+        if row['id'] == 'GC-0419':
+            continue
         pid = cfg['registerPublishers'].get(row['publisher'])
         if not pid or row['family'] not in cfg['registerFamilies'] or row.get('excluded'):
             continue
