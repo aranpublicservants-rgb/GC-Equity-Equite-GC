@@ -49,6 +49,16 @@ function exactNavigationMap(reg,rows){
  function add(label,d){const k=norm(label);if(!k||!allowed(d))return;const key=url(d.url).href;let m=matches.get(k);if(!m){m=new Map;matches.set(k,m)}if(!m.has(key))m.set(key,d);}
  for(const o of reg.organizations){const target=byId.get(reg.redirects?.[o.id]||o.id);if(!target)continue;const d=orgDoc(target);for(const label of [o.en,o.fr,...(o.aliases||[])])add(label,d)}
  for(const r of rows){if(['departments','views'].includes(r.group)||r.path==='equity-history/employee-networks/historical-research/')continue;const d={id:'directory-exact-'+r.path,url:r.path,en:r.en,fr:r.fr,guide:true};add(r.en,d);add(r.fr,d)}
+ // Preserve two former exact tracker search names while the source remains held.
+ // The result uses the current neutral directory title, never the former evidence title.
+ const heldNetwork=rows.find(r=>r.path==='equity-history/employee-networks/support-tracker/'&&
+  r.en==='Employee network support tracker: evidence under review'&&
+  r.fr==='Suivi du soutien aux réseaux d’employés : données en cours d’examen');
+ if(heldNetwork){
+  const d={id:'directory-exact-'+heldNetwork.path,url:heldNetwork.path,en:heldNetwork.en,fr:heldNetwork.fr,guide:true};
+  add('Employee Network Support and Accountability Tracker, 2024 to 2026',d);
+  add('Suivi du soutien aux réseaux d’employés et de la reddition de comptes, 2024 à 2026',d);
+ }
  // Match retired directory labels exactly, without treating them as the same employer.
  for(const [retired,id,en,frLabel] of [
   ['bank-of-canada-museum','bank-of-canada','Bank of Canada Museum','Musée de la Banque du Canada'],

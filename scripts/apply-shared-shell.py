@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Apply or verify the recourse-based shared presentation without replacing page content."""
-import argparse, os, re, subprocess
+import argparse, hashlib, os, re, subprocess
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MARK = 'data-gce-shared-shell'
@@ -10,6 +10,9 @@ STYLE_MARK = 'data-recourse-reference-style'
 EXCLUDED = {'data','assets','archive-source','lib','vendor','tests','node_modules','qa-screenshots','dist','.github'}
 # Separately managed network pages share the visual stylesheet, but not GC Equity navigation.
 SEPARATE = {'racialized-executives'}
+# Owner-scoped held tracker: never inject data loaders into the exact neutral status page.
+HELD_NETWORK_TRACKER = 'equity-history/employee-networks/support-tracker/index.html'
+HELD_NETWORK_TRACKER_SHA256 = '00e3b76a4306e089b7325ad81b0116b742d16ddd2ca18e7edfb80e5e2b0b7d86'
 def visitor_page(path, html):
     parts = path.relative_to(ROOT).parts
     if any(p in EXCLUDED or p.startswith('.') for p in parts[:-1]):
@@ -47,6 +50,11 @@ def main():
     for name in filter(None,names):
         path=ROOT/name
         html=path.read_bytes().decode('utf-8')
+        if name == HELD_NETWORK_TRACKER:
+            if hashlib.sha256(path.read_bytes()).hexdigest() != HELD_NETWORK_TRACKER_SHA256 or 'data-gce-held-network-tracker="1"' not in html or MARK in html:
+                failures.append(name+' (held tracker must remain the pinned neutral notice)')
+            skipped+=1
+            continue
         is_separate=path.relative_to(ROOT).parts[0] in SEPARATE
         if not visitor_page(path,html):
             skipped+=1

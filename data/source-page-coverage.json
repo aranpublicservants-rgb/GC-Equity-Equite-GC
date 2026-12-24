@@ -26,7 +26,7 @@
   "Not integrated": 0,
   "Held or excluded": 173
  },
- "pagesWithIntegratedEvidence": 267,
+ "pagesWithIntegratedEvidence": 266,
  "sourceCatalogsNotCounted": [
   "assets/added-sources.json",
   "assets/assistant-catalogue.json",
@@ -996,7 +996,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1098,7 +1098,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -1216,7 +1215,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 267,
+   "integratedPages": 266,
    "departmentProfiles": 62,
    "pages": {
     "Integrated": [
@@ -1318,7 +1317,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -1494,7 +1492,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -1607,7 +1605,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "equity.html",
      "esdc/index.html",
@@ -2210,7 +2207,7 @@
    "family": "PSES",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 66,
    "pages": {
     "Integrated": [
@@ -2302,7 +2299,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -3639,7 +3635,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -3752,7 +3748,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -3985,7 +3980,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4098,7 +4093,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -4266,7 +4260,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -4379,7 +4373,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -4987,7 +4980,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5100,7 +5093,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -5298,7 +5290,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -5411,7 +5403,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -6036,7 +6027,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6149,7 +6140,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -6314,7 +6304,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -6427,7 +6417,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -9273,7 +9262,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9386,7 +9375,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -9551,7 +9539,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -9664,7 +9652,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -10303,7 +10290,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10423,7 +10410,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -10584,7 +10570,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -10697,7 +10683,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -10862,7 +10847,7 @@
    "family": "PSC-surveys",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -10982,7 +10967,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -12313,7 +12297,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -12406,7 +12390,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -12519,7 +12502,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -12632,7 +12615,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -12797,7 +12779,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -12888,7 +12870,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -13004,7 +12985,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -13117,7 +13098,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -13300,7 +13280,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13391,7 +13371,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -13507,7 +13486,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 73,
    "pages": {
     "Integrated": [
@@ -13598,7 +13577,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -13714,7 +13692,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -13807,7 +13785,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -13920,7 +13897,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14013,7 +13990,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -14143,7 +14119,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 74,
    "pages": {
     "Integrated": [
@@ -14236,7 +14212,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -14421,7 +14396,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -14538,7 +14513,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -14701,7 +14675,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -14814,7 +14788,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -14983,7 +14956,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15096,7 +15069,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -15265,7 +15237,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15378,7 +15350,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -15547,7 +15518,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15660,7 +15631,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -15829,7 +15799,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -15942,7 +15912,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -16111,7 +16080,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16224,7 +16193,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -16393,7 +16361,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16506,7 +16474,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -16675,7 +16642,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -16788,7 +16755,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -16957,7 +16923,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -17074,7 +17040,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -17237,7 +17202,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -17350,7 +17315,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -18281,7 +18245,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18366,7 +18330,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -18475,7 +18438,7 @@
    "family": "PSC-staffing",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 265,
+   "integratedPages": 264,
    "departmentProfiles": 86,
    "pages": {
     "Integrated": [
@@ -18560,7 +18523,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -19617,7 +19579,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 68,
    "pages": {
     "Integrated": [
@@ -19711,7 +19673,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "explorer.html",
      "export-development-canada/index.html",
      "farm-credit-canada/index.html",
@@ -19830,7 +19791,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated (dedicated)",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated (dedicated)": [
@@ -19943,7 +19904,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "equity.html",
      "esdc/index.html",
@@ -20109,7 +20069,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20228,7 +20188,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "equity-history/index.html",
      "esdc/index.html",
      "explorer.html",
@@ -20432,7 +20391,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20549,7 +20508,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "esdc/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -20713,7 +20671,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -20830,7 +20788,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "esdc/index.html",
      "explorer.html",
      "export-development-canada/index.html",
@@ -21035,7 +20992,7 @@
    "family": "TBS-EE-reports",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 266,
+   "integratedPages": 265,
    "departmentProfiles": 0,
    "pages": {
     "Integrated": [
@@ -21152,7 +21109,6 @@
      "environmental-protection-tribunal-of-canada/index.html",
      "equity-history/employee-networks/historical-research/index.html",
      "equity-history/employee-networks/index.html",
-     "equity-history/employee-networks/support-tracker/index.html",
      "esdc/index.html",
      "explorer.html",
      "export-development-canada/index.html",
