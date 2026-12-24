@@ -31,8 +31,8 @@ jobs:
           node-version: '22'
       - name: Validate department source cells, canonical routes and shared site
         run: |
+          # check-site.py already invokes check-dedicated-departments.py.
           python scripts/check-site.py
-          python scripts/check-dedicated-departments.py
       - name: Install headless browser
         run: |
           npm install --no-save playwright axe-core
