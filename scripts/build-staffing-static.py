@@ -124,11 +124,11 @@ def build(D, applicant_details):
         return f'{v:,}' if has(v) else DASH
     head = [('Fiscal year', 'Exercice'),
             ('Self-identified as a member of an employment equity group', 'Auto-identifiés comme membres d’un groupe visé'),
-            ('Did not self-identify', 'Non auto-identifiés')]
-    rows = [[yy, count(tot[yy][0]), count(tot[yy][1])] for yy in sorted(tot)]
+            ('Did not self-identify', 'Non auto-identifiés'), ('Status', 'Statut')]
+    rows = [[yy, '', '', ('Under source review', 'Source en cours de vérification')] if yy > '2022-2023' else [yy, count(tot[yy][0]), count(tot[yy][1]), ''] for yy in sorted(tot)]
     parts.append(table('Appointments by self-identification', 'Nominations selon l’auto-identification',
-                       'Appointments in the public service, by employment equity self-identification (counts as published). Organization tables are in the interactive view and the source files.',
-                       'Nominations dans la fonction publique, selon l’auto-identification aux fins de l’équité en matière d’emploi (nombres publiés). Les tableaux par organisation se trouvent dans la vue interactive et les fichiers sources.',
+                       'Appointments in the public service, by employment equity self-identification (counts as published). Organization tables are in the interactive view and the source files. PSC supporting documentation states that employment equity data are unavailable after 2022-2023. Later file values conflict with that guidance and are not displayed or used in calculations.',
+                       'Nominations dans la fonction publique, selon l’auto-identification aux fins de l’équité en matière d’emploi (nombres publiés). Les tableaux par organisation se trouvent dans la vue interactive et les fichiers sources. La documentation de la CFP indique que les données d’équité en emploi ne sont pas disponibles après 2022-2023. Les valeurs ultérieures du fichier contredisent cette indication et ne sont ni affichées ni utilisées dans les calculs.',
                        head, rows))
     parts.append(bi('p', f'Source: Public Service Commission of Canada, open data, files retrieved {D["retrieved"]}. Files: data/psc/psc-equity.json.',
                     f'Source : Commission de la fonction publique du Canada, données ouvertes, fichiers téléchargés le {D["retrieved"]}. Fichier : data/psc/psc-equity.json.',
