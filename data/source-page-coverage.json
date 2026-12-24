@@ -23296,23 +23296,17 @@
    "family": "accessibility",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 3,
-   "departmentProfiles": 0,
+   "integratedPages": 10,
+   "departmentProfiles": 7,
    "pages": {
     "Integrated": [
      "racism-hazard-prevention/index-fr.html",
      "racism-hazard-prevention/index.html",
      "reports.html"
     ],
+    "Integrated (dedicated)": [],
     "Download only": [
-     "canada-school-of-public-service/index.html",
-     "cra/index.html",
-     "esdc/index.html",
-     "public-service-commission-of-canada/index.html",
-     "public-services-and-procurement-canada/index.html",
-     "register-copies.html",
-     "shared-services-canada/index.html",
-     "treasury-board-of-canada-secretariat/index.html"
+     "register-copies.html"
     ]
    }
   },
