@@ -70,7 +70,7 @@ const batchTwoMarkers={
  'communities/filipino/':'filipino-aran',
 };
 const batchTwoMarker=route=>canonical(route)==='racism-hazard-prevention/index-fr.html'?'hazard-aran':batchTwoMarkers[canonical(route)];
-const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(r.path)||isSogiReader(r.path)||batchTwoMarker(r.path))?[1280,390,320]:[1280,390]).map(width=>({route:r.path,group:r.group,lang,width}))));
+const tasks=allRoutes.flatMap(r=>['en','fr'].flatMap(lang=>((isRacializedReader(r.path)||isSogiReader(r.path)||batchTwoMarker(r.path)||canonical(r.path)==='equity-history/employee-networks/support-tracker/')?[1280,390,320]:[1280,390]).map(width=>({route:r.path,group:r.group,lang,width}))));
 async function auditAranAccessibility(page){
  const disclosure=page.locator('#gce-global-shell details.gce-aran-access');
  const summary=disclosure.locator(':scope > summary.gce-aran-utility-button');
@@ -106,7 +106,33 @@ async function auditAranAccessibility(page){
      if(t.lang==='fr'&&langVariants[t.route])u.pathname=new URL(langVariants[t.route],base).pathname;
      u.searchParams.set('lang',t.lang);
      await page.setViewportSize({width:t.width,height:850});
+     const heldRoute=canonical(t.route)==='equity-history/employee-networks/support-tracker/',heldRequests=[];
+     if(heldRoute)page.on('request',r=>heldRequests.push({type:r.resourceType(),url:r.url()}));
      const response=await page.goto(u.href,{waitUntil:'domcontentloaded',timeout:45000});
+     // Deliberately self-contained, exact held route. Test it positively at every
+     // viewport and language; the shared loader would expose unrelated source relationships.
+     if(heldRoute){
+      await page.waitForLoadState('load');
+      const result=await page.evaluate(({t,prefix})=>{
+       const findings=[],visible=e=>e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';const mains=[...document.querySelectorAll('main')].filter(visible),h1=[...document.querySelectorAll('h1')].filter(visible),shell=document.querySelector('#gce-global-shell'),status=document.querySelector('#tracker-status');
+       if(document.querySelectorAll('#gce-global-shell').length!==1||!visible(shell))findings.push('shared-header-count');
+       if(mains.length!==1)findings.push('main-count');if(h1.length!==1)findings.push('h1-count');if(!document.title.trim())findings.push('title-missing');if(document.documentElement.lang!==t.lang)findings.push('language-mismatch');
+       if(document.body.dataset.gceHeldNetworkTracker!=='1'||!visible(status)||!status.innerText.includes(t.lang==='fr'?'Données en cours d’examen':'Evidence under review'))findings.push('held-status-missing');
+       if(document.querySelector('.org,main table,main input,main select,main a[download],[data-funding],script[src],link[rel=stylesheet]'))findings.push('held-reader-or-resource-present');
+       if(document.querySelectorAll('.legacy-anchor').length!==106||!document.getElementsByName('trk-search').length)findings.push('held-bookmarks-missing');
+       const nav=[...shell.querySelectorAll('nav a')].map(a=>new URL(a.href));if(nav.length!==3||nav.some((a,i)=>a.pathname!==prefix||a.hash!==['#department-data','#equity-groups','#equity-data'][i]||a.searchParams.get('lang')!==t.lang))findings.push('primary-navigation');
+       if(!shell.querySelector('a[href*="gce-supporting-tools"]')||document.querySelectorAll('a[data-gce-primary-skip]').length!==1||!document.querySelector('a[href="#main"]'))findings.push('held-support-or-skip');
+       const langLink=document.querySelector('a[hreflang="'+(t.lang==='fr'?'en':'fr')+'"]');if(!visible(langLink)||new URL(langLink.href).searchParams.get('lang')==t.lang)findings.push('language-control');
+       const controls=[...shell.querySelectorAll('button[data-theme-option],button[data-text-option]')];if(controls.length!==6||controls.some(b=>!visible(b)||b.disabled||!b.hasAttribute('aria-pressed')))findings.push('held-display-controls');
+       const overflow=document.documentElement.scrollWidth>innerWidth+2||shell.scrollWidth>shell.clientWidth+2;if(overflow)findings.push('horizontal-overflow');
+       const targets=[...mains[0]?.querySelectorAll('a[href]')??[]].map(a=>new URL(a.href));if(targets.some(a=>a.origin!==location.origin||a.pathname.includes('/data/')||a.pathname.includes('/raw/')))findings.push('held-link-scope');
+       return {title:document.title,finalPath:location.pathname+location.search+location.hash,heading:h1.map(h=>h.innerText),language:document.documentElement.lang,menus:[],targets:targets.map(a=>a.pathname+a.search+a.hash),findings};
+      },{t,prefix});
+      await page.locator('button[data-theme-option="contrast"]').click();if(await page.locator('html').getAttribute('data-theme')!=='contrast'||await page.locator('button[data-theme-option="contrast"]').getAttribute('aria-pressed')!=='true')result.findings.push('held-contrast-failed');
+      await page.locator('button[data-text-option="larger"]').click();if(await page.locator('html').getAttribute('data-text')!=='larger'||await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2))result.findings.push('held-large-text-reflow');
+      if(heldRequests.some(r=>r.type!=='document'&&!new URL(r.url).pathname.endsWith('/favicon.ico')))result.findings.push('held-resource-request');
+      results.push({...t,status:response?.status(),...result,errors});continue;
+     }
      const alias=expectedDtaAlias(t.route,u,base);
      if(alias)await page.waitForURL(alias.href,{waitUntil:'domcontentloaded',timeout:12000});
      const rendered=alias?{...t,route:'duty-to-accommodate/'}:t;

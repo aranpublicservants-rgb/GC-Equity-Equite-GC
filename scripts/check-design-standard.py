@@ -6,12 +6,15 @@ main landmark, give every image a text alternative, and load the shared GC Equit
 (except separately managed network pages). Redirect pages and archived source pages are
 not checked. Run from check-site.py.
 """
-import re, subprocess, sys
+import hashlib, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKIP = ('archive-source/', 'lib/', 'vendor/', 'node_modules/', 'tests/')
 SEPARATE = ('racialized-executives/',)
+# Exact held status page: six structural rules still apply; no shared data-loading shell.
+HELD_NETWORK_TRACKER = 'equity-history/employee-networks/support-tracker/index.html'
+HELD_NETWORK_TRACKER_SHA256 = '00e3b76a4306e089b7325ad81b0116b742d16ddd2ca18e7edfb80e5e2b0b7d86'
 RULES = {
     'language declared on <html>': lambda s: re.search(r'<html[^>]*\blang=["\']?(en|fr)', s, re.I),
     'character set declared': lambda s: 'charset' in s[:1000].lower(),
@@ -33,7 +36,11 @@ for name in subprocess.check_output(['git', 'ls-files', '*.html'], cwd=ROOT, tex
         if not ok(s):
             failures.append(f'{name}: {rule}')
     has_shell = s.count('data-gce-shared-shell') == 2
-    if name.startswith(SEPARATE):
+    if name == HELD_NETWORK_TRACKER:
+        if (hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != HELD_NETWORK_TRACKER_SHA256
+                or 'data-gce-held-network-tracker="1"' not in s or 'data-gce-shared-shell' in s):
+            failures.append(f'{name}: held tracker does not match the exact self-contained neutral notice')
+    elif name.startswith(SEPARATE):
         if has_shell:
             failures.append(f'{name}: separately managed page must not carry GC Equity navigation')
     elif not has_shell:

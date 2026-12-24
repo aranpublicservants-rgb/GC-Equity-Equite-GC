@@ -27,7 +27,7 @@ CURATED_LABELS={
 CURATED_HISTORY={
   "equity-history/employee-networks/historical-research/": "Histoire de la défense des intérêts des employés",
   "equity-history/employee-networks/": "Histoire de la défense des intérêts des employés dans la fonction publique fédérale",
-  "equity-history/employee-networks/support-tracker/": "Suivi du soutien aux réseaux d’employés et de la reddition de comptes, 2024 à 2026"
+  "equity-history/employee-networks/support-tracker/": "Suivi du soutien aux réseaux d’employés : données en cours d’examen"
 }
 reg=json.loads((ROOT/'assets/department-pages.json').read_text())['organizations']
 org={r['path']:r for r in reg if r['id']!='youth'}
