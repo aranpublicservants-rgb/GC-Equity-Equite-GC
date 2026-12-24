@@ -5,7 +5,8 @@ const {chromium}=require('playwright');
 const BASE=process.env.GCE_TEST_BASE_URL||'http://127.0.0.1:8391/';
 const WORKFORCE='../data/restored/16c75ddc-475b-4e62-b883-d5517181c9cf.csv';
 const PROFILES={
- 'office-of-the-correctional-investigator':{rows:14,group:false}
+ 'office-of-the-correctional-investigator':{rows:14,group:false},
+ 'parks-canada':{rows:17,group:true}
 };
 const MAPS={
  en:{first:'at-a-glance',work:'who-works',experience:'experience',harm:'harassment',accommodation:'accommodation',hiring:'hiring',guide:'data-guide',library:'data-library',gap:'missing',label:'Executive headcounts',caption:'Published executive population by year'},
@@ -73,6 +74,21 @@ function ordered(list,...ids){
     const selector=article.locator('.dp-selectors');
     assert.equal(await selector.evaluate(e=>e.nextElementSibling?.getAttribute('aria-labelledby')),k.experience);
     const work=inSection(page,lang,k.work),survey=inSection(page,lang,k.experience);
+    if(slug==='parks-canada'){
+     // The active GC-0419 hold leaves stable anchors and explicit review notices, not tables or downloads.
+     const held=root.locator('section[data-source="GC-0419"]');
+     assert.equal(await held.count(),6);
+     const ids=['t1-representation-by-province','t2-representation-vs-lma','t3-promotions-by-eeog','t4-recruitment-by-eeog','t5-separations-by-eeog','t6-salary-ranges'];
+     assert.deepEqual((await held.evaluateAll(nodes=>nodes.map(n=>n.id))).sort(),ids.map(id=>'parks-ee-2024-25-'+id+'-'+lang).sort());
+     for(const section of [work,inSection(page,lang,k.hiring)]){
+      assert.equal(await section.locator('section[data-source="GC-0419"]').count(),3);
+     }
+     assert.equal(await held.locator('table,a,button,select').count(),0);
+     assert.equal(await held.locator('[role="status"]').count(),6);
+     const note=lang==='fr'?'La source demeure suspendue. Aucun résultat ni téléchargement n’est disponible.':'This source remains held. No results or downloads are available.';
+     assert.ok((await held.locator('[role="status"]').allTextContents()).every(text=>text.trim()===note));
+     assert.ok(await held.first().isVisible());
+    }
     assert.equal(await work.locator('h2').textContent(),k.label);
     const workforce=work.locator('table').filter({has:page.getByText(k.caption,{exact:true})});
     assert.equal(await workforce.count(),1,'one original executive headcount table');
@@ -134,9 +150,9 @@ function ordered(list,...ids){
   await guard.locator('section[aria-labelledby="who-works"] caption').filter({hasText:'Representation and labour market availability'}).waitFor({state:'visible'});
   assert.ok(await guard.locator('section[aria-labelledby="who-works"] a[href="../data/nrc-ee-representation-2022-2025.csv"]').count());
   console.log('PASS untouched NRC representation guard');
-  // CER and Parks Canada now publish whole-workforce tables (2024-2025 reports), so the
-  // executive-only survey-first layout must not apply and the report tables must stay in place.
-  for(const [slug,anchor,caption] of [['canada-energy-regulator','cer','Table 1. Designated Group Totals by Province'],['parks-canada','parks','Table 1. Representation of designated group members in Parks Canada by province']]){
+  // CER publishes the approved whole-workforce tables; its report must retain the standard order.
+  // Parks Canada is tested above as executive-only while its whole-workforce source remains held.
+  for(const [slug,anchor,caption] of [['canada-energy-regulator','cer','Table 1. Designated Group Totals by Province']]){
    for(const lang of ['en','fr']){
     const k=MAPS[lang];
     await guard.goto(new URL(slug+'/?lang='+lang,BASE).href,{waitUntil:'load'});
