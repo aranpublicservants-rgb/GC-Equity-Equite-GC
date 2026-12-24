@@ -143,18 +143,31 @@ function renderStudents(){
   [tr('Fiscal year','Exercice'),tr('Student applicants','Étudiants postulants'),tr('Students hired','Étudiants embauchés'),tr('Hire share ÷ applicant share','Part des embauches ÷ part des postulants')],
   years(S.applicants,S.hires).map(y=>shareRow(fy(y),(S.applicants[y]||{})[g],(S.hires[y]||{})[g])));
 }
+// GC0231: exact source labels only, not general zero suppression.
+function pooledEEAgencyStatus(en,fr,year){
+ const scope=['Unavailable: separate-agency scope','Non disponible : organisme distinct'];
+ if(en==='Financial Consumer Agency of Canada'&&fr==='Agence de la consommation en matière financière du Canada')return scope;
+ if(en==='Office of the Superintendent of Financial Institutions Canada'&&fr==='Bureau du surintendant des institutions financières Canada')return scope;
+ if(en==='Canada Energy Regulator'&&fr==="Régie de l'énergie du Canada")return year<='2019-2020'?['Under source review: historical organization scope','Source en cours de vérification : périmètre historique de l’organisme']:scope;
+ return null;
+}
 function orgLabel(n){const s=SPECIAL_LABEL[n];if(s)return tr(s[0],s[1]);const o=D.hiring[n];return fr()&&o&&o.fr?o.fr:n;}
 function renderOrg(){
  const o=D.hiring[state.org];if(!o)return;
  const tot=D.hiring['Public Service - Total'],avg=/ - Average$/.test(state.org);
  const count=v=>v==='x'?supp():has(v)?esc(num(v,0)):na();
  const share=c=>c&&has(c[0])&&has(c[1])&&(c[0]+c[1])>0?100*c[0]/(c[0]+c[1]):null;
- const rows=Object.keys(o.years).sort().map(y=>{const c=o.years[y],s=avg?null:share(c),t=share((tot.years||{})[y]);
-  return [esc(fy(y)),count(c[0]),count(c[1]),s===null?'':esc(pct(s)),t===null?'':esc(pct(t))];});
+ const rows=Object.keys(o.years).sort().map(y=>{
+  if(y>'2022-2023')return [esc(fy(y)),'','','','',esc(tr('Under source review','Source en cours de vérification'))];
+  const scopeStatus=pooledEEAgencyStatus(state.org,o.fr,y);if(scopeStatus)return [esc(fy(y)),'','','','',esc(tr(...scopeStatus))];
+  const c=o.years[y],s=avg?null:share(c),t=share((tot.years||{})[y]);
+  return [esc(fy(y)),count(c[0]),count(c[1]),s===null?'':esc(pct(s)),t===null?'':esc(pct(t)),''];});
  $('st-org-table').innerHTML=table('st-org-t',tr('Appointments by employment equity self-identification: ','Nominations selon l’auto-identification aux fins de l’équité en matière d’emploi'+NB+': ')+orgLabel(state.org),
-  [tr('Fiscal year','Exercice'),tr('Self-identified as a member of an employment equity group','Auto-identifiés comme membres d’un groupe visé'),tr('Did not self-identify','Non auto-identifiés'),tr('Share who self-identified','Part des personnes auto-identifiées'),tr('Share for the public service','Part pour la fonction publique')],rows);
+  [tr('Fiscal year','Exercice'),tr('Self-identified as a member of an employment equity group','Auto-identifiés comme membres d’un groupe visé'),tr('Did not self-identify','Non auto-identifiés'),tr('Share who self-identified','Part des personnes auto-identifiées'),tr('Share for the public service','Part pour la fonction publique'),tr('Status','Statut')],rows);
  $('st-org-note').textContent=avg?tr('The Commission publishes averages as whole numbers, so no share is calculated for an average.','La Commission publie les moyennes en nombres entiers; aucune part n’est donc calculée pour une moyenne.'):
   tr('Suppressed: the Commission did not publish the count, to protect confidentiality. A suppressed count is not zero.','Supprimé'+NB+': la Commission n’a pas publié le nombre, pour protéger la confidentialité. Un nombre supprimé n’est pas un zéro.');
+ $('st-org-note').textContent+=' '+tr('The source does not cover separate agencies. Literal zeros for the three verified source labels are unavailable; the historical energy-regulator label is not treated as a predecessor population.','La source exclut les organismes distincts. Les zéros littéraux des trois libellés vérifiés sont non disponibles; le libellé historique de la régie de l’énergie ne correspond pas à une population antérieure déduite.');
+ $('st-org-note').textContent+=' '+tr('PSC supporting documentation states that employment equity data are unavailable after 2022-2023. Later file values conflict with that guidance and are not displayed or used in calculations.','La documentation de la CFP indique que les données d’équité en emploi ne sont pas disponibles après 2022-2023. Les valeurs ultérieures du fichier contredisent cette indication et ne sont ni affichées ni utilisées dans les calculs.');
 }
 function size(b){return b>=1048576?num(b/1048576,1)+NB+tr('MB','Mo'):num(Math.max(1,Math.round(b/1024)),0)+NB+tr('KB','Ko');}
 function renderFiles(){
@@ -248,7 +261,7 @@ function renderStatic(){
  document.querySelectorAll('[data-i18n]').forEach(el=>{const t=TEXT[el.dataset.i18n];if(t)el.textContent=tr(t[0],t[1]);});
  document.querySelectorAll('#st-static [data-en][data-fr], #static-staffing-table [data-en][data-fr], .cta-jump a[data-en][data-fr]').forEach(el=>{el.textContent=tr(el.dataset.en,el.dataset.fr);});
  localizeStaticNumbers();
- const A=years(D.applicants),P=years(D.appointments),H=years(...Object.values(D.hiring).map(o=>o.years));
+ const A=years(D.applicants),P=years(D.appointments),H=years(...Object.values(D.hiring).map(o=>o.years)).filter(y=>y<='2022-2023');
  $('st-meta').textContent=tr('Applicants: '+range(A[0],A[A.length-1])+'. Appointments by group: '+range(P[0],P[P.length-1])+'. Appointments by organization: '+range(H[0],H[H.length-1])+'. Files retrieved '+longDate(D.retrieved)+'.',
   'Postulants'+NB+': '+range(A[0],A[A.length-1])+'. Nominations selon le groupe'+NB+': '+range(P[0],P[P.length-1])+'. Nominations par organisation'+NB+': '+range(H[0],H[H.length-1])+'. Fichiers téléchargés le '+longDate(D.retrieved)+'.');
  $('st-filter').placeholder=tr('File name or contents','Nom ou contenu du fichier');

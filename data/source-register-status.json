@@ -8,7 +8,7 @@
   "hosted": 382,
   "downloadable": 382,
   "searchable": 243,
-  "departmental": 208,
+  "departmental": 207,
   "analysis": 265,
   "excluded": 156,
   "noEvidence": 0
@@ -10385,7 +10385,7 @@
    ],
    "downloadable": true,
    "searchable": false,
-   "departmental": 1,
+   "departmental": 0,
    "analysis": [],
    "excluded": null
   },

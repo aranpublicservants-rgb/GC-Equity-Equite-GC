@@ -78,6 +78,18 @@ def render(dept, section, lang):
     if not tables:
         return ''
     a = dept['anchor']
+    if dept.get('register') == 'GC-0419':
+        # Active owner hold: retain stable anchors only; never read public-facing raw rows.
+        titles = {'en': 'Source under review', 'fr': 'Source en cours de vérification'}
+        messages = {'en': 'This source remains held. No results or downloads are available.',
+                    'fr': 'La source demeure suspendue. Aucun résultat ni téléchargement n’est disponible.'}
+        out = [f'<!-- {MARK}:{a}-{section}-{lang}:start -->',
+               f'<div class="gce-dept-ee-2024-25" id="{a}-ee-2024-25-{section}-{lang}"><h3>{e(titles[lang])}</h3>']
+        for t in tables:
+            out.append(f'<section class="gce-organization-source-table" data-source="GC-0419" id="{a}-ee-2024-25-{t["id"]}-{lang}">'
+                       f'<h4>{e(titles[lang])}</h4><p role="status">{e(messages[lang])}</p></section>')
+        out += ['</div>', f'<!-- {MARK}:{a}-{section}-{lang}:end -->']
+        return ''.join(out)
     orig = next(o for o in dept['originals'] if o['lang'] == lang)
     out = [f'<!-- {MARK}:{a}-{section}-{lang}:start -->',
            f'<div class="gce-dept-ee-2024-25" id="{a}-ee-2024-25-{section}-{lang}">',

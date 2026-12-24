@@ -21047,7 +21047,7 @@ GC-0417,departmental-EE,youth-and-students/index.html,Integrated,wave4:employers
 GC-0418,departmental-EE,dnd/index.html,Citation only,https://open.canada.ca/data/en/dataset/8fd0f79b-2165-4206-aeda-d1477a97bfbe
 GC-0418,departmental-EE,register-copies.html,Citation only,https://open.canada.ca/data/en/dataset/8fd0f79b-2165-4206-aeda-d1477a97bfbe
 GC-0419,departmental-EE,data-catalogue.html,Citation only,GC-0419
-GC-0419,departmental-EE,parks-canada/index.html,Download only,data/department-ee-2024-25/parks-canada/original/parks-canada-ee-report-2024-2025-en.html.gz; data/department-ee-2024-25/parks-canada/original/parks-canada-ee-report-2024-2025-fr.html.gz; data/register-gaps-2026-11/u-2479e718fb189b78/page-snapshot.html.gz
+GC-0419,departmental-EE,parks-canada/index.html,Citation only,GC-0419
 GC-0419,departmental-EE,register-copies.html,Download only,data/register-gaps-2026-11/u-2479e718fb189b78/page-snapshot.html.gz
 GC-0420,departmental-EE,data-catalogue.html,Citation only,GC-0420
 GC-0420,departmental-EE,data-coverage.html,Citation only,GC-0420; https://open.canada.ca/data/en/info/8d99a66c-8dad-41b8-9b0b-49dbc50c7e6b
@@ -21109,17 +21109,17 @@ GC-0459,harassment-violence,racism-hazard-prevention/index-fr.html,Integrated,wa
 GC-0459,harassment-violence,racism-hazard-prevention/index.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
 GC-0459,harassment-violence,register-copies.html,Download only,data/register-gaps-2026-11/u-b3988b0086c17957/vg-automne-2019-rapport-1-le-respect-en-milieu-de-travail-fr.pdf.gz; data/register-gaps-2026-11/u-ddda16e02c496101/ag-fall-2019-report-1-respect-in-the-workplace-en.pdf.gz
 GC-0459,harassment-violence,reports.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
-GC-0461,accessibility,canada-school-of-public-service/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
-GC-0461,accessibility,cra/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
-GC-0461,accessibility,esdc/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
-GC-0461,accessibility,public-service-commission-of-canada/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
-GC-0461,accessibility,public-services-and-procurement-canada/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
+GC-0461,accessibility,canada-school-of-public-service/index.html,Integrated (dedicated),"data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-csps-en.csv, data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-csps-fr.csv (department profile)"
+GC-0461,accessibility,cra/index.html,Integrated (dedicated),"data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-cra-en.csv, data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-cra-fr.csv (department profile)"
+GC-0461,accessibility,esdc/index.html,Integrated (dedicated),"data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-esdc-en.csv, data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-esdc-fr.csv (department profile)"
+GC-0461,accessibility,public-service-commission-of-canada/index.html,Integrated (dedicated),"data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-psc-en.csv, data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-psc-fr.csv (department profile)"
+GC-0461,accessibility,public-services-and-procurement-canada/index.html,Integrated (dedicated),"data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-pspc-en.csv, data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-pspc-fr.csv (department profile)"
 GC-0461,accessibility,racism-hazard-prevention/index-fr.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
 GC-0461,accessibility,racism-hazard-prevention/index.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
 GC-0461,accessibility,register-copies.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
 GC-0461,accessibility,reports.html,Integrated,wave7:oag_and_psc_pdf_pptx_findings
-GC-0461,accessibility,shared-services-canada/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
-GC-0461,accessibility,treasury-board-of-canada-secretariat/index.html,Download only,data/register-gaps-2026-11/u-0bef46ffc37e05cb/vg-202605-accessibilite-fonction-publique.pdf.gz; data/register-gaps-2026-11/u-731aa3d9f5c11068/ag-202605-accessibility-public-service.pdf.gz
+GC-0461,accessibility,shared-services-canada/index.html,Integrated (dedicated),"data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-ssc-en.csv, data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-ssc-fr.csv (department profile)"
+GC-0461,accessibility,treasury-board-of-canada-secretariat/index.html,Integrated (dedicated),"data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-tbs-en.csv, data/accessibility-evidence/oag-accessibility-2026/oag-accessibility-2026-tbs-fr.csv (department profile)"
 GC-0462,accessibility,data-catalogue.html,Citation only,GC-0462
 GC-0462,accessibility,data-coverage.html,Citation only,GC-0462; https://www.canada.ca/en/treasury-board-secretariat/accessibility/accessibility-plans/tbs-accessibility-plan-2022-25-our-future-is-accessible.html
 GC-0462,accessibility,recourse/fr/index.html,Integrated,wave7:html_tbs_accessibility_chrc

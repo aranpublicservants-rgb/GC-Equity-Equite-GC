@@ -12,19 +12,19 @@
  "eligibleTotals": {
   "Integrated": 233,
   "Integrated (dedicated)": 97,
-  "Download only": 2,
+  "Download only": 1,
   "Citation only": 34,
   "Not integrated": 0,
-  "Held or excluded": 16,
+  "Held or excluded": 17,
   "eligible": 382
  },
  "allTotals": {
   "Integrated": 233,
   "Integrated (dedicated)": 97,
-  "Download only": 2,
+  "Download only": 1,
   "Citation only": 34,
   "Not integrated": 0,
-  "Held or excluded": 172
+  "Held or excluded": 173
  },
  "pagesWithIntegratedEvidence": 267,
  "sourceCatalogsNotCounted": [
@@ -22744,17 +22744,22 @@
    "name": "Parks Canada employment equity reports, 2019-2020 to 2024-2025",
    "family": "departmental-EE",
    "eligible": true,
-   "status": "Download only",
+   "status": "Held or excluded",
    "integratedPages": 0,
    "departmentProfiles": 0,
    "pages": {
     "Download only": [
-     "parks-canada/index.html",
      "register-copies.html"
     ],
     "Citation only": [
-     "data-catalogue.html"
+     "data-catalogue.html",
+     "parks-canada/index.html"
     ]
+   },
+   "reason": "The owner hold on the Parks Canada employment equity report extract remains active. Existing 2024-2025 tables and the stored index are preserved as historical source material but not displayed or offered as a profile download pending specific review and approval. No new results are authorized.",
+   "hold": {
+    "status": "held",
+    "reason": "The owner hold on the Parks Canada employment equity report extract remains active. Existing 2024-2025 tables and the stored index are preserved as historical source material but not displayed or offered as a profile download pending specific review and approval. No new results are authorized."
    }
   },
   {
@@ -23291,23 +23296,17 @@
    "family": "accessibility",
    "eligible": true,
    "status": "Integrated",
-   "integratedPages": 3,
-   "departmentProfiles": 0,
+   "integratedPages": 10,
+   "departmentProfiles": 7,
    "pages": {
     "Integrated": [
      "racism-hazard-prevention/index-fr.html",
      "racism-hazard-prevention/index.html",
      "reports.html"
     ],
+    "Integrated (dedicated)": [],
     "Download only": [
-     "canada-school-of-public-service/index.html",
-     "cra/index.html",
-     "esdc/index.html",
-     "public-service-commission-of-canada/index.html",
-     "public-services-and-procurement-canada/index.html",
-     "register-copies.html",
-     "shared-services-canada/index.html",
-     "treasury-board-of-canada-secretariat/index.html"
+     "register-copies.html"
     ]
    }
   },
