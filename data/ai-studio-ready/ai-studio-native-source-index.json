@@ -170,6 +170,127 @@
           "Il s’agit d’estimations pondérées de réponses au sondage, non d’effectifs, de personnes distinctes ni de résultats de nomination ou promotion. Comparer des questions et populations admissibles identiques. Une proportion et un nombre pondéré de réponses tous deux nuls restent non disponibles si la convention de la source n’est pas établie; conserver les valeurs brutes sans assimiler une donnée indisponible à un zéro réel. Les bases pondérées de questions ne constituent pas des réponses détaillées. Respecter les libellés des groupes et organisations; aucun résultat ARC dans ce fichier, aucune substitution de population."
         ]
       }
+    },
+    {
+      "canonical_id": "GC-0146",
+      "title_en": "2025 Staffing and Non-Partisanship Survey: By department and by Employment Equity Group: Visible minorities",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2025 : Par ministère et par groupe d’équité en matière d’emploi : Minorités visibles",
+      "asset_class": "existing_public_native_source_reference",
+      "format": "gzip_csv",
+      "repository_path": "data/register-gaps-2026-11/u-def38a8a1ff025f7/cfppsc_snps04-1.csv.gz",
+      "pinned_commit": "afc152912f67c4da8ccf2531114b3e77d58092fe",
+      "source_row_count": 141829,
+      "source_status": "existing public original; reference only",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_csv": "https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/0aa3b961-db7b-492e-a692-01af431ad854/download/cfppsc_snps04-1.csv"
+      },
+      "compressed_byte_count": 1439388,
+      "compressed_sha256": "1af600c892441e4032a36f7e069fe3c346ec7c6ea4e35ebb4746d68a3ee6bb97",
+      "publisher_csv_byte_count": 25926811,
+      "publisher_csv_sha256": "ac5ca49cab83601a29065825dbaa59ae0a667c6d9b88e8d331ba19e840bce807",
+      "weighted_item_base_rows": 38499,
+      "ambiguous_zero_zero_detail_rows": 10058,
+      "published_rounded_zero_detail_rows": 35,
+      "bilingual_disclosures": {
+        "en": [
+          "Weighted 2025 survey responses, not workforce or staffing headcounts, appointment outcomes, unique employees or rates of passing second-language evaluation. Existing narrow STA_14C_8 use is limited to respondents reporting staffing disadvantage; item bases are weighted estimates, separate from response distributions.",
+          "Preserve exact publisher self-identification labels, including members and non-members of visible minorities; do not relabel the comparison group as White. Keep all respondents separate. Zero-share/zero-weight detail remains unavailable where source convention is unresolved; zero share with a positive weighted count is a rounded percentage.",
+          "No release of the two population holds for National Defence and Royal Canadian Mounted Police; do not infer civilian-only or public-service-only results. Housing, Infrastructure and Communities Canada remains separate under unresolved historical organization reconciliation. No Canada Revenue Agency result in this cut; do not substitute other organizations or national estimates."
+        ],
+        "fr": [
+          "Réponses pondérées au sondage de 2025, et non effectifs, résultats de dotation ou de nomination, personnes distinctes ou taux de réussite à l’évaluation de langue seconde. L’usage restreint de STA_14C_8 concerne seulement les personnes ayant déclaré un désavantage en dotation; les bases pondérées sont distinctes des distributions de réponses.",
+          "Conserver les libellés exacts d’auto-identification de l’éditeur, y compris les membres et non-membres des minorités visibles; ne pas renommer le groupe de comparaison comme personnes blanches. Présenter séparément tous les répondants. Les détails où proportion et nombre pondéré sont tous deux nuls restent non disponibles si la convention n’est pas établie; proportion nulle et nombre positif indiquent un pourcentage arrondi.",
+          "Les deux restrictions de population pour la Défense nationale et la Gendarmerie royale du Canada restent en vigueur; ne pas déduire de résultats propres au personnel civil ou à la fonction publique. Logement, Infrastructures et Collectivités Canada reste distinct en raison du rapprochement organisationnel historique non résolu. Aucun résultat de l’Agence du revenu du Canada dans ce fichier; aucune substitution organisationnelle ou nationale."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GC-0215",
+      "title_en": "Staffing activities by type, organization and geographic area, fiscal years 2015–2016 to 2024–2025",
+      "title_fr": "Activités de dotation selon le type de nomination, l’organisation et la région géographique, exercices 2015–2016 à 2024–2025",
+      "asset_class": "existing_public_native_source_reference",
+      "format": "csv",
+      "repository_path": "data/psc/ar1gg.csv",
+      "pinned_commit": "afc152912f67c4da8ccf2531114b3e77d58092fe",
+      "source_row_count": 15216,
+      "source_status": "existing public original; reference only",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
+        "publisher_csv": "https://open.canada.ca/data/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/ed783874-8549-42e6-9d4e-ac223c16617e/download/ar1gg.csv"
+      },
+      "publisher_csv_byte_count": 4899434,
+      "publisher_csv_sha256": "98c7ff8b08ca312b437c73ac83ee0df90759afb3e2b673859258c95e71216c0b",
+      "bilingual_disclosures": {
+        "en": [
+          "Public Service Employment Act published staffing activity events, not unique employees, cohorts, workforce size, promotion or hiring rates, or equity group outcomes. Fiscal year 2015–2016 through 2024–2025; no survey-date substitution.",
+          "Use the exact bilingual organization, geographic region, and activity labels. Reviewed source-specific label variants do not authorize cross-source population merging. Keep promotions, combined lateral/downward transfers, external hiring and acting appointments separate. Missing combinations are unavailable, not zero; do not infer subgroup results or divide by an unrelated denominator."
+        ],
+        "fr": [
+          "Activités de dotation publiées visées par la Loi sur l’emploi dans la fonction publique, et non personnes distinctes, cohortes, effectifs, taux d’embauche ou de promotion, ni résultats par groupe d’équité. Exercices 2015–2016 à 2024–2025; pas de substitution de dates de sondage.",
+          "Utiliser les libellés bilingues exacts des organisations, régions géographiques et activités. Les variantes propres à la source ne permettent pas de fusionner des populations de sources différentes. Distinguer les promotions, mutations latérales ou régressives combinées, nominations externes et nominations intérimaires. Les combinaisons absentes ne sont pas des zéros; aucune inférence de sous-groupe ni division par un dénominateur non lié."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GC-0216",
+      "title_en": "Overall hiring and staffing activities to and within the public service, by type, tenure and geographic area, fiscal years 2015–2016 to 2024–2025",
+      "title_fr": "Activités globales de dotation à la fonction publique et au sein de celle-ci, selon le type, la durée d’emploi et la région géographique, exercices 2015–2016 à 2024–2025",
+      "asset_class": "existing_public_native_source_reference",
+      "format": "csv",
+      "repository_path": "data/psc/ar1z.csv",
+      "pinned_commit": "afc152912f67c4da8ccf2531114b3e77d58092fe",
+      "source_row_count": 1238,
+      "source_status": "existing public original; reference only",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db",
+        "publisher_csv": "https://open.canada.ca/data/dataset/2fe6b7f1-fbfe-4aaf-808f-b977d40d44db/resource/75d9db1f-86f5-4d72-bf1b-85f500c6d7ac/download/ar1z.csv"
+      },
+      "publisher_csv_byte_count": 312797,
+      "publisher_csv_sha256": "f4a95cb2dd8930e954dda42b7503bc9679facff6af171b8bd3654dd9cc3e0f34",
+      "bilingual_disclosures": {
+        "en": [
+          "Published staffing activity events under the Public Service Employment Act, not unique employees, cohorts, hiring or promotion rates or workforce size. Exact region, fiscal year, indeterminate/term tenure and activity labels only. No organization, branch or equity subgroup breakdown exists.",
+          "There are 1,238 published cells among 1,280 possible source combinations; the other 42 are unavailable, not zero. Keep tenure and activity categories separate. Do not derive department or subgroup counts or sum overlapping geography categories."
+        ],
+        "fr": [
+          "Activités de dotation publiées visées par la Loi sur l’emploi dans la fonction publique, et non personnes distinctes, cohortes, taux d’embauche ou de promotion ni effectifs. Libellés exacts de région, exercice, période indéterminée/déterminée et activité seulement. Aucune ventilation par organisation, direction générale ou sous-groupe d’équité.",
+          "Il existe 1 238 cellules publiées parmi 1 280 combinaisons possibles; les 42 autres sont non disponibles, et non nulles. Conserver séparément les catégories de durée et d’activité. Ne pas déduire d’effectifs par ministère ou sous-groupe ni additionner des territoires qui se chevauchent."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GC-0224",
+      "title_en": "Percentage of student applicants to advertised processes and student hiring activities to the public service, by Employment Equity designated group and fiscal year, 2013–2014 to 2022–2023",
+      "title_fr": "Pourcentage des étudiants ayant présenté une demande d’emploi à des processus annoncés et pourcentage de l’embauche d’étudiants à la fonction publique, selon le groupe visé par l’équité en matière d’emploi et l’exercice financier, 2013–2014 à 2022–2023",
+      "asset_class": "existing_public_native_source_reference",
+      "format": "csv",
+      "repository_path": "data/psc/ar4b.csv",
+      "pinned_commit": "afc152912f67c4da8ccf2531114b3e77d58092fe",
+      "source_row_count": 80,
+      "source_status": "existing public original; reference only",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a",
+        "publisher_csv": "https://open.canada.ca/data/dataset/6857a6e6-4e50-4b0e-ba8c-3ad890fa2f2a/resource/5dff85d4-e7af-4841-be27-f76826a5f494/download/ar4b.csv",
+        "discontinuity_report_en": "https://www.canada.ca/en/public-service-commission/services/publications/annual-reports/annual-report-2025-2026.html",
+        "discontinuity_report_fr": "https://www.canada.ca/fr/commission-fonction-publique/services/publications/rapports-annuels/rapport-annuel-2025-2026.html"
+      },
+      "publisher_csv_byte_count": 12648,
+      "publisher_csv_sha256": "a92b40655266934af3148d4d6f884e74aa926e55c35a7da1a49ec10cacd6d0f5",
+      "bilingual_disclosures": {
+        "en": [
+          "Historical fiscal 2013–2014 to 2022–2023 shares, not applicant-to-hire success rates, employee headcounts, or youth workforce outcomes. Students are an employment population, not an equity group. Keep student applicant shares and student hire shares separate by the exact designated group; the groups may overlap and must not be summed. 77 published cells and 3 explicit blanks, not zero.",
+          "Later PSC Annual Report 2025–2026 footnote 5 changes the non-student external applicant population: student-only applicants are separately reported; persons applying through both appear in both categories. Do not append later overall applicant figures or FSWEP-only appointment shares to this historical student series."
+        ],
+        "fr": [
+          "Parts historiques des exercices 2013–2014 à 2022–2023, et non taux de réussite des candidatures à l’embauche, effectifs ni résultats de la main-d’œuvre jeunesse. Les étudiants constituent une population d’emploi, non un groupe d’équité. Distinguer les parts des candidatures et des embauches étudiantes selon le groupe désigné exact; les groupes peuvent se chevaucher et ne doivent pas être additionnés. 77 cellules publiées et 3 cellules vides explicites, non nulles.",
+          "La note 5 du rapport annuel ultérieur 2025–2026 de la CFP modifie la population des candidatures externes non étudiantes : les personnes ayant postulé uniquement aux programmes étudiants sont déclarées séparément; celles ayant postulé aux deux types figurent dans les deux catégories. Ne pas ajouter à cette série historique les chiffres globaux ultérieurs de candidatures ni les parts des nominations du PFETE seulement."
+        ]
+      }
     }
   ]
 }
