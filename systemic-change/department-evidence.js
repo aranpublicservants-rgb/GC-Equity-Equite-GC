@@ -72,7 +72,7 @@
  function load(k) {
   if (!cache.has(k)) {
    const p = SRC[k] || k;
-   cache.set(k, (k==="cta"?import('../assets/cta-source-projection.mjs?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta()):fetch(url(p)).then(r => {
+   cache.set(k, (k==="cta"?import('../assets/cta-source-projection.js?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta()):fetch(url(p)).then(r => {
     if (!r.ok) throw Error("HTTP " + r.status);
     return p.endsWith(".csv") ? r.text() : r.json()
    })).catch(err => {

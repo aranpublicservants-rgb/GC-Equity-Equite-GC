@@ -301,7 +301,7 @@
     return out + "</div></section>";
   }
   function loadCta() {
-    Promise.all([import('../assets/cta-source-projection.mjs?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta()),
+    Promise.all([import('../assets/cta-source-projection.js?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta()),
       fetch(new URL("assets/department-pages.json", site)).then(r => r.ok ? r.json() : null).catch(() => null)])
       .then(([d, dir]) => {
         st.ctaData = d;

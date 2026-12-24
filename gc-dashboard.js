@@ -134,18 +134,21 @@ async function load(){
   ['di','data/october-2026/DI_di_disproportionality_index_2017-2025.csv','csv']
   ];
  const results=await Promise.allSettled(files.map(async ([k,path,type])=>{
-  if(k==='cta')return [k,await import('./assets/cta-source-projection.mjs?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta())];
+  if(k==='cta')return [k,await import('./assets/cta-source-projection.js?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta())];
   const res=await fetch(path);if(!res.ok)throw Error(path+': HTTP '+res.status);
   return [k,type==='json'?await res.json():csvParse(await res.text())];
  }));
- const failed=results.flatMap((r,i)=>r.status==='rejected'&&files[i][0]!=='organizationAcronyms'?[files[i][1]]:[]);
+ const failed=results.flatMap((r,i)=>r.status==='rejected'&&!['organizationAcronyms','cta'].includes(files[i][0])?[files[i][1]]:[]);
  if(failed.length)throw Error('Unavailable source files: '+failed.join(', '));
  return Object.fromEntries(results.filter(r=>r.status==='fulfilled').map(r=>r.value));
 }
 function findKey(keys,name){const n=norm(name);return keys.find(x=>norm(x)===n)||null;}
 function findEntry(obj,name){if(!obj)return null;const k=findKey(Object.keys(obj),name);return k?obj[k]:null;}
 function findRow(rows,name){return (rows||[]).find(r=>norm(r.department_or_agency)===norm(name))||null;}
-function recordFor(name){return D.cta.organizations.find(o=>[o.site_name,o.pses_name,o.plan_name,o.snps_name,o.name_en].some(n=>norm(n)===norm(name)))||null;}
+// A missing/rejected CTA source must not disable independent survey/workforce tables.
+const ctaRecords=()=>D?.cta?.organizations||[];
+function ctaUnavailable(id,title){return sCard(id,title,L('The verified Call to Action source is temporarily unavailable. Other verified sources remain accessible.','La source vérifiée sur l’appel à l’action est temporairement indisponible. Les autres sources vérifiées demeurent accessibles.'),'<p class="gce-unavailable" role="status">'+escape(L('No Call to Action figures or document status can be shown until the source is verified.','Aucun chiffre ni état documentaire de l’appel à l’action ne peut être affiché tant que la source n’est pas vérifiée.'))+'</p>',L('Privy Council Office Call to Action records','Dossiers de l’appel à l’action du Bureau du Conseil privé'),'call-to-action.html');}
+function recordFor(name){return ctaRecords().find(o=>[o.site_name,o.pses_name,o.plan_name,o.snps_name,o.name_en].some(n=>norm(n)===norm(name)))||null;}
 function planFor(name){return D.model.plans.find(p=>norm(p.name)===norm(name))||null;}
 function deptName(name){const page=D.departmentPages?.organizations.find(o=>o.en===name||o.aliases.some(a=>norm(a)===norm(name)));if(page)return page[lang()?'fr':'en'];if(!lang())return name;return D.model.DEPT_FR[name]||D.model.planOrgs[name]?.nameFr||recordFor(name)?.name_fr||name;}
 function statusTable(name){
@@ -159,12 +162,12 @@ function statusTable(name){
  [L('PSEA workforce by organization','Effectif selon la LEFP par organisme'),D.pscPopulation.some(x=>norm(x.organization_e)===norm(name)),L('PSEA workforce','Effectif assujetti à la LEFP')],
  [L('Appointments by first official language','Nominations selon la première langue officielle'),D.pscOfficialLanguage.some(x=>norm(x.department_e)===norm(name)),L('Appointees in staffing data','Personnes nommées dans les données de dotation')],
  [L('Appointments by equity self-identification','Nominations selon l’auto-identification aux fins de l’équité'),pooledEEHasHistoricalScope(name),L('Public Service Commission appointments, historical through 2022-2023','Nominations selon la Commission de la fonction publique, historique jusqu’en 2022-2023')],
- [L('Clerk’s Call to Action documents','Documents de l’Appel à l’action du greffier'),!!recordFor(name),L('Published organizational responses','Réponses publiées des organismes')],
+ [L('Clerk’s Call to Action documents','Documents de l’Appel à l’action du greffier'),D.cta?!!recordFor(name):null,L('Published organizational responses','Réponses publiées des organismes')],
  [L('2026–27 departmental plan','Plan ministériel de 2026-2027'),!!planFor(name),L('Organizations with published plans','Organismes ayant publié un plan')]
  ];
  return table(L('Published source coverage for ','Couverture des sources publiées pour ')+deptName(name),
  [L('Dataset','Jeu de données'),L('Available for this organization','Disponible pour cet organisme'),L('Population in this source','Population visée par la source')],
- coverage.map(x=>[x[0],x[1]?L('Published here','Publié ici'):L('Not in selected source collection','Absent des sources retenues'),x[2]]),'organization-data-coverage');
+ coverage.map(x=>[x[0],x[1]===null?L('Source temporarily unavailable','Source temporairement indisponible'):x[1]?L('Published here','Publié ici'):L('Not in selected source collection','Absent des sources retenues'),x[2]]),'organization-data-coverage');
 }
 function representation(name){
  const rec=findEntry(D.series.orgs,name),d=D.model.DEPTS.find(z=>norm(z[0])===norm(name));
@@ -301,6 +304,7 @@ const goalNames={
  inclusion:['Inclusion','Inclusion']
 };
 function ctaTables(name){
+ if(!D.cta)return ctaUnavailable('org-cta',L('Call to Action commitments and self-assessment','Engagements liés à l’appel à l’action et autoévaluation'));
  const doc=recordFor(name);if(!doc)return '';
  const letters=doc?.letter?.commitments||[];
  const targets=doc?.letter?.targets||[];
@@ -383,7 +387,7 @@ function ctaComparisonOrg(name){
    metrics,'organization-call-to-action-representation'),
    L('Organization-specific comparison records','Données comparatives propres à l’organisme'),null);
  }
- const categories=Object.entries(sourceData.categories||{});
+ const categories=D.cta?Object.entries(sourceData.categories||{}):[];
  if(categories.length){
   const label=v=>v===true?L('Mention detected in document','Mention relevée dans le document'):
     v===false?L('No mention detected','Aucune mention relevée'):L('No comparable document coded','Aucun document comparable codé');
@@ -856,6 +860,7 @@ function publicTables(){
  }
  if(current==='all')out+=publicTenureTable();
  // Call to Action and plans organization comparison from same source.
+ if(D.cta){
  const stats=D.cta.counts;
  out+=sCard('public-cta',L('Clerk’s Call to Action: reported documents','Appel à l’action du greffier : documents déclarés'),
  L('The counts show the number of organizations represented in the site’s collection of 2021 letters and 2024 self-assessments. A document is evidence of a reported commitment, not independently verified progress.','Les nombres indiquent les organismes ayant une lettre de 2021 ou une autoévaluation de 2024 dans cette collection. Un document constitue une déclaration d’engagement, et non une preuve indépendante de progrès.'),
@@ -869,6 +874,10 @@ function publicTables(){
  [L('Organization','Organisme'),L('2021 letter','Lettre de 2021'),L('2024 self-assessment','Autoévaluation de 2024')],
  D.cta.organizations.map(o=>[lang()?o.name_fr:o.name_en,o.letter?L('Available','Disponible'):L('Not in collection','Absent'),o.self_assessment?L('Available','Disponible'):L('Not in collection','Absent')]),'public-cta-organizations'),
  L('Privy Council Office publications','Publications du Bureau du Conseil privé'),'call-to-action.html');
+ }else{
+ out+=ctaUnavailable('public-cta',L('Clerk’s Call to Action: reported documents','Appel à l’action du greffier : documents déclarés'));
+ out+=ctaUnavailable('public-cta-orgs',L('Call to Action records by organization','Dossiers de l’appel à l’action selon l’organisme'));
+ }
  // Published departmental-plan mentions across organizations; all 90 on page.
  const terms=[['Anti-racism','Antiracisme'],['Equity','Équité'],['Inclusion','Inclusion'],['Diversity','Diversité'],['Accessibility','Accessibilité'],['Reconciliation','Réconciliation']];
  out+=sCard('public-plans',L('Departmental plans, 2026–27: term counts across organizations','Plans ministériels de 2026-2027 : mentions par organisme'),
@@ -884,13 +893,13 @@ function publicTables(){
  applyTopics('public');
 }
 function populatePicker(){
- const candidates=[...Object.keys(D.series.orgs||{}),...Object.keys(D.model.PSES_DEPT||{}),...D.model.plans.map(x=>x.name),...D.cta.organizations.map(x=>x.name_en),...D.pscOrgIndex.files.flatMap(f=>Object.keys(f.organizations||{})),...(D.orglist.organizations||[])];
+ const candidates=[...Object.keys(D.series.orgs||{}),...Object.keys(D.model.PSES_DEPT||{}),...D.model.plans.map(x=>x.name),...ctaRecords().map(x=>x.name_en),...D.pscOrgIndex.files.flatMap(f=>Object.keys(f.organizations||{})),...(D.orglist.organizations||[])];
  // Alternate labels are joined only when the existing source crosswalk explicitly
  // identifies the same organization. Source populations and figures stay separate.
  organizationAliases.clear();
  const owners=new Map();
- for(const record of D.cta.organizations){for(const name of [record.site_name,record.pses_name,record.plan_name,record.snps_name,record.name_en].filter(Boolean)){const key=rawNorm(name);if(!owners.has(key))owners.set(key,new Set());owners.get(key).add(rawNorm(record.name_en));}}
- for(const record of D.cta.organizations){
+ for(const record of ctaRecords()){for(const name of [record.site_name,record.pses_name,record.plan_name,record.snps_name,record.name_en].filter(Boolean)){const key=rawNorm(name);if(!owners.has(key))owners.set(key,new Set());owners.get(key).add(rawNorm(record.name_en));}}
+ for(const record of ctaRecords()){
   const names=[record.site_name,record.pses_name,record.plan_name,record.snps_name,record.name_en].filter(n=>n&&owners.get(rawNorm(n)).size===1);
   if(!names.length)continue;
   const preferred=Object.keys(D.series.orgs||{}).find(n=>names.some(a=>rawNorm(a)===rawNorm(n)))||record.name_en;
@@ -899,7 +908,7 @@ function populatePicker(){
  const unique=new Map();
  for(const name of candidates){
   if(/^(?:Public Service|Federal Public Service|Micro-organizations combined|Public Service\s*[-–]\s*(?:Total|Average)|(?:Micro|Small|Medium|Large)\s*[-–]\s*Average)$/i.test(name))continue;
-  const key=norm(name),canonical=D.cta.organizations.find(o=>rawNorm(o.name_en)===key)?.name_en;
+  const key=norm(name),canonical=ctaRecords().find(o=>rawNorm(o.name_en)===key)?.name_en;
   if(!unique.has(key))unique.set(key,canonical||name);
  }
  const names=(D.departmentPages?.organizations.filter(o=>o.id!=="youth"&&(!D.departmentPages?.redirects?.[o.id]||D.departmentPages?.folded?.[o.id])).map(o=>o.en)||[...unique.values()]).sort((a,b)=>deptName(a).localeCompare(deptName(b),lang()?'fr':'en'));

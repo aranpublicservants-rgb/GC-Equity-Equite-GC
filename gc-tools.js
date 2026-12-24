@@ -785,7 +785,7 @@ function buildDeck(s){
 const JFILES={cta:'data/call-to-action-letters.json',rep:'data/tbs-departmental-representation-2017-2025.json',snps:'data/snps-2025-by-organization.json'};
 const jcache={};
 function getJSON(k){
- if(!jcache[k])jcache[k]=(k==='cta'?import('./assets/cta-source-projection.mjs?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta()):fetch(JFILES[k]).then(r=>{if(!r.ok)throw new Error(r.status+' '+JFILES[k]);return r.json();})).catch(e=>{delete jcache[k];throw e;});
+ if(!jcache[k])jcache[k]=(k==='cta'?import('./assets/cta-source-projection.js?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta()):fetch(JFILES[k]).then(r=>{if(!r.ok)throw new Error(r.status+' '+JFILES[k]);return r.json();})).catch(e=>{delete jcache[k];throw e;});
  return jcache[k];
 }
 const nkey=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -904,10 +904,12 @@ const SN_PAIRS=[
 let snPair='rac';
 function renderSnpsOrg(el,sn,cta){
  const name=el.getAttribute('data-org');
- const m=ctaMatches(cta,name);
+ const m=cta?ctaMatches(cta,name):[];
  if(m.length>1){mount(el,'<p>'+tr('The survey publishes results separately for each organization in this Treasury Board row. Choose an organization:','Le sondage publie des résultats distincts pour chaque organisation de cette ligne du Conseil du Trésor. Choisissez une organisation'+NB+':')+'</p>'+memberList(m,false));return;}
- const key=snpsKey(sn,m[0],name);
- if(!key){mount(el,'<p>'+tr('No 2025 staffing survey results are published for this organization.','Aucun résultat du Sondage sur la dotation de 2025 n’est publié pour cette organisation.')+'</p>');return;}
+ // If the verified CTA crosswalk is unavailable, accept only exact native survey names
+ // or the existing explicitly reviewed SNPS aliases. Never use a broad base-name match.
+ const key=cta?snpsKey(sn,m[0],name):(SNPS_SAME[nkey(name)]&&sn.orgs[SNPS_SAME[nkey(name)]]?SNPS_SAME[nkey(name)]:Object.keys(sn.orgs).find(x=>nkey(x)===nkey(name))||null);
+ if(!key){mount(el,'<p>'+(!cta?tr('The organization crosswalk is temporarily unavailable. No exact staffing survey organization was verified for this selection.','La table de correspondance des organismes est temporairement indisponible. Aucun organisme exact du sondage sur la dotation n’a été vérifié pour cette sélection.'):tr('No 2025 staffing survey results are published for this organization.','Aucun résultat du Sondage sur la dotation de 2025 n’est publié pour cette organisation.'))+'</p>');return;}
  const R=sn.orgs[key],P=SN_PAIRS.find(p=>p[0]===snPair)||SN_PAIRS[1];
  const A=R[P[0]]||{},B=R[P[1]]||{},ALL=R.all||{};
  const rows=Object.keys(sn.questions).map(q=>{
@@ -925,7 +927,7 @@ function renderSnpsOrg(el,sn,cta){
 }
 function orgCards(){
  const s=document.querySelector('.gc-snps-org:not([data-gt-done])'),c=document.querySelector('.gc-cta-org:not([data-gt-done])');
- if(s){s.dataset.gtDone='1';Promise.all([getJSON('snps'),getJSON('cta')]).then(([sn,cta])=>{if(s.isConnected)renderSnpsOrg(s,sn,cta);}).catch(e=>{if(s.isConnected)s.innerHTML=failed(e);});}
+ if(s){s.dataset.gtDone='1';Promise.all([getJSON('snps'),getJSON('cta').catch(()=>null)]).then(([sn,cta])=>{if(s.isConnected)renderSnpsOrg(s,sn,cta);}).catch(e=>{if(s.isConnected)s.innerHTML=failed(e);});}
  if(c){c.dataset.gtDone='1';Promise.all([getJSON('cta'),getJSON('rep'),getJSON('snps')]).then(([cta,R,sn])=>{if(c.isConnected)renderCtaOrg(c,cta,R,sn);}).catch(e=>{if(c.isConnected)c.innerHTML=failed(e);});}
 }
 

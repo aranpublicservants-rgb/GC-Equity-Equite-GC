@@ -105,6 +105,33 @@ async function checkBlackFlow(page, origin, language) {
   await collections.selectOption('restored');assert.ok(await page.locator('#gce-raw-file option').count()>0);
   await ctx.close();
  }
+ // Regression: the actual shared module must have JavaScript MIME, and an
+ // unavailable CTA module must not block independent dashboards or manufacture zeros.
+ for(const [width,lang] of [[1280,'en'],[390,'fr']]){
+  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+  try{
+   const moduleResponse=await context.request.get(base+'assets/cta-source-projection.js');
+   assert.equal(moduleResponse.status(),200);assert.match(moduleResponse.headers()['content-type'],/javascript/i);
+   let blocked=0,rawFallback=0;
+   await context.route('**/assets/cta-source-projection.js*',route=>{blocked++;return route.abort();});
+   await context.route('**/data/call-to-action-letters.json*',route=>{rawFallback++;return route.abort();});
+   const page=await context.newPage();
+   await page.goto(base+'index.html?lang='+lang+'&group=b#equity-data',{waitUntil:'domcontentloaded',timeout:90000});
+   const survey=page.locator('#public-survey-by-organization');await survey.waitFor({state:'visible',timeout:90000});
+   assert.equal(await page.locator('#public-group-picker').inputValue(),'b');
+   assert.ok(await survey.locator('table tbody tr').count()>0,'independent verified survey remains visible');
+   const staffing=page.locator('#public-staffing-survey-by-organization');await staffing.waitFor({state:'visible',timeout:90000});
+   assert.ok(await staffing.locator('table tbody tr').count()>0,'independent staffing remains visible');
+   assert.ok(await page.locator('#org-picker option').evaluateAll(xs=>xs.some(o=>o.value==='Indigenous Services Canada')),'verified organization picker remains available');
+   for(const id of ['#public-cta','#public-cta-orgs']){
+    const cta=page.locator(id);await cta.waitFor({state:'visible'});
+    assert.match(await cta.innerText(),lang==='fr'?/temporairement indisponible/:/temporarily unavailable/);
+    assert.equal(await cta.locator('table,.gce-download').count(),0,'unverified CTA never renders figures or export');
+   }
+   assert.ok(blocked>0,'test actually blocked the new module');assert.equal(rawFallback,0,'no raw unverified CTA fallback');
+   console.log('PASS exact CTA module MIME and failure isolation',lang,width);
+  }finally{await context.close()}
+ }
  for(const lang of ['en','fr'])for(const width of [390,1280]){
   const touch=width===390;
   const ctx=await browser.newContext({viewport:{width,height:900},isMobile:touch,hasTouch:touch,acceptDownloads:true,serviceWorkers:'block'});

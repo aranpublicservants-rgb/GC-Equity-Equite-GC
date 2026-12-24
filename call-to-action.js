@@ -475,7 +475,7 @@ function bind(){
 async function load(){
  const get=p=>fetch(new URL(p,location.href)).then(r=>{if(!r.ok)throw Error(p+' '+r.status);return r.json();});
  try{
-  [CTA,SER,SN,WS]=await Promise.all([import('./assets/cta-source-projection.mjs?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta()),get('data/tbs-departmental-representation-2017-2025.json'),get('data/snps-2025-by-organization.json'),get('assets/workspace-data.json')]);
+  [CTA,SER,SN,WS]=await Promise.all([import('./assets/cta-source-projection.js?v=20261224-cta-scope-bfd962b43adf').then(m=>m.loadVerifiedCta()),get('data/tbs-departmental-representation-2017-2025.json'),get('data/snps-2025-by-organization.json'),get('assets/workspace-data.json')]);
  }catch(err){
   // The conclusions do not depend on the data files, so they stay readable if a file cannot be loaded.
   const fail=()=>{document.querySelectorAll('[data-i18n]').forEach(el=>{const t=TEXT[el.dataset.i18n];if(t)el.textContent=tr(t[0],t[1]);});renderFindings();$('cta-loading').textContent=tr('The data could not be loaded. Reload the page to try again.','Les données n’ont pas pu être chargées. Rechargez la page pour réessayer.');};
