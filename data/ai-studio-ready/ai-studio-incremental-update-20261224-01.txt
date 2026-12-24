@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.3",
+  "update_id": "public-20261224-01",
+  "previous_update": "ai-studio-incremental-update-20261221-10.txt",
+  "catalogue": "ai-studio-catalog.json",
+  "catalogue_sha256": "9ce29baf914247fcdee7216672a45368b9e0484e6b2015d76a0e71f059036b53",
+  "added": [
+    {
+      "canonical_id": "GCE-TREND-11-20261222",
+      "public_path": "GCE-TREND-11-20261222-V2.txt",
+      "sha256": "b5ed247b2d628267eea15cb3ea7e3d696117854aad2851efc21a7e6ef3feb9dc",
+      "byte_count": 28493,
+      "observation_count": 19,
+      "numeric_observation_count": 19,
+      "qualitative_finding_count": 0
+    },
+    {
+      "canonical_id": "GCE-TREND-80-20261222",
+      "public_path": "GCE-TREND-80-20261222-V2.txt",
+      "sha256": "d10286e27241c96374113ed6d90a2766ba54a1493c6eb38c01f8958e8e78cdb0",
+      "byte_count": 39564,
+      "observation_count": 32,
+      "numeric_observation_count": 32,
+      "qualitative_finding_count": 0
+    },
+    {
+      "canonical_id": "GCE-TREND-88-20261222",
+      "public_path": "GCE-TREND-88-20261222-V2.txt",
+      "sha256": "6234a032c050c8179c1bf56ee0b9c07b211ab5a66cf0d3d86299b5d6a2fdbf68",
+      "byte_count": 16749,
+      "observation_count": 10,
+      "numeric_observation_count": 10,
+      "qualitative_finding_count": 3
+    }
+  ],
+  "updated": [],
+  "removed": [],
+  "scope_en": "Only corrected forms V2 of Trends 11, 80 and 88 are approved for staging. Do not publish the uncorrected forms or infer clearance of other holds. Staging is not AI Studio ingestion, implementation, testing, deployment or live verification.",
+  "scope_fr": "Seules les versions corrigées V2 des tendances 11, 80 et 88 sont approuvées pour la préparation. Ne pas publier les versions non corrigées ni inférer la levée des autres blocages. La préparation ne confirme ni l’ingestion par AI Studio, ni la mise en œuvre, ni les tests, ni le déploiement, ni la mise en ligne."
+}
