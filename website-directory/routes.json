@@ -690,6 +690,12 @@
     "group": "departments"
   },
   {
+    "path": "hidden-facts.html",
+    "en": "Hidden facts by theme",
+    "fr": "Faits cachés par thème",
+    "group": "comparisons"
+  },
+  {
     "path": "historic-sites-and-monuments-board-of-canada/",
     "en": "Historic Sites and Monuments Board of Canada",
     "fr": "Commission des lieux et monuments historiques du Canada",
@@ -1446,12 +1452,6 @@
     "group": "departments"
   },
   {
-    "path": "hidden-facts.html",
-    "en": "Hidden facts by theme",
-    "fr": "Faits cachés par thème",
-    "group": "comparisons"
-  },
-  {
     "path": "where-data-agree.html",
     "en": "Where the data agree",
     "fr": "Là où les données concordent",
@@ -1524,6 +1524,12 @@
     "group": "views"
   },
   {
+    "path": "organizations.html#static-org-directory",
+    "en": "Find a department or agency",
+    "fr": "Trouver un ministère ou un organisme",
+    "group": "views"
+  },
+  {
     "path": "duty-to-accommodate/#accessibility",
     "en": "Accessibility audit and plans by employer",
     "fr": "Audit et plans d’accessibilité par employeur",
@@ -1551,6 +1557,24 @@
     "path": "call-to-action.html#responses",
     "en": "Review responses to recommendations",
     "fr": "Examiner les réponses aux recommandations",
+    "group": "views"
+  },
+  {
+    "path": "staffing.html#fswep-referral-requests",
+    "en": "Federal Student Work Experience Program data",
+    "fr": "Données du Programme fédéral d’expérience de travail étudiant",
+    "group": "views"
+  },
+  {
+    "path": "where-data-agree.html#guide",
+    "en": "How to compare data correctly",
+    "fr": "Comment bien comparer les données",
+    "group": "views"
+  },
+  {
+    "path": "data-coverage.html#evidence-review",
+    "en": "Evidence quality review",
+    "fr": "Examen de la qualité des données probantes",
     "group": "views"
   },
   {
@@ -1605,6 +1629,12 @@
     "path": "systemic-change/decision-tools/?tool=managers-equity-toolkit",
     "en": "Help managers remove barriers",
     "fr": "Aider les gestionnaires à éliminer les obstacles",
+    "group": "views"
+  },
+  {
+    "path": "duty-to-accommodate/#evidence-library",
+    "en": "Accommodation Evidence Library",
+    "fr": "Bibliothèque des données sur l’obligation d’adaptation",
     "group": "views"
   },
   {
