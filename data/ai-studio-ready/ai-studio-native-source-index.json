@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "edition": "Existing approved public source references, not duplicate data files",
+  "commit": "afc152912f67c4da8ccf2531114b3e77d58092fe",
+  "scope_en": "Use these exact existing repository paths and hashes instead of making duplicate large derivatives. This reference index is separate from ai-studio-catalog.json, and does not expand that mirror, approve any derived analysis, or confirm AI Studio ingestion. No active holds are released.",
+  "scope_fr": "Utiliser ces chemins et sommes de contrôle exacts des sources déjà présentes au lieu de créer de gros fichiers dérivés en double. Cet index est distinct du catalogue miroir et n’étend pas sa portée, n’approuve aucune analyse dérivée ni ne confirme l’ingestion par AI Studio. Aucune restriction active n’est levée.",
+  "source_status": "existing publisher originals, no new source data or permissions; verify build placements separately",
+  "catalog": [
+    {
+      "canonical_id": "GC-0160",
+      "title_en": "2025 Staffing and Non-Partisanship Survey: By department and by marital status",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2025 : Par ministère et selon l’état matrimonial",
+      "asset_class": "existing_public_native_source_reference",
+      "format": "gzip_csv",
+      "repository_path": "data/register-gaps-2026-11/u-90b21f636cb9ff7f/cfppsc_snps17.csv.gz",
+      "pinned_commit": "afc152912f67c4da8ccf2531114b3e77d58092fe",
+      "compressed_byte_count": 2211577,
+      "compressed_sha256": "9445a01e169027206abeb3c1bc570696bbe446d8bdc784688d611ac5b84fd036",
+      "publisher_csv_byte_count": 33402953,
+      "publisher_csv_sha256": "102447d850ff26d91e310607901ad6b48f1125856659f5852aaf6a0dbc838aa7",
+      "source_row_count": 209310,
+      "weighted_item_base_rows": 55876,
+      "ambiguous_zero_zero_detail_rows": 17664,
+      "published_rounded_zero_detail_rows": 27,
+      "source_status": "existing public original; reference only",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_csv": "https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/242e8a2e-4604-48c2-afaa-5fff0aba51f6/download/cfppsc_snps17.csv"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "Marital status is a survey category, not a designated employment equity group. Keep all respondents summary separate.",
+          "These are weighted survey response estimates, not workforce headcounts, unique individuals, appointment or promotion outcomes. Compare identical item and eligible-population definitions. A zero share with a zero weighted option count is withheld from analysis when the source convention cannot be resolved; retain those raw values in source, never convert unavailable observations to genuine zero. Weighted item-base rows are not response distribution rows. Respect official source group and organization labels; no CRA result in this cut, and no organization/publisher population substitution."
+        ],
+        "fr": [
+          "L’état matrimonial est une catégorie du sondage, et non un groupe désigné visé par l’équité en matière d’emploi. Présenter séparément le groupe de tous les répondants.",
+          "Il s’agit d’estimations pondérées de réponses au sondage, non d’effectifs, de personnes distinctes ni de résultats de nomination ou promotion. Comparer des questions et populations admissibles identiques. Une proportion et un nombre pondéré de réponses tous deux nuls restent non disponibles si la convention de la source n’est pas établie; conserver les valeurs brutes sans assimiler une donnée indisponible à un zéro réel. Les bases pondérées de questions ne constituent pas des réponses détaillées. Respecter les libellés des groupes et organisations; aucun résultat ARC dans ce fichier, aucune substitution de population."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GC-0161",
+      "title_en": "2025 Staffing and Non-Partisanship Survey: By department and by sexual orientation",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2025 : Par ministère et selon l’orientation sexuelle",
+      "asset_class": "existing_public_native_source_reference",
+      "format": "gzip_csv",
+      "repository_path": "data/register-gaps-2026-11/u-1f6059cc279a04b5/cfppsc_snps18.csv.gz",
+      "pinned_commit": "afc152912f67c4da8ccf2531114b3e77d58092fe",
+      "compressed_byte_count": 1674062,
+      "compressed_sha256": "965d295d5f7f8148b5fe9402487fec351db34b996052ccaca293582588b00ea6",
+      "publisher_csv_byte_count": 23406790,
+      "publisher_csv_sha256": "08cdb8ad28c63bf97a2aa26665af0851d0d1c18d84e28799f6a5417f586e418a",
+      "source_row_count": 153008,
+      "weighted_item_base_rows": 39972,
+      "ambiguous_zero_zero_detail_rows": 14719,
+      "published_rounded_zero_detail_rows": 20,
+      "source_status": "existing public original; reference only",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_csv": "https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/e80977dc-ef10-436f-b154-af08c420cd3d/download/cfppsc_snps18.csv"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "Sexual orientation is separate from identity categories. No all-orientation group is published in this cut; do not construct a combined 2SLGBTQIA+ category.",
+          "These are weighted survey response estimates, not workforce headcounts, unique individuals, appointment or promotion outcomes. Compare identical item and eligible-population definitions. A zero share with a zero weighted option count is withheld from analysis when the source convention cannot be resolved; retain those raw values in source, never convert unavailable observations to genuine zero. Weighted item-base rows are not response distribution rows. Respect official source group and organization labels; no CRA result in this cut, and no organization/publisher population substitution."
+        ],
+        "fr": [
+          "L’orientation sexuelle est distincte des catégories d’identité. Aucun groupe réunissant toutes les orientations n’est publié dans ce fichier; ne pas construire de catégorie 2SLGBTQIA+ combinée.",
+          "Il s’agit d’estimations pondérées de réponses au sondage, non d’effectifs, de personnes distinctes ni de résultats de nomination ou promotion. Comparer des questions et populations admissibles identiques. Une proportion et un nombre pondéré de réponses tous deux nuls restent non disponibles si la convention de la source n’est pas établie; conserver les valeurs brutes sans assimiler une donnée indisponible à un zéro réel. Les bases pondérées de questions ne constituent pas des réponses détaillées. Respecter les libellés des groupes et organisations; aucun résultat ARC dans ce fichier, aucune substitution de population."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GC-0162",
+      "title_en": "2025 Staffing and Non-Partisanship Survey: By department and by identity",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2025 : Par ministère et selon l’identité",
+      "asset_class": "existing_public_native_source_reference",
+      "format": "gzip_csv",
+      "repository_path": "data/register-gaps-2026-11/u-969fabf4c089fd6c/cfppsc_snps19.csv.gz",
+      "pinned_commit": "afc152912f67c4da8ccf2531114b3e77d58092fe",
+      "compressed_byte_count": 1045856,
+      "compressed_sha256": "e4e47b51461e85aea553b28f2ebc6515789909ab7333b34b00129e93b8de1b5f",
+      "publisher_csv_byte_count": 13945685,
+      "publisher_csv_sha256": "cc776d7026ff00581bf08cea0dd551dbd2d3c621c47712b3cf8a226644db0093",
+      "source_row_count": 95795,
+      "weighted_item_base_rows": 24993,
+      "ambiguous_zero_zero_detail_rows": 8889,
+      "published_rounded_zero_detail_rows": 8,
+      "source_status": "existing public original; reference only",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_csv": "https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/e5fdffd2-d510-4fc5-b57f-512a9f1ac261/download/cfppsc_snps19.csv"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "Identity categories are the publisher's Q02B multiple-selection categories, not sexual orientation or an exclusively gender-identity measure. Categories may overlap; do not sum or create complements.",
+          "These are weighted survey response estimates, not workforce headcounts, unique individuals, appointment or promotion outcomes. Compare identical item and eligible-population definitions. A zero share with a zero weighted option count is withheld from analysis when the source convention cannot be resolved; retain those raw values in source, never convert unavailable observations to genuine zero. Weighted item-base rows are not response distribution rows. Respect official source group and organization labels; no CRA result in this cut, and no organization/publisher population substitution."
+        ],
+        "fr": [
+          "Les catégories d’identité correspondent aux réponses à choix multiples de la question Q02B du diffuseur, non à l’orientation sexuelle ni exclusivement à l’identité de genre. Les catégories peuvent se chevaucher; ne pas les additionner ni créer de complément.",
+          "Il s’agit d’estimations pondérées de réponses au sondage, non d’effectifs, de personnes distinctes ni de résultats de nomination ou promotion. Comparer des questions et populations admissibles identiques. Une proportion et un nombre pondéré de réponses tous deux nuls restent non disponibles si la convention de la source n’est pas établie; conserver les valeurs brutes sans assimiler une donnée indisponible à un zéro réel. Les bases pondérées de questions ne constituent pas des réponses détaillées. Respecter les libellés des groupes et organisations; aucun résultat ARC dans ce fichier, aucune substitution de population."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GC-0163",
+      "title_en": "2025 Staffing and Non-Partisanship Survey: By department and by family status",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2025 : Par ministère et selon la situation familiale",
+      "asset_class": "existing_public_native_source_reference",
+      "format": "gzip_csv",
+      "repository_path": "data/register-gaps-2026-11/u-96b50a0880847633/cfppsc_snps20.csv.gz",
+      "pinned_commit": "afc152912f67c4da8ccf2531114b3e77d58092fe",
+      "compressed_byte_count": 2956007,
+      "compressed_sha256": "5885a56238766781b785b5da924fb66f9507406744bec04acf4444cec8e87627",
+      "publisher_csv_byte_count": 42990153,
+      "publisher_csv_sha256": "e5e9f40858d2e809ff5458c8b494eead27301421905ea10f7fdfea1bce564cfe",
+      "source_row_count": 282049,
+      "weighted_item_base_rows": 75412,
+      "ambiguous_zero_zero_detail_rows": 23638,
+      "published_rounded_zero_detail_rows": 37,
+      "source_status": "existing public original; reference only",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_csv": "https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/5a913b41-78d7-4378-9fa5-6be450950731/download/cfppsc_snps20.csv"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "Family status is survey context, not a designated employment equity group. Yes overlaps numbered dependant categories; retain the published aggregate separately.",
+          "These are weighted survey response estimates, not workforce headcounts, unique individuals, appointment or promotion outcomes. Compare identical item and eligible-population definitions. A zero share with a zero weighted option count is withheld from analysis when the source convention cannot be resolved; retain those raw values in source, never convert unavailable observations to genuine zero. Weighted item-base rows are not response distribution rows. Respect official source group and organization labels; no CRA result in this cut, and no organization/publisher population substitution."
+        ],
+        "fr": [
+          "La situation familiale est un contexte du sondage, non un groupe désigné visé par l’équité. Oui chevauche les catégories numérotées de personnes à charge; conserver l’agrégat publié séparément.",
+          "Il s’agit d’estimations pondérées de réponses au sondage, non d’effectifs, de personnes distinctes ni de résultats de nomination ou promotion. Comparer des questions et populations admissibles identiques. Une proportion et un nombre pondéré de réponses tous deux nuls restent non disponibles si la convention de la source n’est pas établie; conserver les valeurs brutes sans assimiler une donnée indisponible à un zéro réel. Les bases pondérées de questions ne constituent pas des réponses détaillées. Respecter les libellés des groupes et organisations; aucun résultat ARC dans ce fichier, aucune substitution de population."
+        ]
+      }
+    },
+    {
+      "canonical_id": "GC-0164",
+      "title_en": "2025 Staffing and Non-Partisanship Survey: By department and by religion",
+      "title_fr": "Sondage sur la dotation et l’impartialité politique de 2025 : Par ministère et par religion",
+      "asset_class": "existing_public_native_source_reference",
+      "format": "gzip_csv",
+      "repository_path": "data/register-gaps-2026-11/u-8ed29b3834efbfe6/cfppsc_snps21.csv.gz",
+      "pinned_commit": "afc152912f67c4da8ccf2531114b3e77d58092fe",
+      "compressed_byte_count": 2624623,
+      "compressed_sha256": "4c9fc508ab71414226a712e545028b7e508088231f6a783f1b9c0da78b2de4f7",
+      "publisher_csv_byte_count": 39569253,
+      "publisher_csv_sha256": "5c4c3f2bfffdb9cff7e81b50d42d88676fca26c8caaeb14f34a554e21cecfded",
+      "source_row_count": 250411,
+      "weighted_item_base_rows": 67135,
+      "ambiguous_zero_zero_detail_rows": 21331,
+      "published_rounded_zero_detail_rows": 41,
+      "source_status": "existing public original; reference only",
+      "sources": {
+        "publisher_dataset": "https://open.canada.ca/data/en/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_dataset_fr": "https://ouvert.canada.ca/data/fr/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22",
+        "publisher_csv": "https://open.canada.ca/data/dataset/8766bf91-d14c-423b-a5d1-ac47f5b4dd22/resource/7a37434b-a859-477c-a753-0a1c5fc77e0d/download/cfppsc_snps21.csv"
+      },
+      "bilingual_disclosures": {
+        "en": [
+          "Has a religion is a published aggregate; keep it separate from specific affiliations. Do not infer Indigenous identity or rights-holder status from spirituality.",
+          "These are weighted survey response estimates, not workforce headcounts, unique individuals, appointment or promotion outcomes. Compare identical item and eligible-population definitions. A zero share with a zero weighted option count is withheld from analysis when the source convention cannot be resolved; retain those raw values in source, never convert unavailable observations to genuine zero. Weighted item-base rows are not response distribution rows. Respect official source group and organization labels; no CRA result in this cut, and no organization/publisher population substitution."
+        ],
+        "fr": [
+          "A une religion est un agrégat publié; le distinguer des affiliations précises. Ne pas déduire l’identité autochtone ni le statut de titulaire de droits de la spiritualité.",
+          "Il s’agit d’estimations pondérées de réponses au sondage, non d’effectifs, de personnes distinctes ni de résultats de nomination ou promotion. Comparer des questions et populations admissibles identiques. Une proportion et un nombre pondéré de réponses tous deux nuls restent non disponibles si la convention de la source n’est pas établie; conserver les valeurs brutes sans assimiler une donnée indisponible à un zéro réel. Les bases pondérées de questions ne constituent pas des réponses détaillées. Respecter les libellés des groupes et organisations; aucun résultat ARC dans ce fichier, aucune substitution de population."
+        ]
+      }
+    }
+  ]
+}

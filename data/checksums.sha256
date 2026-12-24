@@ -371,7 +371,7 @@ b90f94a44bce107becb03e57e8ccf59c374b9babbe6f7feb81a500e90f131ecb  data/ai-studio
 bf6611be753c7371adf480ec8cc274baa8e85b09ea4495e0ebc906665a045137  data/ai-studio-ready/GC-0270-TBS-FPS-population-by-department-or-agency-bilingual-2010-2026-20261220-v1.csv
 e1e8d6e218b1b3c067eddbbca7f6a79624a2afc072b00bc38c0cc3c801079c46  data/ai-studio-ready/GC-0274-TBS-FPS-population-by-department-and-province-bilingual-2010-2026-20261220-v1.csv
 44f544a9773e54a8747d4f767656a31da02e8351b1993f8f9b677b8aeb270847  data/ai-studio-ready/GC-0284-TBS-FPS-population-by-province-and-tenure-bilingual-2010-2026-20261220-v1.csv
-ffb407420638feb17bf997caeb754f5c3055be63d3dcb3169cf8e7b12c5d3ede  data/ai-studio-ready/README-AI-STUDIO.md
+f58789bbdb7b89a5aa93ef113ebb917d76000bec5403217c5533f9bf3bd21825  data/ai-studio-ready/README-AI-STUDIO.md
 2019cd05648743a04ea2640136c543871ee98c9c702e76712cd4f7a1205c0709  data/ai-studio-ready/ai-studio-catalog.json
 de8aee7bc5059b7fd8fa1dc0e229a42cece9b4ba3dfe7d4edb52431be1be0ad3  data/ai-studio-ready/ai-studio-incremental-update-20261221-01.txt
 57b149bb7136e8574ecc0d61821d80c9486d8a4cb01b4e399b4127751d05d793  data/ai-studio-ready/ai-studio-incremental-update-20261221-02.txt
@@ -383,6 +383,7 @@ fde70a523e0129246455d9dd42f7dcc944ef7dbaaad9e7f257cd0d039f8e07b8  data/ai-studio
 f94044f6027e7bf33c3d3f5a649bdb107db31142c8dd62720c73781f5766a121  data/ai-studio-ready/ai-studio-incremental-update-20261221-08.txt
 3b62b607203ec11dbbe1067644fdd012de2777787b11dd72048d7961a422e299  data/ai-studio-ready/ai-studio-incremental-update-20261221-09.txt
 37369513750ae750ff295e6674edded73dc3eb852c4d493ba80a8ae0756f1a9d  data/ai-studio-ready/ai-studio-incremental-update-20261221-10.txt
+e726620b072a8e7f09996bc7332ee4e796174a21f6d88f46fcc201e8e066dc3a  data/ai-studio-ready/ai-studio-native-source-index.json
 4548d502e249bc067e99bac92fcf0092c97c946cca271ab8dc28c1280e128bb9  data/barrier-finder/journey-2024-25.csv
 b0e08d454606dcf6b0fc140f4cd922962b0bfc943e00aed4d9a6e02c34d7e8f7  data/barrier-finder/journey-2024-25.json
 6cfc9cc9196a4c406031ade8c6802e8d541e5883bed8413e78e1cde0e621a767  data/call-to-action-comparisons.json
