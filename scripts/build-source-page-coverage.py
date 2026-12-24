@@ -28,8 +28,10 @@ import hashlib
 import io
 import json
 import re
+import runpy
 import sys
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -645,6 +647,72 @@ def women_executive_evidence(page, text):
     return tuple(sorted(sources))
 
 
+# Existing bilingual accessibility tables, reviewed against the named source
+# originals and their derived CSVs. Never promote a download/citation alone.
+ACCESSIBILITY_PROFILE_SPECS = {
+    ("GC-0461", "cra/index.html", "oag-cra"),
+    ("GC-0461", "canada-school-of-public-service/index.html", "oag-csps"),
+    ("GC-0461", "esdc/index.html", "oag-esdc"),
+    ("GC-0461", "public-service-commission-of-canada/index.html", "oag-psc"),
+    ("GC-0461", "public-services-and-procurement-canada/index.html", "oag-pspc"),
+    ("GC-0461", "shared-services-canada/index.html", "oag-ssc"),
+    ("GC-0461", "treasury-board-of-canada-secretariat/index.html", "oag-tbs"),
+}
+
+
+@lru_cache(maxsize=1)
+def accessibility_profile_specs():
+    """Read-only exact generator replay; fail closed on changed manifest/source."""
+    api = runpy.run_path(str(ROOT / "scripts/build-accessibility-evidence.py"))
+    man = json.loads((ROOT / "data/accessibility-evidence/manifest.json").read_text(encoding="utf-8"))
+    sources = {s["id"]: s for s in man["sources"]}
+    if len(sources) != len(man["sources"]):
+        raise ValueError("Duplicate accessibility source identities")
+    jobs = [(t, "oag", api["render_oag"]) for t in man["oag"]]
+    actual = [(sources[t["source"]]["register"], t["page"], t["id"]) for t, _, _ in jobs]
+    if len(actual) != len(ACCESSIBILITY_PROFILE_SPECS) or set(actual) != ACCESSIBILITY_PROFILE_SPECS:
+        raise ValueError("Unexpected or duplicate accessibility profile specs")
+    problems = api["check_data"](man)
+    if problems:
+        raise ValueError("Accessibility evidence verification failed: " + "; ".join(problems))
+    by_page = {}
+    for t, kind, render in jobs:
+        src = sources[t["source"]]
+        if any(len(api["read_csv"](t["csv"][lang])) < 2 for lang in ("en", "fr")):
+            raise ValueError("Missing derived accessibility data rows")
+        blocks = {lang: render(man, t, lang) for lang in ("en", "fr")}
+        by_page.setdefault(t["page"], []).append((src, t, kind, blocks))
+    return by_page
+
+
+def accessibility_profile_evidence(page, text, sources_by_id, holds):
+    if page not in {spec[1] for spec in ACCESSIBILITY_PROFILE_SPECS}:
+        return ()
+    witnessed = []
+    for src, t, kind, blocks in accessibility_profile_specs().get(page, ()):
+        sid = src["register"]
+        source = sources_by_id.get(sid, {})
+        expected_method = "sha256-recorded-at-download"
+        originals = {o["path"] for o in src["originals"]}
+        if (sid in holds or source.get("approved") is not True or source.get("excluded")
+                or source.get("verified") != expected_method or len(originals) != 2
+                or not originals <= set(source.get("hosted") or ())):
+            continue
+        for lang in ("en", "fr"):
+            block = blocks[lang]
+            start = f"<!-- access-evidence:{kind}-{lang}:start -->"
+            end = f"<!-- access-evidence:{kind}-{lang}:end -->"
+            section_id = f'id="access-evidence-{t["id"]}-{lang}"'
+            csv_href = f'href="../{t["csv"][lang]}"'
+            if (text.count(start) != 1 or text.count(end) != 1
+                    or text.count(section_id) != 1 or text.count(block) != 1
+                    or not re.search(r"<table\b", block, re.I) or csv_href not in block):
+                break
+        else:
+            witnessed.append((sid, t["csv"]["en"] + ", " + t["csv"]["fr"] + " (department profile)"))
+    return tuple(witnessed)
+
+
 def build():
     register = json.loads(REGISTER.read_text(encoding="utf-8"))
     rows = register["rows"]
@@ -735,6 +803,9 @@ def build():
         for path in women_executive_evidence(page, text):
             add("GC-0350", page, "Integrated (dedicated)", path)
 
+        for sid, evidence in accessibility_profile_evidence(page, text, sources_by_id, holds):
+            add(sid, page, "Integrated (dedicated)", evidence)
+
         # Links: hosted files are downloads, publisher pages are citations.
         for href in HREF_RE.findall(text):
             target = resolve(page, href)
@@ -760,7 +831,8 @@ def build():
             best = next(st for st in STATUS_ORDER if st in statuses)
             pages[page] = (best, sorted(statuses[best]))
         by_status = {st: sorted(p for p, (b, _) in pages.items() if b == st) for st in STATUS_ORDER}
-        dept_profiles = sorted(p for p in by_status["Integrated"] if any("(department profile)" in e for e in pages[p][1]))
+        dept_profiles = sorted(p for st in ("Integrated", "Integrated (dedicated)") for p in by_status[st]
+                               if any("(department profile)" in e for e in pages[p][1]))
         if r.get("excluded"):
             overall, reason = "Held or excluded", r["excluded"]
         elif by_status["Integrated"]:
