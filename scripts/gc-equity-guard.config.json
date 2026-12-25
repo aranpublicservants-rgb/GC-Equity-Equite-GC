@@ -1,0 +1,210 @@
+{
+ "_about": "GC Equity guard settings for this repository. Each check enforces one of the GC Equity build rules 10.1 to 10.16. Run: node scripts/gc-equity-guard.mjs --config scripts/gc-equity-guard.config.json",
+ "pairedTables": [
+  {
+   "name": "fps_pop_dept_total (GC-0269, GC-0270)",
+   "en": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-or-agency-march-2026-en.csv",
+   "fr": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-or-agency-march-2026-fr.csv",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_dept_total.rows"
+   },
+   "nameList": {
+    "file": "assets/department-pages.json",
+    "arrayPath": "organizations",
+    "en": "en",
+    "fr": "fr",
+    "aliases": "aliases"
+   }
+  },
+  {
+   "name": "fps_pop_dept_sex (GC-0281, GC-0282)",
+   "en": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-sex-march-2026-en.csv",
+   "fr": "data/register-gaps-2026-11/u-5df4998876dfbdf0/effectif-de-la-fonction-publique-federale-par-ministere-et-sexe-mars-2026.csv.gz",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_dept_sex.rows"
+   },
+   "nameList": {
+    "file": "assets/department-pages.json",
+    "arrayPath": "organizations",
+    "en": "en",
+    "fr": "fr",
+    "aliases": "aliases"
+   }
+  },
+  {
+   "name": "fps_pop_dept_fol (GC-0279, GC-0280)",
+   "en": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-first-official-language-march-2026-en.csv",
+   "fr": "data/register-gaps-2026-11/u-176dc2ee1495692c/effectif-de-la-fonction-publique-federale-par-ministere-et-premiere-langue-officielle-mars-2026.csv.gz",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_dept_fol.rows"
+   },
+   "nameList": {
+    "file": "assets/department-pages.json",
+    "arrayPath": "organizations",
+    "en": "en",
+    "fr": "fr",
+    "aliases": "aliases"
+   }
+  },
+  {
+   "name": "fps_pop_dept_tenure (GC-0271, GC-0272)",
+   "en": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-tenure-march-2026-en.csv",
+   "fr": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-tenure-march-2026-fr.csv",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_dept_tenure.rows"
+   },
+   "nameList": {
+    "file": "assets/department-pages.json",
+    "arrayPath": "organizations",
+    "en": "en",
+    "fr": "fr",
+    "aliases": "aliases"
+   }
+  },
+  {
+   "name": "fps_pop_dept_age (GC-0275, GC-0276)",
+   "en": "data/register-gaps-2026-11/u-98184a0fc075b66d/population-of-the-federal-public-service-by-department-and-age-band-march-2026.csv.gz",
+   "fr": "data/register-gaps-2026-11/u-3e34f63366a315ac/effectif-de-la-fonction-publique-federale-par-ministere-et-categorie-de-age-mars-2026.csv.gz",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_dept_age.rows"
+   },
+   "nameList": {
+    "file": "assets/department-pages.json",
+    "arrayPath": "organizations",
+    "en": "en",
+    "fr": "fr",
+    "aliases": "aliases"
+   }
+  },
+  {
+   "name": "fps_pop_dept_province (GC-0273, GC-0274)",
+   "en": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-en.csv",
+   "fr": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-department-and-province-march-2026-fr.csv",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_dept_province.rows"
+   },
+   "nameList": {
+    "file": "assets/department-pages.json",
+    "arrayPath": "organizations",
+    "en": "en",
+    "fr": "fr",
+    "aliases": "aliases"
+   }
+  },
+  {
+   "name": "fps_pop_province_tenure (GC-0283, GC-0284)",
+   "en": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-and-tenure-march-2026-en.csv",
+   "fr": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-and-tenure-march-2026-fr.csv",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_province_tenure.rows"
+   }
+  },
+  {
+   "name": "fps_pop_province (GC-0285, GC-0286)",
+   "en": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-march-2026-en.csv",
+   "fr": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-province-march-2026-fr.csv",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_province.rows"
+   }
+  },
+  {
+   "name": "fps_pop_ncr (GC-0287, GC-0288)",
+   "en": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-national-capital-region-march-2026-en.csv",
+   "fr": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-national-capital-region-march-2026-fr.csv",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_ncr.rows"
+   }
+  },
+  {
+   "name": "fps_pop_tenure (GC-0289, GC-0290)",
+   "en": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-tenure-march-2026-en.csv",
+   "fr": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-tenure-march-2026-fr.csv",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_tenure.rows"
+   }
+  },
+  {
+   "name": "fps_pop_fol (GC-0291, GC-0292)",
+   "en": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-first-official-language-march-2026-en.csv",
+   "fr": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-first-official-language-march-2026-fr.csv",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_fol.rows"
+   }
+  },
+  {
+   "name": "fps_pop_age (GC-0293, GC-0294)",
+   "en": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-age-band-march-2026-en.csv",
+   "fr": "data/open-canada-2026-11/tbs-fps-population-2010-2026/population-of-the-federal-public-service-by-age-band-march-2026-fr.csv",
+   "hiddenMarkers": [
+    "*"
+   ],
+   "output": {
+    "file": "data/wave13-fps-population-2026-12/wave13-summary.json",
+    "path": "views.fps_pop_age.rows"
+   }
+  }
+ ],
+ "codeDirs": [
+  "assets",
+  "scripts",
+  "src"
+ ],
+ "publicDirs": [
+  "."
+ ],
+ "uiDirs": [],
+ "pageDirs": [
+  "."
+ ],
+ "acceptedDrops": [],
+ "checks": [
+  "pairedTables",
+  "exactGroup",
+  "internal",
+  "content"
+ ]
+}
