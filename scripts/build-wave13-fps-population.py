@@ -71,6 +71,15 @@ TABLES = [
      "Effectif de la fonction publique fédérale par catégorie d’âge, mars 2010 à mars 2026", False, None),
 ]
 DEPT_HEADERS = {"department or agency"}
+# Downloads for tables where the two editions suppress different cells. Each copy is
+# the English file with "*" wherever either edition suppresses the count; no number
+# is changed (scripts/build-harmonized-population.py builds them).
+A = "data/open-canada-2026-11/tbs-fps-population-2010-2026-suppression-aligned/population-of-the-federal-public-service-"
+ALIGNED_DOWNLOADS = {
+    "fps_pop_dept_sex": A + "by-department-and-sex-march-2026-en.csv",
+    "fps_pop_dept_fol": A + "by-department-and-first-official-language-march-2026-en.csv",
+    "fps_pop_dept_age": A + "by-department-and-age-band-march-2026-en.csv",
+}
 
 
 def load(rel):
@@ -154,6 +163,10 @@ def build(reg, vid, en_id, fr_id, en_rel, fr_rel, t_en, t_fr, is_dept, first):
     missing = sum(1 for p in paired if fr_set[tuple(p)] == 0)
     unmatched_rows = sum(1 for r in en_rows if any(r[c] not in maps[c] for c in text_cols))
     differ = missing - unmatched_rows
+    # A count stays hidden when either edition suppresses it (rule 10.2).
+    fr_hidden = {tuple(r[:val]) for r in fr_rows if r[val] == "*"}
+    en_rows = [r[:val] + ["*"] if r[val] != "*" and tuple(p[:val]) in fr_hidden else r for r, p in zip(en_rows, paired)]
+    hidden_fr = sum(1 for r, p in zip(en_rows, paired) if r[val] == "*" and p[val] != "*")
     shown = [r for r in en_rows if first is None or r[0] >= first]
     cols = [{"en": "Year (March)", "fr": "Année (mars)", "type": "year"}]
     for c in text_cols:
@@ -185,6 +198,9 @@ def build(reg, vid, en_id, fr_id, en_rel, fr_rel, t_en, t_fr, is_dept, first):
     if first:
         note_en += f"This table shows {first} onward; the linked download holds every year from 2010. "
         note_fr += f"Ce tableau présente les années depuis {first}; le fichier lié contient toutes les années depuis 2010. "
+    if hidden_fr:
+        note_en += "A count the French edition suppresses is also shown as * here. "
+        note_fr += "Un nombre supprimé dans l’édition française figure aussi comme * ici. "
     if differ:
         note_en += f"{differ} records differ between the English and French editions of the file; the table follows the English edition. "
         note_fr += f"{differ} enregistrements diffèrent entre les éditions anglaise et française du fichier; le tableau suit l’édition anglaise. "
@@ -198,7 +214,7 @@ def build(reg, vid, en_id, fr_id, en_rel, fr_rel, t_en, t_fr, is_dept, first):
         "sourceUrl": reg[en_id]["source"],
         "sourceLabelEn": f"Treasury Board of Canada Secretariat: {reg[en_id]['name']}",
         "sourceLabelFr": f"Secrétariat du Conseil du Trésor du Canada : {reg[fr_id]['name']}",
-        "csvPath": en_rel,
+        "csvPath": ALIGNED_DOWNLOADS.get(vid, en_rel),
         "noteEn": note_en.strip(),
         "noteFr": note_fr.strip(),
         "cols": cols,
