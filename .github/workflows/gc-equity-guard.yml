@@ -1,0 +1,39 @@
+name: GC Equity guard
+
+# Stops a pull request when a known kind of error comes back:
+# a count shown that the English or French file hides, a number under the wrong year,
+# group names matched by part of the name, internal IDs or Drive links on public pages,
+# and pages that lose tables, charts or downloads. Reads files only; it never deploys.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check the guard itself
+        run: node scripts/gc-equity-guard.mjs --self-test
+      - name: Run the guard
+        run: |
+          base="origin/${{ github.base_ref || 'main' }}"
+          node scripts/gc-equity-guard.mjs --config scripts/gc-equity-guard.config.json \
+            --diff "$base" --baseline-ref "$base" --report gc-equity-guard-report.json
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gc-equity-guard-report
+          path: gc-equity-guard-report.json
+          if-no-files-found: ignore
