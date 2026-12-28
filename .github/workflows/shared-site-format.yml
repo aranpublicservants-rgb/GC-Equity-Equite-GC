@@ -15,7 +15,7 @@ jobs:
   standardize:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
@@ -28,7 +28,7 @@ jobs:
           python3 scripts/update-data-checksums.py
           python3 scripts/build-assistant-catalogue.py --check
           python3 scripts/update-data-checksums.py --check
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Submit and validate shared format through a pull request

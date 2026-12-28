@@ -14,11 +14,11 @@ jobs:
     env:
       ONNXRUNTIME_NODE_INSTALL_CUDA: skip
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/gce-transformers-cache
           key: gce-multilingual-e5-small-q8-transformers-3.8.1
@@ -28,7 +28,7 @@ jobs:
         env:
           TRANSFORMERS_CACHE: ${{ runner.temp }}/gce-transformers-cache
         run: node scripts/evaluate-existing-semantic-search.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: existing-semantic-search-results

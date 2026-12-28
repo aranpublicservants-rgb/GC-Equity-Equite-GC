@@ -26,8 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Check browser code and source manifest
@@ -56,7 +56,7 @@ jobs:
           }
           (Path(os.environ['RUNNER_TEMP']) / 'fswep-browser.json').write_text(json.dumps(report, indent=2)+'\n')
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fswep-browser-verification
           path: ${{ runner.temp }}/fswep-browser.json

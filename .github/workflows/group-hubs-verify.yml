@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fetch the 2024 PSES EEINFODV parts
         run: |
           git fetch -q --depth=1 --filter=blob:none origin pses-data:refs/remotes/origin/pses-data

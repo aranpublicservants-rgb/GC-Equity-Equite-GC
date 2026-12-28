@@ -22,7 +22,7 @@ jobs:
     env:
       GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 2
@@ -57,7 +57,7 @@ jobs:
       GCE_DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha }}
       GCE_PRIOR_CHECK_ID: ${{ github.event.workflow_run.id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 2
