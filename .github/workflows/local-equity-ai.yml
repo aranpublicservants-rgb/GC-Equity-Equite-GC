@@ -28,11 +28,11 @@ jobs:
       findings_pending: ${{ steps.findings.outputs.findings_pending }}
       search_pending: ${{ steps.page_search.outputs.search_pending }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Generate verified findings without model or package dependencies
@@ -83,14 +83,14 @@ jobs:
     env:
       ONNXRUNTIME_NODE_INSTALL_CUDA: skip
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/gce-transformers-cache
           key: gce-multilingual-e5-small-q8-transformers-3.8.1
