@@ -7,10 +7,10 @@
   const periods = ['2026-2027', '2025-2026'];
   const aggregate = new Set(['Public Service - Total', 'Public Service - Average', 'Large - Average', 'Medium - Average', 'Small - Average', 'Micro - Average']);
   const move = new Set(['Lateral or downward to other organization', 'Promotion to other organization']);
-  const yearLabels = {en:['2026-2027, Q2','2025-2026, Q2'],fr:['2026-2027, T2','2025-2026, T2']};
+  const yearLabels = {en:['2026-2027, April to September','2025-2026, April to September'],fr:['2026-2027, d’avril à septembre','2025-2026, d’avril à septembre']};
   const copy = {
-    en:{period:'Fiscal year and quarter',reason:'Reason for leaving the organization',scope:'Show results for',groups:['Organizations','Public service total and averages'],org:'Organization or aggregate',count:'Q2 count',unavailable:'Not applicable',nothing:'No results published for this selection.',fetch:'Loading quarterly counts.',error:'The table could not load. The publisher CSV is available below.',csv:'Download these results (CSV)',moveNote:'The public service total does not show movements between organizations as outflow from the public service. Its comparison is not applicable for this reason.',status:'Publication status',published:'Published',table:'Moves and departures during Q2',id:'Source ID'},
-    fr:{period:'Exercice et trimestre',reason:'Motif de départ de l’organisation',scope:'Afficher les résultats pour',groups:['Organisations','Total et moyennes de la fonction publique'],org:'Organisation ou résultat agrégé',count:'Nombre au T2',unavailable:'Sans objet',nothing:'Aucun résultat publié pour cette sélection.',fetch:'Chargement des résultats trimestriels.',error:'Le tableau n’a pas pu être chargé. Le fichier CSV de l’éditeur est accessible ci-dessous.',csv:'Télécharger ces résultats (CSV)',moveNote:'Le total de la fonction publique ne compte pas les mouvements entre organisations comme des sorties de la fonction publique. La comparaison est sans objet pour ce motif.',status:'État de publication',published:'Publié',table:'Mouvements et départs au T2',id:'ID de source'}
+    en:{period:'Fiscal year and quarter',reason:'Reason for leaving the organization',scope:'Show results for',groups:['Organizations','Public service total and averages'],org:'Organization or aggregate',count:'Count, April 1 to September 30',unavailable:'Not applicable',nothing:'No results published for this selection.',fetch:'Loading the counts.',error:'The table could not load. The publisher CSV is available below.',csv:'Download these results (CSV)',moveNote:'The public service total does not show movements between organizations as outflow from the public service. Its comparison is not applicable for this reason.',status:'Publication status',published:'Published',table:'Moves and departures',id:'Source ID'},
+    fr:{period:'Exercice et trimestre',reason:'Motif de départ de l’organisation',scope:'Afficher les résultats pour',groups:['Organisations','Total et moyennes de la fonction publique'],org:'Organisation ou résultat agrégé',count:'Nombre du 1er avril au 30 septembre',unavailable:'Sans objet',nothing:'Aucun résultat publié pour cette sélection.',fetch:'Chargement des résultats.',error:'Le tableau n’a pas pu être chargé. Le fichier CSV de l’éditeur est accessible ci-dessous.',csv:'Télécharger ces résultats (CSV)',moveNote:'Le total de la fonction publique ne compte pas les mouvements entre organisations comme des sorties de la fonction publique. La comparaison est sans objet pour ce motif.',status:'État de publication',published:'Publié',table:'Mouvements et départs',id:'ID de source'}
   };
   const slugs = new Map([['Lateral or downward to other organization','lateral-downward'],
     ['Other separation from public service','other-separation'],['Promotion to other organization','promotion'],
@@ -96,7 +96,7 @@
       const reason=reasons.find(([k])=>k===state.reason)[1];
       const wrap=el(result,'div',undefined,{class:'outflow-table',role:'region',tabindex:'0','aria-labelledby':'psc-outflow-caption'});
       const table=el(wrap,'table');
-      el(table,'caption',t.table+': '+period+' | '+reason,{id:'psc-outflow-caption'});
+      el(table,'caption',t.table+(fr?'\u00a0: ':': ')+period+' | '+reason,{id:'psc-outflow-caption'});
       const h=el(el(table,'thead'),'tr');
       [t.org,t.count].forEach(v=>el(h,'th',v,{scope:'col'}));
       const body=el(table,'tbody');
