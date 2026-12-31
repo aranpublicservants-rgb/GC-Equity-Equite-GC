@@ -160,18 +160,6 @@
    ]
   },
   {
-   "repository": "aranpublicservants-rgb/https-aranpublicservants-rgb.github.io-nadia-ferrara-ombuds-ombud-",
-   "description": "Independent professional profile (not an official Ombuds service)",
-   "tree": "3a517e89f0bf23aecce2126f11fa3d5dfa1b2119",
-   "trackedFiles": 1,
-   "html": [
-    "index.html"
-   ],
-   "homepage": "https://aranpublicservants-rgb.github.io/https-aranpublicservants-rgb.github.io-nadia-ferrara-ombuds-ombud-/",
-   "homepageRedirect": null,
-   "verification": "repository tree and index inspected; secondary pages not necessarily inspected or published"
-  },
-  {
    "repository": "aranpublicservants-rgb/isc-sac-equity-equite",
    "description": "Legacy ISC Equity Explorer",
    "tree": "995ebb13f5e0ae9708ec3f6e77b831e3b2548c21",

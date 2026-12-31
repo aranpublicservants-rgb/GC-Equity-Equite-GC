@@ -21,7 +21,6 @@ Baseline: **14e3fce3a181f765fde99fc4bf03f558f1b5aae3**, observed 2026-11-30. Thi
 |---|---|
 | [GC Equity](https://github.com/aranpublicservants-rgb/GC-Equity-Equite-GC) | Primary platform; all department profiles and most tools integrated here |
 | [aran-raar](https://github.com/aranpublicservants-rgb/aran-raar) | Independent employee network |
-| [https-aranpublicservants-rgb.github.io-nadia-ferrara-ombuds-ombud-](https://github.com/aranpublicservants-rgb/https-aranpublicservants-rgb.github.io-nadia-ferrara-ombuds-ombud-) | Independent professional profile (not an official Ombuds service) |
 | [isc-sac-equity-equite](https://github.com/aranpublicservants-rgb/isc-sac-equity-equite) | Legacy ISC Equity Explorer → https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/isc/equity-explorer/ |
 | [Indigenous-GC---GC-Autochtone](https://github.com/aranpublicservants-rgb/Indigenous-GC---GC-Autochtone) | Legacy Indigenous public servants → https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/indigenous/ |
 | [Black-Public-Servants---Fonctionnaires-noirs](https://github.com/aranpublicservants-rgb/Black-Public-Servants---Fonctionnaires-noirs) | Legacy Black public servants → https://aranpublicservants-rgb.github.io/GC-Equity-Equite-GC/communities/black/ |
