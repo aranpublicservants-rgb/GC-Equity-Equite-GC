@@ -32,7 +32,7 @@ assert.equal(t.searchDocs(index,'Indigenous Services Canada')[0].kind,'organizat
 assert(t.searchDocs(index,'harcèlement').length>0);
 assert(t.searchDocs(index,'2026 departmental plan','', 'organizations').every(d=>d.kind==='plan'||d.kind==='organization'));
 assert(t.searchDocs(index,'disability','', 'data').every(d=>['question','source','group'].includes(d.kind)));
-assert(!t.searchDocs(index,'accessibility').some(d=>/isc-sac-equity-equite|nadia-ferrara|racialized-executives|Filipino-Public-Servants/i.test(d.url)));
+assert(!t.searchDocs(index,'accessibility').some(d=>/isc-sac-equity-equite|racialized-executives|Filipino-Public-Servants/i.test(d.url)));
 assert(!t.searchDocs(index,'racialized executives').some(d=>/racialized executives/i.test(d.en)));
 assert(t.searchDocs(index,'representation','Indigenous public servants').every(d=>d.site==='Indigenous public servants'));
 assert(t.searchDocs(index,'2SLGBTQIA+','','pages').some(d=>d.url==='pride-fierte/'));

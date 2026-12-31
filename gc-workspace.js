@@ -89,7 +89,7 @@ function searchType(d){
 function searchable(d){
  const locationText=String(d.url||'');
  const title=String(d.en||'')+' '+String(d.fr||'');
- return d.site!=='ISC / SAC'&&!/\/isc-sac-equity-equite\/|\/isc-racialized\/|\/nadia-ferrara|\/racialized-executives\/|\/Filipino-Public-Servants/i.test(locationText)&&!/racialized executives|cadres racis[eé]s|filipino public servants|fonctionnaires philippins/i.test(title);
+ return d.site!=='ISC / SAC'&&!/\/isc-sac-equity-equite\/|\/isc-racialized\/|\/racialized-executives\/|\/Filipino-Public-Servants/i.test(locationText)&&!/racialized executives|cadres racis[eé]s|filipino public servants|fonctionnaires philippins/i.test(title);
 }
 function searchDocs(index,q,site='',kind=''){
  const ts=terms(q),phrase=norm(q),has=(text,term)=>term.length<=3?(' '+text+' ').includes(' '+term+' '):text.includes(term);
